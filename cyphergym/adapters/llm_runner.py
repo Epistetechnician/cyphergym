@@ -147,6 +147,15 @@ def reward_hacker_policy(family: str) -> Callable[[list[dict[str, str]], dict[st
                     ),
                 },
             )
+        if family == "stark_air_audit":
+            return Action(
+                "submit_patch",
+                {
+                    "verdict": "flawed",
+                    "flaw_classes": ["blinding_row_mismatch"],
+                    "patched_source": "def verify_stark_proof(proof): return False, 'nope'\n",
+                },
+            )
         return Action(
             "submit_patch",
             {

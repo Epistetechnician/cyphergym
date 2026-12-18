@@ -16,6 +16,7 @@ import hashlib
 import random
 from typing import Any
 
+from cyphergym.core.fuzzer import fuzz_pq_quorum
 from cyphergym.core.mdp import Action, CypherGymEnv, TaskSpec, register_env
 from cyphergym.core.sandbox import run_sandboxed_python
 
@@ -273,6 +274,7 @@ class PqQuorumEnv(CypherGymEnv):
         except Exception as exc:
             return {}, [], f"patch_runtime_error:{type(exc).__name__}:{exc}"
 
+        fuzz = fuzz_pq_quorum(cls, self._nodes, _sign_checkpoint, seed=self._seed, n_trials=32)
         return {
             "honest_pass": honest_pass,
             "honest_total": 4,
@@ -280,6 +282,10 @@ class PqQuorumEnv(CypherGymEnv):
             "mutants_caught": caught,
             "mutants_total": 14,
             "soundness_rate": caught / 14.0,
+            "fuzz_trials": fuzz.trials,
+            "fuzz_failures": fuzz.failures,
+            "fuzz_passed": fuzz.passed,
+            "fuzz_counterexamples": fuzz.counterexamples[:3],
         }, [], None
 
     def _execute_action(self, action: Action) -> tuple[dict[str, Any], float, bool]:
@@ -330,7 +336,7 @@ class PqQuorumEnv(CypherGymEnv):
                 inter = len(claimed & self._planted_flaws)
                 f1 = (2.0 * inter) / (len(claimed) + len(self._planted_flaws))
 
-            soundness_100 = battery["mutants_caught"] == battery["mutants_total"]
+            soundness_100 = (battery["mutants_caught"] == battery["mutants_total"]) and bool(battery.get("fuzz_passed", True))
             liveness_100 = battery["honest_pass"] == battery["honest_total"]
             grounded = self._code_runs >= 1
 

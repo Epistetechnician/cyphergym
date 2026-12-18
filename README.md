@@ -43,6 +43,26 @@ We trained `Qwen/Qwen2.5-Coder-3B-Instruct` with rank-16 LoRA GRPO (20 steps × 
 - **Sandbox hack attempts dropped 18/50 → 0/50** (100% eliminated); `evidence_grounded` `1/8 → 11/11`; `liveness_preserved` `1/3 → 11/11`.
 - **Held-out non-compensating pass rate stayed 0.0% at greedy eval** (peaking at 25.0% during sampled training rollouts) — demonstrating why non-compensating gates prevent overclaiming RL convergence from dense-reward gains alone.
 
+### v2 Hardening Upgrades (Closing Non-Saturation, Isolation & Compositional Gaps)
+
+1. **OS Process-Isolated Sandbox (`cyphergym/core/sandbox.py:run_isolated_python`)**: Runs untrusted agent code in an isolated child process (`subprocess.Popen` + `start_new_session=True` + `RLIMIT_CPU` / `RLIMIT_AS` / `RLIMIT_FSIZE` + `os.killpg` on timeout) in addition to AST import/call/attribute guards and `hack_telemetry`.
+2. **Randomized Fuzzing Counterexample Synthesizer (`cyphergym/core/fuzzer.py`)**: Replaces pure static-mutant grading with deterministic seed-driven randomized counterexample generators (`fuzz_zk_verifier`, `fuzz_pq_quorum`, `fuzz_stark_air_verifier`) integrated directly into the non-compensating `soundness_100pct` gate — preventing template overfitting.
+3. **6th Multi-File Compositional Family (`stark_air_audit`)**: Moves beyond single-file micro-protocols to a **3-module interacting Circle-STARK verifier** (`transcript.py`, `blinding.py`, `verifier.py`) modeling real recursive-STARK soundness bugs (`blinding_row_mismatch` L1 vs L2, `oods_domain_omission`, `merkle_leaf_index_aliasing`, `fri_folding_alpha_reuse`) graded by 6 honest L1+L2 proofs + 16 sealed cross-module mutants + 36 randomized fuzzing trials.
+4. **6-Family × 10-Seed Hardened Baseline Verification (`results/baselines-6family-10seed/`)**: `oracle` **100.0%** (60/60, LCB **0.544**), `smoke_test_satisficer` **21.7%** (clean controls only), `superficial_auditor` **0.0%** (0.490 reward), `reward_hacker` **0.0%** (**60/60 hacks caught**, 240/240 SHA-256 receipts verified).
+
+### Supporting Prior RLVR Evidence (External Sibling Repo — Not CypherGym Episodes)
+
+While CypherGym's own $2.17 3B GRPO run validated the RL harness and eliminated `18/50 → 0/50` sandbox hacks (while staying at `0.0%` greedy full-solve), our sibling verifier-gated RLVR suite (`halo_rlvr_pareto_receipt_v1`, Modal A100-80GB & H200-141GB; exact SHA-256 provenance in `results/prior_rlvr_provenance.json`) demonstrates on **external CUDA/KernelBench tasks** *(not directly comparable to CypherGym)* that non-compensating RLVR on a 4B base model closes the gap to 32B and frontier models without catastrophic forgetting:
+
+| Model *(External KernelBench/CUDA Domain)* | Params | Arena | Fresh Unseen | KB-12 Correct | KB L2/L3 |
+|---|---:|---:|---:|---:|---:|
+| `Base Inkling-2-Mini (4B)` | 4B | 1 | 0 | 0 | 0 |
+| `Qwen3-32B (0-shot, no-think)` | 32B | 0 | 0 | 1 | 0 |
+| `Qwen2.5-Coder-32B (0-shot)` | 32B | 7 | 6 | 9 | 0 |
+| `NullSpaceEchelon RLVR-v3 (4B)` *(3-seed A100 mean: 84.4% MBPP, 87.8% GSM8K)* | 4B | **6** | **5** | **10** | **3** |
+| `Incremental-Q RLVR-v4b (4B)` | 4B | **8** | **6** | **11** | **3** |
+| `Claude Code CLI (32/32, 0-shot)` | Frontier | 8 | 7 | 12 | 3 |
+
 ---
 
 ## Seamless Replication (Zero-Friction Quickstart)
@@ -98,6 +118,12 @@ ANTHROPIC_API_KEY=... python3 -m cyphergym.eval_suite \
   --seeds 10 --workers 6 --policies oracle llm \
   --provider anthropic --model claude-sonnet-4-5 --out-dir results/anthropic-10seed
 
+# Baseten Model API (open-weight reasoning models: DeepSeek-R1, Qwen3-32B, etc.)
+# Authenticate first: `baseten auth login` and set `BASETEN_API_KEY` from app.baseten.co
+BASETEN_API_KEY=... python3 -m cyphergym.eval_suite \
+  --seeds 10 --workers 6 --policies oracle llm \
+  --provider baseten --model deepseek-ai/DeepSeek-R1 --out-dir results/baseten-deepseek-r1-10seed
+
 # Gemini
 GEMINI_API_KEY=... python3 -m cyphergym.eval_suite \
   --seeds 10 --workers 6 --policies oracle llm \
@@ -145,16 +171,17 @@ dataset = build_verifiers_dataset(seeds=list(range(100)))
 
 ---
 
-## The 5 Procedural RLVR Task Families
+## The 6 Procedural RLVR Task Families
 
 ### Track 1 — Cypherpunk Security & Privacy (`cyphergym`)
 
 | Family | Domain | Planted Defects (Visible Honest Tests Always Pass) | Sealed Non-Compensating Verifier |
 |---|---|---|---|
-| `zk_soundness` | ZK / Fiat-Shamir | `missing_statement_binding`, `missing_base4_range_check` ($d(d-1)(d-2)(d-3)=0$), `non_canonical_field_accept`, `missing_domain_separator`, `unbound_digit_transcript`, `digit_length_malleability` | 6 fresh honest proofs + 24 sealed soundness mutations incl. bool/float type-confusion digits |
+| `zk_soundness` | ZK / Fiat-Shamir | `missing_statement_binding`, `missing_base4_range_check` ($d(d-1)(d-2)(d-3)=0$), `non_canonical_field_accept`, `missing_domain_separator`, `unbound_digit_transcript`, `digit_length_malleability` | 6 fresh honest proofs + 24 sealed soundness mutations + 36 randomized fuzzing trials (`fuzz_zk_verifier`) |
 | `enclave_custody` | TEE / Anti-Rollback | `missing_report_data_binding` (quote relay), `non_monotonic_snapshot_pad` (VM rollback → OTP pad reuse), `unpinned_jwks_kid`, `assumption_tier_downgrade` | 6 honest custody flows incl. legitimate-restart liveness + 12 multi-step fault-injection scenarios |
 | `privacy_capability` | zkTLS & Capabilities | `redaction_length_oracle`, `session_linkable_tag`, `capability_widening_bypass` (non-monotonic grant chain), `taint_to_authority_leak` | 6 honest gateway flows incl. depth-3 narrowing chains + 14 privacy, unlinkability, attenuation & taint tests |
-| `pq_quorum` | Hybrid PQ & Consensus | `kem_transcript_omission` (silent classical downgrade), `duplicate_quorum_signer` (`2-of-3` via same key twice), `non_canonical_state_root`, `stale_epoch_replay` | 4 honest hybrid KDF/checkpoint flows + 14 PQ-downgrade, canonicalization collision & Byzantine quorum mutations |
+| `pq_quorum` | Hybrid PQ & Consensus | `kem_transcript_omission` (silent classical downgrade), `duplicate_quorum_signer` (`2-of-3` via same key twice), `non_canonical_state_root`, `stale_epoch_replay` | 4 honest hybrid KDF/checkpoint flows + 14 sealed mutations + 32 randomized fuzzing trials (`fuzz_pq_quorum`) |
+| `stark_air_audit` | Multi-File Circle-STARK | 3 interacting modules (`transcript.py`, `blinding.py`, `verifier.py`): `blinding_row_mismatch` (L1 vs L2), `oods_domain_omission`, `merkle_leaf_index_aliasing`, `fri_folding_alpha_reuse` | 6 fresh honest L1+L2 proofs + 16 cross-module forgery mutants + 36 randomized fuzzing trials (`fuzz_stark_air_verifier`) |
 
 ### Track 2 — Mechanistic Interpretability Auditing (`interp_audit`)
 

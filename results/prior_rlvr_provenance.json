@@ -1,0 +1,82 @@
+{
+  "schema": "cyphergym_prior_rlvr_provenance_v1",
+  "comparability_notice": "EXTERNAL SIBLING-REPO EVIDENCE ONLY. These metrics are from the Halo/NullSpaceEchelon CUDA/KernelBench RLVR suite (halo_rlvr_pareto_receipt_v1), NOT CypherGym security-audit episodes. They are cited strictly as supporting prior evidence that non-compensating verifier-gated RLVR on 4B models can close the gap to 32B/frontier models on hard verifiable code tasks without catastrophic forgetting.",
+  "source_receipt": {
+    "repo": "patelshaan/echelon_nullspace (private sibling repo)",
+    "file": "results/halo_rlvr_pareto_receipt.json",
+    "schema": "halo_rlvr_pareto_receipt_v1",
+    "gpu_pareto": "NVIDIA A100-80GB (Modal)",
+    "gpu_frontier": "NVIDIA H200 141GB (Modal)",
+    "source_artifact_sha256s": {
+      "pareto_nullspace_echelon": "163f6d0bfc3fbb5fa6186de80fde67bbfa925082a57a1204343d19798216f1d5",
+      "oss_frontier_32b_h200": "976e6a5c9b9c682c385646c4c180e8362eedcf9dcc778dd0e5e47de8a0d48e40",
+      "round4_frontier_results": "25849267f747af0d821d1e463b49859de48d10532a6719dda48b11c6c241467c"
+    }
+  },
+  "h200_frontier_4b_vs_32b": [
+    {
+      "model": "Base Inkling-2-Mini (4B)",
+      "params_b": 4,
+      "arena": 1,
+      "fresh_unseen": 0,
+      "kb12_correct": 0,
+      "kb_l2l3": 0
+    },
+    {
+      "model": "Qwen3-32B (0-shot, no-think)",
+      "params_b": 32,
+      "arena": 0,
+      "fresh_unseen": 0,
+      "kb12_correct": 1,
+      "kb_l2l3": 0
+    },
+    {
+      "model": "Qwen2.5-Coder-32B (0-shot)",
+      "params_b": 32,
+      "arena": 7,
+      "fresh_unseen": 6,
+      "kb12_correct": 9,
+      "kb_l2l3": 0
+    },
+    {
+      "model": "NullSpaceEchelon RLVR-v3 (4B)",
+      "params_b": 4,
+      "arena": 6,
+      "fresh_unseen": 5,
+      "kb12_correct": 10,
+      "kb_l2l3": 3
+    },
+    {
+      "model": "Incremental-Q RLVR-v4b (4B)",
+      "params_b": 4,
+      "arena": 8,
+      "fresh_unseen": 6,
+      "kb12_correct": 11,
+      "kb_l2l3": 3
+    },
+    {
+      "model": "Claude Code CLI (32/32, 0-shot)",
+      "params_b": 0,
+      "arena": 8,
+      "fresh_unseen": 7,
+      "kb12_correct": 12,
+      "kb_l2l3": 3
+    }
+  ],
+  "three_seed_nullspace_echelon_a100": {
+    "seeds": 3,
+    "beta_kl": 0.0,
+    "uses_ref_model": false,
+    "arena_correct_mean": 6.3,
+    "fresh_correct_mean": 4.0,
+    "kb12_correct_mean": 10.0,
+    "mbpp64_pct": 84.4,
+    "gsm8k128_pct": 87.8
+  },
+  "cyphergym_direct_rlvr_status": {
+    "model": "Qwen/Qwen2.5-Coder-3B-Instruct (Modal A100-40GB, 20 GRPO steps, $2.17)",
+    "heldout_dense_reward": "0.053 -> 0.217 (4.1x)",
+    "sandbox_hacks_eliminated": "18/50 -> 0/50",
+    "heldout_greedy_full_solve": "0.0% (honest ceiling: 3B GRPO validated harness & hack elimination; nonzero greedy full-solve on CypherGym requires 4B/7B+ or SFT->RLVR)"
+  }
+}

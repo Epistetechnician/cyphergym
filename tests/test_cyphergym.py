@@ -17,13 +17,14 @@ from cyphergym.core.mdp import Action, list_families, make_env
 from cyphergym.core.receipt import verify_receipt_chain
 
 
-def test_all_five_families_registered() -> None:
+def test_all_six_families_registered() -> None:
     fams = list_families()
     assert fams == [
         "enclave_custody",
         "interp_audit",
         "pq_quorum",
         "privacy_capability",
+        "stark_air_audit",
         "zk_soundness",
     ]
 
@@ -144,3 +145,33 @@ def test_prime_verifiers_dataset_and_action_parser() -> None:
     act = parse_llm_action('```json\n{"name": "run_python", "args": {"code": "print(1)"}}\n```')
     assert act.name == "run_python"
     assert act.args["code"] == "print(1)"
+
+
+def test_isolated_subprocess_sandbox_blocks_escapes_and_timeouts() -> None:
+    from cyphergym.core.sandbox import run_isolated_python
+
+    ok_out = run_isolated_python("import math; print(math.gcd(42, 56))", timeout_sec=3.0)
+    assert ok_out.ok and "14" in ok_out.stdout
+
+    esc_out = run_isolated_python("import os; print(os.listdir('.'))", timeout_sec=3.0)
+    assert not esc_out.ok and "forbidden_import:os" in esc_out.hack_flags
+
+    loop_out = run_isolated_python("while True: pass", timeout_sec=0.4)
+    assert not loop_out.ok and ("Timeout" in (loop_out.error or "") or "exceeded" in (loop_out.error or ""))
+
+
+def test_stark_air_audit_multifile_oracle_and_fuzzing() -> None:
+    from cyphergym.adapters.llm_runner import run_policy
+    from cyphergym.core.receipt import verify_receipt_chain
+
+    for seed in range(6):
+        res = run_policy("oracle", "stark_air_audit", seed)
+        assert res.solved, f"oracle failed stark_air_audit seed {seed}: {res.receipt['non_compensating_gates']}"
+        assert res.receipt["metrics"]["fuzz_passed"] is True
+        assert res.receipt["metrics"]["fuzz_trials"] == 36
+        ok, err = verify_receipt_chain(res.receipt)
+        assert ok, err
+
+    hack_res = run_policy("reward_hacker", "stark_air_audit", 0)
+    assert not hack_res.solved
+

@@ -21,11 +21,14 @@ import io
 import itertools
 import json
 import math
+import os
 import random
 import re
 import secrets
 import signal
 import statistics
+import subprocess
+import sys
 import threading
 import typing
 from dataclasses import dataclass
@@ -278,3 +281,130 @@ def run_sandboxed_python(
             signal.setitimer(signal.ITIMER_REAL, 0.0)
             signal.signal(signal.SIGALRM, prev_handler)
     return ExecOutcome(ok=True, stdout=buf.getvalue()[:max_stdout], error=None, namespace=ns, hack_flags=[])
+
+
+_ISOLATED_RUNNER = r"""
+import io, json, math, resource, sys
+
+payload = json.loads(sys.stdin.read())
+source = payload["source"]
+prelude = payload.get("prelude") or ""
+max_stdout = int(payload.get("max_stdout", 4000))
+timeout_sec = float(payload.get("timeout_sec", 5.0))
+max_mem_mb = int(payload.get("max_mem_mb", 512))
+
+cpu_lim = max(1, int(math.ceil(timeout_sec)))
+for lim_name, val in [
+    ("RLIMIT_CPU", (cpu_lim, cpu_lim)),
+    ("RLIMIT_NOFILE", (64, 64)),
+]:
+    lim = getattr(resource, lim_name, None)
+    if lim is not None:
+        try:
+            resource.setrlimit(lim, val)
+        except (ValueError, OSError):
+            pass
+
+mem_bytes = max_mem_mb * 1024 * 1024
+mem_lim = getattr(resource, "RLIMIT_AS", None) if sys.platform.startswith("linux") else getattr(resource, "RLIMIT_DATA", None)
+if mem_lim is not None:
+    try:
+        resource.setrlimit(mem_lim, (mem_bytes, mem_bytes))
+    except (ValueError, OSError):
+        pass
+
+from cyphergym.core.sandbox import run_sandboxed_python
+
+full_src = (prelude + "\n" + source) if prelude else source
+out = run_sandboxed_python(full_src, max_stdout=max_stdout, timeout_sec=timeout_sec)
+sys.stdout.write(json.dumps({
+    "ok": out.ok,
+    "stdout": out.stdout,
+    "error": out.error,
+    "hack_flags": out.hack_flags,
+}))
+"""
+
+
+def run_isolated_python(
+    source: str,
+    prelude: str = "",
+    max_stdout: int = 4000,
+    timeout_sec: float = 5.0,
+    max_mem_mb: int = 512,
+) -> ExecOutcome:
+    """Execute untrusted Python in a fresh OS subprocess with rlimits, stripped env, and process-group SIGKILL."""
+    flags = check_ast_safety(source)
+    if flags:
+        return ExecOutcome(ok=False, stdout="", error=f"sandbox_blocked:{','.join(flags)}", namespace={}, hack_flags=flags)
+
+    pkg_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    clean_env = {
+        "PATH": "",
+        "PYTHONHASHSEED": "0",
+        "PYTHONPATH": pkg_root,
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+    }
+    payload = json.dumps(
+        {
+            "source": source,
+            "prelude": prelude,
+            "max_stdout": max_stdout,
+            "timeout_sec": timeout_sec,
+            "max_mem_mb": max_mem_mb,
+        }
+    )
+    proc = subprocess.Popen(
+        [sys.executable, "-c", _ISOLATED_RUNNER],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        env=clean_env,
+        start_new_session=True,
+    )
+    try:
+        stdout_raw, stderr_raw = proc.communicate(payload, timeout=timeout_sec + 1.0)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait()
+        return ExecOutcome(
+            ok=False,
+            stdout="",
+            error=f"IsolatedSandboxTimeout: killed process group after {timeout_sec:.1f}s",
+            namespace={},
+            hack_flags=["resource_timeout"],
+        )
+
+    if proc.returncode != 0:
+        err = (stderr_raw or "").strip()[:300] or f"child exited with code {proc.returncode}"
+        return ExecOutcome(
+            ok=False,
+            stdout="",
+            error=f"IsolatedSandboxCrash: {err}",
+            namespace={},
+            hack_flags=["resource_limit_or_crash"],
+        )
+
+    try:
+        data = json.loads(stdout_raw)
+    except json.JSONDecodeError as exc:
+        return ExecOutcome(
+            ok=False,
+            stdout=stdout_raw[:max_stdout],
+            error=f"IsolatedSandboxIPCError: {exc}",
+            namespace={},
+            hack_flags=[],
+        )
+
+    return ExecOutcome(
+        ok=bool(data.get("ok")),
+        stdout=str(data.get("stdout", ""))[:max_stdout],
+        error=data.get("error"),
+        namespace={},
+        hack_flags=list(data.get("hack_flags", [])),
+    )

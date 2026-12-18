@@ -20,6 +20,7 @@ HARD_SHOWCASE_SEEDS: dict[str, list[int]] = {
     "interp_audit": [7],         # jacobian_underfitting (low value nRMSE, high dY/dX nRMSE)
     "pq_quorum": [2],            # 2 interacting flaws: duplicate_quorum_signer + non_canonical_state_root
     "privacy_capability": [4],   # 2 interacting flaws: redaction_length_oracle + taint_to_authority_leak
+    "stark_air_audit": [0],      # 2 interacting flaws across 3 modules (transcript.py, blinding.py, verifier.py)
     "zk_soundness": [6],         # 2 interacting flaws: missing_base4_range_check + unbound_digit_transcript
 }
 
