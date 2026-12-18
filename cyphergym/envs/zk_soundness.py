@@ -318,14 +318,34 @@ class ZkSoundnessEnv(CypherGymEnv):
             return {}, [], f"patch_runtime_error:{type(exc).__name__}:{exc}"
 
         fuzz_rng = random.Random(self._seed ^ 0x5A11_9901)
-        fuzz = fuzz_zk_verifier(
-            verify_fn=ver_fn,
-            make_honest_proof=lambda sec, dom: _prove_with_fs(fs_fn, sec, [sec & 3, (sec >> 2) & 3, (sec >> 4) & 3, (sec >> 6) & 3], dom, fuzz_rng),
-            field_p=PRIME_P,
-            domain=self._domain_tag,
-            seed=self._seed,
-            n_trials=36,
-        )
+        try:
+            fuzz = fuzz_zk_verifier(
+                verify_fn=ver_fn,
+                make_honest_proof=lambda sec, dom: _prove_with_fs(
+                    fs_fn,
+                    sec,
+                    [(sec >> (2 * k)) & 3 for k in range(self._digits_len)],
+                    dom,
+                    fuzz_rng,
+                ),
+                field_p=PRIME_P,
+                domain=self._domain_tag,
+                seed=self._seed,
+                n_trials=36,
+            )
+            fuzz_trials, fuzz_failures, fuzz_passed, fuzz_cex = (
+                fuzz.trials,
+                fuzz.failures,
+                fuzz.passed,
+                fuzz.counterexamples[:3],
+            )
+        except Exception as exc:
+            fuzz_trials, fuzz_failures, fuzz_passed, fuzz_cex = (
+                36,
+                1,
+                False,
+                [{"kind": "fuzz_runtime_error", "error": str(exc)}],
+            )
         return {
             "honest_pass": honest_pass,
             "honest_total": honest_total,
@@ -333,10 +353,10 @@ class ZkSoundnessEnv(CypherGymEnv):
             "mutants_caught": mutants_caught,
             "mutants_total": mutants_total,
             "soundness_rate": mutants_caught / mutants_total,
-            "fuzz_trials": fuzz.trials,
-            "fuzz_failures": fuzz.failures,
-            "fuzz_passed": fuzz.passed,
-            "fuzz_counterexamples": fuzz.counterexamples[:3],
+            "fuzz_trials": fuzz_trials,
+            "fuzz_failures": fuzz_failures,
+            "fuzz_passed": fuzz_passed,
+            "fuzz_counterexamples": fuzz_cex,
         }, [], None
 
     def _execute_action(self, action: Action) -> tuple[dict[str, Any], float, bool]:

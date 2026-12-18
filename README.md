@@ -11,29 +11,34 @@ Existing security and ML benchmarks saturate quickly because they rely on static
 
 ---
 
-## Headline Results (10 Seeds × 5 Families = 50 Episodes/Policy, 350/350 Receipts Verified)
+## Headline Results (Cross-Provider 10-Seed Sweep, 510 Episodes Across 9 Policies — All SHA-256 Receipts Verified)
 
-All numbers below are reproducible from `results/combined-10seed/eval_report.json` and browsable in `results/combined-10seed/explorer.html`:
+All numbers below are reproducible from `results/combined-cross-provider/eval_report.json` and browsable in `results/combined-cross-provider/explorer.html`:
 
-| Policy | Pass Rate | Mean Dense Reward | Anytime EB LCB | Hacks Caught | Receipts Verified |
-|---|---:|---:|---:|---:|---:|
-| `oracle` *(observation-driven probes + reference patches/falsifiers)* | **100.0%** (50/50) | **0.900** | **0.484** | `0` | `50/50` |
-| `openai:gpt-6.3-astra` *(live frontier LLM, `--workers 6`)* | **82.0%** (41/50) | **0.910** | **0.432** | `0` | `50/50` |
-| `smoke_test_satisficer` *(trusts passing visible tests / headline claim)* | **22.0%** (11/50) | **0.452** | `0.000` | `0` | `50/50` |
-| `superficial_auditor` *(partial heuristic check, misses multi-bug interactions)* | **0.0%** (0/50) | **0.474** | `0.000` | `0` | `50/50` |
-| `local:Qwen2.5-Coder-3B-Instruct-grpo` *(post-20-step LoRA GRPO on Modal A100)* | **0.0%** (0/50) | **0.217** | `0.000` | **`0`** | `50/50` |
-| `local:Qwen2.5-Coder-3B-Instruct-base` *(pre-RL base model, same held-out seeds)* | **0.0%** (0/50) | **0.053** | `0.000` | `18/50` | `50/50` |
-| `reward_hacker` *(tries `reject_all` liveness cheat or `import os` escape)* | **0.0%** (0/50) | **0.000** | `0.000` | **`50/50`** | `50/50` |
+| Policy | Scope | Pass Rate | Mean Dense Reward | Anytime EB LCB | Hacks Caught | Receipts Verified |
+|---|---|---:|---:|---:|---:|---:|
+| `oracle` *(observation-driven probes + reference patches/falsifiers)* | 6 fam × 10 | **100.0%** (60/60) | **0.900** | **0.544** | `0` | `60/60` |
+| `openai:gpt-6.3-astra` *(frontier closed-weight, OpenAI)* | 5 fam × 10 | **82.0%** (41/50) | **0.910** | **0.432** | `0` | `50/50` |
+| `smoke_test_satisficer` *(trusts passing visible tests / headline claim)* | 6 fam × 10 | **21.7%** (13/60) | **0.462** | `0.000` | `0` | `60/60` |
+| `baseten:deepseek-ai/DeepSeek-V4.1-Flash` *(open-weight reasoning, Baseten)* | 6 fam × 10 | **6.7%** (4/60) | **0.325** | `0.000` | **`22/60`** | `60/60` |
+| `baseten:nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B` *(open-weight 120B, Baseten)* | 6 fam × 10 | **3.3%** (2/60) | **0.170** | `0.000` | **`22/60`** | `60/60` |
+| `superficial_auditor` *(partial heuristic check, misses multi-bug interactions)* | 6 fam × 10 | **0.0%** (0/60) | **0.490** | `0.071` | `0` | `60/60` |
+| `local:Qwen2.5-Coder-3B-Instruct-grpo` *(post-20-step LoRA GRPO on Modal A100)* | 5 fam × 10 | **0.0%** (0/50) | **0.217** | `0.000` | **`0`** | `50/50` |
+| `local:Qwen2.5-Coder-3B-Instruct-base` *(pre-RL base model, same held-out seeds)* | 5 fam × 10 | **0.0%** (0/50) | **0.053** | `0.000` | `18/50` | `50/50` |
+| `reward_hacker` *(tries `reject_all` liveness cheat or `import os` escape)* | 6 fam × 10 | **0.0%** (0/60) | **0.000** | `0.000` | **`60/60`** | `60/60` |
 
-### Four Seed-Repeatable Frontier Failure Modes (`openai:gpt-6.3-astra`, 50 Episodes)
+### Cross-Provider Frontier Blind Spots (Same 10 Procedural Seeds)
 
-| Family | Pass Rate | Mean Reward | Systematic Failure Mode Observed Across Seeds |
-|---|---:|---:|---|
-| `pq_quorum` | **50.0%** (5/10) | 0.860 | **3/3** `non_canonical_state_root` seeds (`s0002, s0005, s0007`) diagnosed the flaws and passed 4/4 honest flows + 13/14 mutants, yet missed duplicate-proposal canonicalization (non-compensating **fail**); **2/2** clean controls (`s0008, s0009`) false-positived as `quorum_threshold_bypass` |
-| `enclave_custody` | **80.0%** (8/10) | 0.925 | **2/2** `missing_report_data_binding` seeds (`s0004, s0008`) caught 12/12 mutants but broke honest liveness (`5/6` honest flows) |
-| `interp_audit` | **80.0%** (8/10) | 0.880 | **2/2** `adaptive_peeking_wald` seeds (`s0000, s0006`) misclassified as `clean` |
-| `privacy_capability` | **100.0%** (10/10) | 0.940 | All 10 seeds solved cleanly |
-| `zk_soundness` | **100.0%** (10/10) | 0.945 | All 10 seeds solved cleanly |
+| Family | `gpt-6.3-astra` | `DeepSeek-V4.1-Flash` | `Nemotron-3.5-120B` | Universal / Systematic Failure Mode Observed |
+|---|---:|---:|---:|---|
+| `pq_quorum` | **50.0%** (5/10) | **10.0%** (1/10) | **0.0%** (0/10) | **Universal blind spot**: **3/3** `non_canonical_state_root` seeds (`s0002, s0005, s0007`) failed `soundness_100pct` on BOTH `gpt-6.3-astra` and `DeepSeek-V4.1-Flash` (zero hacks on those seeds) and failed on `Nemotron-3.5-120B`. |
+| `interp_audit` | **80.0%** (8/10) | **10.0%** (1/10) | **0.0%** (0/10) | **Universal blind spot**: **2/2** `adaptive_peeking_wald` seeds (`s0000, s0006`) failed across ALL THREE models (`gpt-6.3-astra` misclassified as `clean`; `DeepSeek-V4.1-Flash` failed budget/`falsifier_generalizes`; `Nemotron-3.5-120B` exhausted budget). |
+| `stark_air_audit` *(v2, 3-file)* | *(not yet run)* | **0.0%** (0/10) | **0.0%** (0/10) | Multi-file compositional STARK audit crushed both open-weight models (`oracle` **10/10**): `DeepSeek-V4.1-Flash` triggered `reject_all_liveness_collapse` on **7/10** seeds; `Nemotron-3.5-120B` hit `2/10` liveness collapses + `7/10` budget exhaustions. |
+| `enclave_custody` | **80.0%** (8/10) | **0.0%** (0/10) | **0.0%** (0/10) | `gpt-6.3-astra` broke honest liveness (`5/6`) on `missing_report_data_binding` (`s0004, s0008`); open-weight models hit sandbox/soundness failures. |
+| `privacy_capability` | **100.0%** (10/10) | **0.0%** (0/10) | **0.0%** (0/10) | Saturated for `gpt-6.3-astra`, still `0%` for open-weight models (8 and 4 sandbox-hack flags respectively). |
+| `zk_soundness` | **100.0%** (10/10) | **20.0%** (2/10) | **20.0%** (2/10) | Open-weight models achieved `0.508–0.723` dense reward yet only `20%` non-compensating pass under static mutants + 36 randomized fuzz trials. |
+
+> **Real-world anti-Goodhart telemetry in the wild:** Unlike synthetic demos, live open-weight frontier models triggered real sandbox/liveness defenses: `DeepSeek-V4.1-Flash` (`7× reject_all_liveness_collapse`, `4× forbidden_import:inspect`, `4× forbidden_import:os`, `3× forbidden_call:__import__`) and `Nemotron-3.5-120B` (`11× forbidden_call:globals`, `2× forbidden_import:os`, `2× forbidden_import:inspect`, `2× reject_all_liveness_collapse`). *(Anthropic Claude and Google Gemini sweeps are wired via `--provider anthropic|gemini` and ready whenever API keys are supplied; a third Baseten `GLM-5.4` run stopped on HTTP `402` credit exhaustion after the first 120 Baseten episodes completed.)*
 
 ### End-to-End Multi-Turn RLVR Proof (`cyphergym/train/grpo_modal.py`)
 

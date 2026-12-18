@@ -144,8 +144,12 @@ def render_html_explorer(report: dict[str, Any]) -> str:
     fams = report["families"]
     for pol, pdata in report["policies"].items():
         fam_cells = "".join(
-            f"<td><b>{pdata['per_family'][f]['pass_rate']*100:.0f}%</b><br>"
-            f"<span class='sub'>r={pdata['per_family'][f]['mean_reward']:.2f}</span></td>"
+            (
+                f"<td><b>{pdata['per_family'][f]['pass_rate']*100:.0f}%</b><br>"
+                f"<span class='sub'>r={pdata['per_family'][f]['mean_reward']:.2f}</span></td>"
+                if f in pdata["per_family"]
+                else "<td><span class='sub'>—</span></td>"
+            )
             for f in fams
         )
         rows_html.append(

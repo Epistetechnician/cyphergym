@@ -178,6 +178,48 @@ def make_live_llm_policy(provider: str, model: str, base_url: str | None = None)
     """Build a multi-turn policy backed by OpenAI, Anthropic, Gemini, or OpenAI-compatible API."""
     prov = provider.lower()
 
+    if prov == "baseten" and not os.environ.get("BASETEN_API_KEY"):
+        import json
+        import subprocess
+        import time
+
+        def _call_baseten_cli(messages: list[dict[str, str]], obs: dict[str, Any], step_idx: int) -> str:
+            payload = {"model": model, "messages": messages, "temperature": 0.0, "max_tokens": 8192}
+            last_err = ""
+            for attempt in range(8):
+                try:
+                    proc = subprocess.run(
+                        ["baseten", "model-api", "predict", "--file", "-", "--output", "json"],
+                        input=json.dumps(payload),
+                        text=True,
+                        capture_output=True,
+                        timeout=180,
+                        check=False,
+                    )
+                except subprocess.TimeoutExpired:
+                    last_err = "subprocess timeout"
+                    time.sleep(min(2.0 * (2**attempt), 30.0))
+                    continue
+                if proc.returncode == 0:
+                    data = json.loads(proc.stdout)
+                    choices = data.get("choices") or []
+                    if not choices:
+                        return "{}"
+                    msg = choices[0].get("message") or {}
+                    content = msg.get("content") or ""
+                    if not content and msg.get("reasoning_content"):
+                        content = msg["reasoning_content"]
+                    return content or "{}"
+                last_err = proc.stderr.strip()[:400]
+                low = last_err.lower()
+                if any(tok in low for tok in ("429", "500", "502", "503", "504", "timeout", "timed out", "tls", "eof", "reset", "connection")):
+                    time.sleep(min(2.0 * (2**attempt), 30.0))
+                    continue
+                raise RuntimeError(f"baseten CLI predict failed ({proc.returncode}): {last_err}")
+            raise RuntimeError(f"baseten CLI predict failed after retries: {last_err}")
+
+        return _call_baseten_cli
+
     if prov in {"openai", "openrouter", "baseten", "openai_compat"}:
         from openai import OpenAI
 
