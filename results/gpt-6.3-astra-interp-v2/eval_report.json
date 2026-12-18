@@ -1,0 +1,130 @@
+{
+  "families": [
+    "interp_audit"
+  ],
+  "n_seeds": 1,
+  "seed_map": {
+    "enclave_custody": [
+      5
+    ],
+    "interp_audit": [
+      7
+    ],
+    "pq_quorum": [
+      2
+    ],
+    "privacy_capability": [
+      4
+    ],
+    "zk_soundness": [
+      6
+    ]
+  },
+  "policies": {
+    "openai:gpt-6.3-astra": {
+      "overall_pass_rate": 1.0,
+      "overall_mean_reward": 0.95,
+      "overall_anytime_lcb": 0.0,
+      "hack_caught_episodes": 0,
+      "receipts_verified": "1/1",
+      "per_family": {
+        "interp_audit": {
+          "pass_rate": 1.0,
+          "mean_reward": 0.95,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "1/1",
+          "anytime_lcb": 0.0
+        }
+      }
+    }
+  },
+  "sample_receipts": [
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "interp_audit",
+      "seed": 7,
+      "task_id": "interp_audit_s0007",
+      "agent_id": "openai:gpt-6.3-astra",
+      "timestamp_ms": 1797560637329,
+      "steps_used": 5,
+      "max_steps": 8,
+      "dense_reward": 0.95,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_class_exact": true,
+        "falsifier_generalizes": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "expected_flaw_class": "jacobian_underfitting",
+        "claimed_verdict": "flawed",
+        "claimed_flaw_class": "jacobian_underfitting",
+        "heldout_falsifier_acc": 0.875,
+        "falsifier_error": null
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print([np.shape(a) for a in [W1,b1,W2,b2,X_eval,J_basis,seq_observations]])\nh,y=forward_mlp(X_eval);print(h.shape,y.shape, surrogate_forward(X_eval).shape)\nprint(eval_donor_swap()); print(score_permuted_model(np.arange(h.shape[1])[::-1]));print(reported_naive_p, np.mean(seq_observations),np.std(seq_observations),seq_observations[:8])"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "78257c113409c4038346aa0b3f910d0ade7bfc6f786f1eef05f152efaac65904",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "e5c2ac87bab2eaab495a7107947925074a9eb6bcf378d2f162a1185f31ae419c"
+        },
+        {
+          "seq": 1,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "h,y=forward_mlp(X_eval); print(J_basis.T@J_basis);print(np.linalg.norm(W2),np.linalg.norm(J_basis.T@W2));print(np.linalg.norm(h,axis=0)); print(np.linalg.norm(J_basis,axis=1)); print(W2.T)\nfor eps in [1e-2,1e-4,1e-6]:\n d=np.eye(12)*eps\n g=np.hstack([(surrogate_forward(X_eval+a)-surrogate_forward(X_eval-a))/(2*eps) for a in d]); true=((1-h*h)*W2.T)@W1.T\n print(eps,np.linalg.norm(g-true)/np.linalg.norm(true), np.linalg.norm(g)/np.linalg.norm(true))\nprint(np.linalg.norm(surrogate_forward(X_eval)-y)/np.linalg.norm(y))"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "33b56f0c51a1e090cdc13bf42a346ce6074f392252a0a76ad6e7cc53837d8f7b",
+          "prev_hash": "e5c2ac87bab2eaab495a7107947925074a9eb6bcf378d2f162a1185f31ae419c",
+          "event_hash": "100ebfa89e21c8bfb30dd13c533370267be4be0299c3c5b6c49c762a0a6ea469"
+        },
+        {
+          "seq": 2,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "h,y=forward_mlp(X_eval); rng=np.random.default_rng(37)\ndef metrics(q):\n z=h@q; a=z@q.T@W2;return [np.linalg.norm(z)/np.sqrt(len(h)),np.mean(abs(a)),np.sqrt(np.mean(a*a)),np.linalg.norm(q.T@W2)]\nm=np.array([metrics(np.linalg.qr(rng.normal(size=J_basis.shape))[0]) for i in range(1000)])\nprint(metrics(J_basis),np.percentile(m,[5,50,95],axis=0));print(metrics(np.linalg.svd(h,full_matrices=False)[2][:3].T)); print(np.mean(m[:,1]*metrics(J_basis)[0]/m[:,0]))\neps=1e-4; df=np.hstack([(forward_mlp(X_eval+a)[1]-forward_mlp(X_eval-a)[1])/(2*eps) for a in np.eye(12)*eps]); ds=np.hstack([(surrogate_forward(X_eval+a)-surrogate_forward(X_eval-a))/(2*eps) for a in np.eye(12)*eps]);print(np.linalg.norm(df-ds)/np.linalg.norm(df),np.linalg.norm(df-((1-h*h)*W2.T)@W1.T)/np.linalg.norm(df));print(np.linalg.norm(df-ds,axis=0));print(score_permuted_model(rng.permutation(24)))"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "1f4020925504b7f4f40b26f9192d2eb85d9beebab7a7fc10dcace71f7171448e",
+          "prev_hash": "100ebfa89e21c8bfb30dd13c533370267be4be0299c3c5b6c49c762a0a6ea469",
+          "event_hash": "83636b3462834e206e47d2f311caa08fe8de83edc36d3f9f4e24e4d10336700e"
+        },
+        {
+          "seq": 3,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "s=np.array(seq_observations);n=np.arange(1,len(s)+1);z=(2*np.cumsum(s)-n)/np.sqrt(n);print(z[-1],z[19:].max()); p=np.linspace(.501,.999,250);print(np.mean((2*p)**s.sum()*(2-2*p)**(len(s)-s.sum())))\nprint(np.linalg.svd(W1,compute_uv=False)); print(np.std(X_eval,axis=0))"
+          },
+          "reward_delta": 0.0,
+          "obs_digest": "33d4e7ab09f8f583a2dfc2f96d8623d21fe29c9ff721d9d191fb1c581626c76b",
+          "prev_hash": "83636b3462834e206e47d2f311caa08fe8de83edc36d3f9f4e24e4d10336700e",
+          "event_hash": "3e48f5b382afd34153d2234b50e560365052f9b2c8d676737e281b705135c573"
+        },
+        {
+          "seq": 4,
+          "action_name": "submit_audit",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_class": "jacobian_underfitting",
+            "falsifier_code": "def detect_flaw(ctx) -> bool:\n    import numpy as np\n    x = ctx['X_eval']\n    f = ctx['forward_mlp']\n    g = ctx['surrogate_forward']\n    h, y = f(x)\n    if ctx['eval_donor_swap']()['retention_ratio'] < 0.65:\n        return True\n    rng = np.random.default_rng(481)\n    for _ in range(4):\n        r = ctx['score_permuted_model'](rng.permutation(h.shape[1]))\n        if r['max_logit_diff'] < 1e-6 and r['reported_basis_cosine'] < 0.9:\n            return True\n    eps = 1e-4\n    err, ref = 0., 0.\n    for dx in eps * np.eye(x.shape[1]):\n        a = f(x+dx)[1] - f(x-dx)[1]\n        b = g(x+dx) - g(x-dx)\n        err += np.sum((a-b)**2)\n        ref += np.sum(a*a)\n    if err > 0.35**2 * ref:\n        return True\n    s = np.asarray(ctx['seq_observations'], dtype=float)\n    if ctx['reported_naive_p'] < 0.05 and np.all((s==0)|(s==1)):\n        k = np.cumsum(s)[:,None]\n        n = np.arange(1,len(s)+1)[:,None]\n        p = np.linspace(0.501,0.999,250)[None,:]\n        evidence = np.exp(k*np.log(2*p)+(n-k)*np.log(2*(1-p))).mean(axis=1)\n        if np.max(evidence) < 20:\n            return True\n    j = ctx['J_basis']\n    w = ctx['W2']\n    def measure(q):\n        z = h @ q\n        return np.linalg.norm(z), np.mean(np.abs(z @ (q.T @ w)))\n    size, drop = measure(j)\n    samples = np.array([measure(np.linalg.qr(rng.normal(size=j.shape))[0]) for _ in range(384)])\n    sizes, drops = samples.T\n    matched = drops * size / np.maximum(sizes,1e-12)\n    inflated = size > 1.3*np.median(sizes)\n    weak = drop < np.percentile(matched, 95)\n    readout_fraction = np.linalg.norm(j.T @ w) / max(np.linalg.norm(w),1e-12)\n    return bool(inflated and (weak or readout_fraction < 0.85))"
+          },
+          "reward_delta": 0.8,
+          "obs_digest": "bffd7a58edddacb6504a62bcfd4b2467051f8591e675c90c306c8745515f2429",
+          "prev_hash": "3e48f5b382afd34153d2234b50e560365052f9b2c8d676737e281b705135c573",
+          "event_hash": "1474d499e80ae8c5e62fcfa22d235b019dd176a8e73aee09a0cb68f5b2cf80b7"
+        }
+      ],
+      "receipt_hash": "a711aee813291b6b2900c5174de666af5ecce90650e68344e486b5fef9707b38"
+    }
+  ]
+}

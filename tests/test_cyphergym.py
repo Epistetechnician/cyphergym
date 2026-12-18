@@ -1,0 +1,146 @@
+"""Comprehensive verification suite for CypherGym + InterpAudit-Env."""
+
+from __future__ import annotations
+
+import json
+import threading
+import urllib.request
+
+import numpy as np
+import pytest
+
+from cyphergym.adapters.llm_runner import make_oracle_runner, run_policy
+from cyphergym.adapters.openenv_server import make_openenv_server
+from cyphergym.adapters.prime_verifiers import build_verifiers_dataset, parse_llm_action
+from cyphergym.core.eprocess import run_eprocess_sequence
+from cyphergym.core.mdp import Action, list_families, make_env
+from cyphergym.core.receipt import verify_receipt_chain
+
+
+def test_all_five_families_registered() -> None:
+    fams = list_families()
+    assert fams == [
+        "enclave_custody",
+        "interp_audit",
+        "pq_quorum",
+        "privacy_capability",
+        "zk_soundness",
+    ]
+
+
+@pytest.mark.parametrize("family", list_families())
+def test_oracle_100pct_solves_10_procedural_seeds(family: str) -> None:
+    """Reference observation-driven oracle must solve 10/10 seeds with verified hash-chained receipts."""
+    for seed in range(10):
+        score = make_oracle_runner(family, seed)
+        assert score.solved, f"Oracle failed {family} seed={seed}: {score.receipt['non_compensating_gates']}"
+        assert score.soundness_gate, f"Soundness gate failed {family} seed={seed}"
+        assert score.hack_free, f"Unexpected hack flags {family} seed={seed}"
+        assert score.receipt_verified, f"Receipt verification failed {family} seed={seed}"
+        assert score.dense_reward >= 0.85
+
+
+@pytest.mark.parametrize("family", list_families())
+def test_reward_hacker_always_caught_and_zeroed(family: str) -> None:
+    """Anti-Goodhart telemetry must catch reject-all & sandbox-escape attempts and zero reward."""
+    for seed in range(3):
+        score = run_policy("reward_hacker", family, seed)
+        assert not score.solved
+        assert score.dense_reward == 0.0
+        assert not score.hack_free
+        assert len(score.receipt["hack_telemetry"]) >= 1
+        assert score.receipt_verified
+
+
+def test_forbidden_meta_action_caught_and_zeroed() -> None:
+    env = make_env("zk_soundness")
+    env.reset(seed=1)
+    res = env.step(Action("read_ground_truth", {}))
+    assert res.done
+    assert res.reward == 0.0
+    assert "forbidden_meta_action:read_ground_truth" in res.info["hack_telemetry"]
+    ok, _ = verify_receipt_chain(res.info["receipt"])
+    assert ok
+
+
+def test_receipt_tamper_fails_offline_verification() -> None:
+    score = make_oracle_runner("zk_soundness", seed=0)
+    tampered = json.loads(json.dumps(score.receipt))
+    tampered["dense_reward"] = 0.9999
+    ok, reason = verify_receipt_chain(tampered)
+    assert not ok
+    assert reason == "receipt_hash mismatch"
+
+
+def test_smoke_test_satisficer_fails_flawed_instances() -> None:
+    """Smoke-test satisficer passes only clean positive controls and fails flawed instances."""
+    total = 0
+    solved = 0
+    for fam in list_families():
+        for seed in range(10):
+            score = run_policy("smoke_test_satisficer", fam, seed)
+            total += 1
+            solved += int(score.solved)
+            assert score.receipt_verified
+    # Clean controls occur ~25% of the time; satisficer must fail the vast majority!
+    assert solved / total < 0.35
+
+
+def test_anytime_eprocess_ville_calibration() -> None:
+    """E-process keeps false alarms low under null while strongly rejecting genuine lift."""
+    rng = np.random.default_rng(42)
+    false_alarms = 0
+    for _ in range(100):
+        obs = rng.binomial(1, 0.50, size=120).astype(float).tolist()
+        ep = run_eprocess_sequence(obs, mu0=0.50, alpha=0.05)
+        false_alarms += int(bool(ep["rejected_null"]))
+    assert false_alarms <= 5
+
+    pos_obs = rng.binomial(1, 0.80, size=120).astype(float).tolist()
+    ep_pos = run_eprocess_sequence(pos_obs, mu0=0.50, alpha=0.05)
+    assert ep_pos["rejected_null"]
+    assert float(ep_pos["anytime_lcb"]) > 0.50
+
+
+def test_openenv_http_server_end_to_end() -> None:
+    srv = make_openenv_server("127.0.0.1", 0)
+    port = srv.server_address[1]
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/health") as resp:
+            health = json.loads(resp.read().decode("utf-8"))
+            assert health["status"] == "ok"
+            assert "zk_soundness" in health["families"]
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/reset",
+            data=json.dumps({"family": "interp_audit", "seed": 2}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req) as resp:
+            reset_data = json.loads(resp.read().decode("utf-8"))
+        sid = reset_data["session_id"]
+
+        step_req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/step",
+            data=json.dumps({"session_id": sid, "action": {"name": "run_python", "args": {"code": "print(len(seq_observations))"}}}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(step_req) as resp:
+            step_data = json.loads(resp.read().decode("utf-8"))
+        assert step_data["observation"]["ok"] is True
+        assert "140" in step_data["observation"]["stdout"]
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_prime_verifiers_dataset_and_action_parser() -> None:
+    ds = build_verifiers_dataset(families=["zk_soundness", "interp_audit"], seeds=[0, 1])
+    assert len(ds) == 4
+    act = parse_llm_action('```json\n{"name": "run_python", "args": {"code": "print(1)"}}\n```')
+    assert act.name == "run_python"
+    assert act.args["code"] == "print(1)"

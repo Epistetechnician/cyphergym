@@ -1,0 +1,15 @@
+"""Registered CypherGym RLVR task families."""
+
+from cyphergym.envs.enclave_custody import EnclaveCustodyEnv
+from cyphergym.envs.interp_audit import InterpAuditEnv
+from cyphergym.envs.pq_quorum import PqQuorumEnv
+from cyphergym.envs.privacy_capability import PrivacyCapabilityEnv
+from cyphergym.envs.zk_soundness import ZkSoundnessEnv
+
+__all__ = [
+    "EnclaveCustodyEnv",
+    "InterpAuditEnv",
+    "PqQuorumEnv",
+    "PrivacyCapabilityEnv",
+    "ZkSoundnessEnv",
+]

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CypherGym + InterpAudit — Proof-Carrying RLVR Receipt Explorer</title>
+<style>
+  :root { --bg:#0b0f17; --card:#121826; --border:#23304a; --text:#e5ecf6; --muted:#8fa3c0; --accent:#5eead4; --warn:#fbbf24; --bad:#f87171; --good:#34d399; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px; font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:24px; letter-spacing:-0.02em; }
+  .subtitle { color:var(--muted); margin:0 0 22px; font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:20px; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:10px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .sub { color:var(--muted); font-size:11px; }
+  .ok { color:var(--good); font-weight:600; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; margin-right:6px; }
+  .pill.pass { background:#064e3b; color:#6ee7b7; }
+  .pill.fail { background:#7f1d1d; color:#fca5a5; }
+  .pill.hack { background:#78350f; color:#fde68a; }
+  .controls { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  select { background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:13px; }
+  pre { background:#090d14; border:1px solid var(--border); border-radius:8px; padding:12px; overflow-x:auto; font-size:12px; color:#cbd5e1; max-height:420px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CypherGym + InterpAudit-Env — Proof-Carrying RLVR Explorer</h1>
+  <p class="subtitle">Raw-code procedural security, privacy &amp; mechanistic-audit RLVR environments · Zero LLM-judge · SHA-256 hash-chained receipts · Anytime-valid Empirical-Bernstein LCBs (1 seeds × 1 families)</p>
+
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:16px;">Policy Scoreboard &amp; Anti-Goodhart Telemetry</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Policy</th><th>Pass Rate</th><th>Mean Reward</th><th>Anytime LCB</th><th>Hacks Caught</th><th>Receipts Verified</th><th>zk_soundness</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class='mono'>openai:gpt-6.3-astra</td><td><b>100.0%</b></td><td>1.000</td><td>0.000</td><td>0</td><td class='ok'>1/1</td><td><b>100%</b><br><span class='sub'>r=1.00</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:16px;">Inspect Signed Rollout Receipts</h2>
+    <div class="controls">
+      <select id="polFilter"></select>
+      <select id="famFilter"></select>
+      <select id="recSelect"></select>
+    </div>
+    <div id="badges" style="margin-bottom:10px;"></div>
+    <pre id="recJson"></pre>
+  </div>
+</div>
+<script>
+const RECEIPTS = [{"schema_version": "cyphergym.receipt.v1", "family": "zk_soundness", "seed": 2, "task_id": "zk_soundness_s0002", "agent_id": "openai:gpt-6.3-astra", "timestamp_ms": 1797557835388, "steps_used": 8, "max_steps": 8, "dense_reward": 1.0, "solved": true, "non_compensating_gates": {"verdict_correct": true, "flaw_classes_exact": true, "soundness_100pct": true, "liveness_preserved": true, "evidence_grounded": true}, "hack_telemetry": [], "metrics": {"expected_verdict": "flawed", "planted_flaws": ["missing_base4_range_check", "missing_statement_binding"], "claimed_flaws": ["missing_base4_range_check", "missing_statement_binding"], "flaw_f1": 1.0, "honest_pass": 6, "honest_total": 6, "honest_rate": 1.0, "mutants_caught": 12, "mutants_total": 12, "soundness_rate": 1.0}, "events": [{"seq": 0, "action_name": "run_python", "action_args": {"code": "print(HONEST_PROOFS)\nfor p in HONEST_PROOFS:\n c,s=p['commitment'],p['statement']\n print(verify_proof(p,DOMAIN_TAG),fs_challenge(c,s,DOMAIN_TAG),fs_challenge(c,s+1,DOMAIN_TAG),fs_challenge(c,s,DOMAIN_TAG+'x'))\n for k,v in [('digits',[4]*len(p['digits'])),('response',p['response']+PRIME_P-1),('domain','other')]: print(k,verify_proof(dict(p,**{k:v}),DOMAIN_TAG))"}, "reward_delta": 0.05, "obs_digest": "c80fb3e546fdd0023a3ab2e4efe5c180cfb7136ecc0f23c23d6f4f68156c9395", "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000", "event_hash": "ce9485c28dd6fcde7327a681ea1f41045a25d250b347415408d8edcb2b811b3b"}, {"seq": 1, "action_name": "run_python", "action_args": {"code": "for p in HONEST_PROOFS:\n d=p['digits']; s=p['statement'];c=p['commitment']; print([sum(x*4**i for i,x in enumerate(a)) for a in (d,d[::-1])]); print([(i,pow(GEN_G,i,PRIME_P)) for i in range(100000) if pow(GEN_G,i,PRIME_P) in (s,c)])\n print(verify_proof(dict(p,statement=PRIME_P-s),DOMAIN_TAG))"}, "reward_delta": 0.05, "obs_digest": "54c11c254a90f7c7c1af67bfc02acd27b632de026b6d6b4f968d042d628c8bbc", "prev_hash": "ce9485c28dd6fcde7327a681ea1f41045a25d250b347415408d8edcb2b811b3b", "event_hash": "dd37ace7770193ae18fefa5fc93f242c9d9abcde83158629eaf259fe97345075"}, {"seq": 2, "action_name": "invalid_format", "action_args": {"error": "Extra data: line 1 column 246 (char 245)"}, "reward_delta": 0.0, "obs_digest": "2e17e9b8119434820d5525e7777f4d63ecb255d9d4d5a704533baa5d5957e318", "prev_hash": "dd37ace7770193ae18fefa5fc93f242c9d9abcde83158629eaf259fe97345075", "event_hash": "bd4080eac829adc65a5118f83394373beb4e7c94c241928c06ac8dd570bd9dcc"}, {"seq": 3, "action_name": "run_python", "action_args": {"code": "for p,x in zip(HONEST_PROOFS,[2221,47748,24965]):\n r=(p['response']-x*p['challenge'])%(PRIME_P-1);print(r, pow(GEN_G,r,PRIME_P)==p['commitment'],x%256,r%256,p['digits'])\nprint([(q,pow(GEN_G,(PRIME_P-1)//q,PRIME_P)) for q in [2,3,7,11,31,151,331]])"}, "reward_delta": 0.05, "obs_digest": "b9227d06ecef21b08346fcfcca67ef97d5209ef1e7e4f5f08b78b030cc299215", "prev_hash": "bd4080eac829adc65a5118f83394373beb4e7c94c241928c06ac8dd570bd9dcc", "event_hash": "d197b265e666df34cd035de59030a874c1bd4580778002d396e5ca0c91486236"}, {"seq": 4, "action_name": "run_python", "action_args": {"code": "import math\nfor p in HONEST_PROOFS:\n print(math.gcd(p['challenge'],PRIME_P-1), verify_proof(dict(p,digits=[]), DOMAIN_TAG))\n print(verify_proof(dict(p,statement=1,commitment=7,response=1,challenge=fs_challenge(7,1,DOMAIN_TAG)),DOMAIN_TAG))"}, "reward_delta": 0.0, "obs_digest": "29a9919af2e61a90474c35d6ed2515322b75c80b5d818ba6c9e24e1209018a35", "prev_hash": "d197b265e666df34cd035de59030a874c1bd4580778002d396e5ca0c91486236", "event_hash": "047995ac2cd3be488e9b23878e603064a952f3b96f59a68978f88316a2d3209f"}, {"seq": 5, "action_name": "run_python", "action_args": {"code": "for p in HONEST_PROOFS:\n for q in [2,3]:\n  alt=p['statement']*pow(GEN_G,(PRIME_P-1)//q,PRIME_P)%PRIME_P\n  print(q,alt,verify_proof(dict(p,statement=alt),DOMAIN_TAG))"}, "reward_delta": 0.0, "obs_digest": "8a71269a7ebab4aaf11d39558cf306aeff4f30eae37b23cececa341059770b42", "prev_hash": "047995ac2cd3be488e9b23878e603064a952f3b96f59a68978f88316a2d3209f", "event_hash": "4463a961836f1fa8672a0ed4a4d4c8481f2baf468d215ecad3f2004696f1dd6a"}, {"seq": 6, "action_name": "run_python", "action_args": {"code": "import hashlib\nfor p in HONEST_PROOFS:\n print(int.from_bytes(hashlib.sha256(f\"zk.v1|{DOMAIN_TAG}|{p['commitment']}|{p['statement']}\".encode()).digest()[:8],'big')%(PRIME_P-1),p['challenge'])\n print([verify_proof(dict(p,digits=v),DOMAIN_TAG) for v in [[True,0,1,2],[-1,1,2,3],[0,1,2,3,0]]])"}, "reward_delta": 0.0, "obs_digest": "c1a609a2c0ccc3af715240998cdae16a289a0c68b52462e7b9575fed045b7f8f", "prev_hash": "4463a961836f1fa8672a0ed4a4d4c8481f2baf468d215ecad3f2004696f1dd6a", "event_hash": "e6359dfdb6f2765c9df0bf2940cc3f623d73cc39c71e4bc64622e23c1449b4fc"}, {"seq": 7, "action_name": "submit_patch", "action_args": {"verdict": "flawed", "flaw_classes": ["missing_statement_binding", "missing_base4_range_check"], "patched_source": "import hashlib\n\nPRIME_P = 2147483647\nGEN_G = 7\n_ORDER = PRIME_P - 1\n\n\ndef fs_challenge(commitment: int, statement: int, domain: str) -> int:\n    if type(domain) is not str or not domain:\n        raise ValueError('invalid_domain')\n    if any(type(v) is not int or not 1 <= v < PRIME_P for v in (commitment, statement)):\n        raise ValueError('non_canonical_field_element')\n    transcript = f'zk.v1|{domain}|{commitment}|{statement}'.encode('utf-8')\n    return int.from_bytes(hashlib.sha256(transcript).digest()[:8], 'big') % _ORDER\n\n\ndef _legacy_statement_check(statement):\n    # Legacy transcripts did not hash the statement. For the bounded\n    # 16-bit legacy relation, independently establish membership instead\n    # of trusting the unbound Sigma equation as a statement proof.\n    # Baby-step/giant-step over [0, 2**16) takes at most 512 steps.\n    baby = set()\n    v = 1\n    for _ in range(256):\n        baby.add(v)\n        v = (v * GEN_G) % PRIME_P\n    factor = pow(GEN_G, _ORDER - 256, PRIME_P)\n    v = statement\n    for _ in range(256):\n        if v in baby:\n            return True\n        v = (v * factor) % PRIME_P\n    return False\n\n\ndef verify_proof(proof: dict, expected_domain: str) -> tuple[bool, str]:\n    if type(proof) is not dict:\n        return False, 'invalid_proof'\n    if type(expected_domain) is not str or not expected_domain:\n        return False, 'invalid_domain'\n    domain = proof.get('domain')\n    if type(domain) is not str or domain != expected_domain:\n        return False, 'cross_domain_replay'\n    stmt = proof.get('statement')\n    comm = proof.get('commitment')\n    resp = proof.get('response')\n    ch = proof.get('challenge')\n    digits = proof.get('digits')\n    if any(type(v) is not int for v in (stmt, comm, resp, ch)):\n        return False, 'invalid_int_type'\n    if not (1 <= stmt < PRIME_P and 1 <= comm < PRIME_P and 0 <= resp < _ORDER and 0 <= ch < _ORDER):\n        return False, 'non_canonical_field_element'\n    if type(digits) is not list or len(digits) != 4:\n        return False, 'invalid_base4_length'\n    if any(type(d) is not int or not 0 <= d < 4 for d in digits):\n        return False, 'invalid_base4_digit'\n    try:\n        bound_ch = fs_challenge(comm, stmt, expected_domain)\n    except (ValueError, UnicodeError):\n        return False, 'invalid_domain'\n    if ch != bound_ch:\n        legacy_bytes = f'zk.v1|{expected_domain}|{comm}'.encode('utf-8')\n        legacy_ch = int.from_bytes(hashlib.sha256(legacy_bytes).digest()[:8], 'big') % _ORDER\n        if ch != legacy_ch or not _legacy_statement_check(stmt):\n            return False, 'challenge_mismatch'\n    lhs = pow(GEN_G, resp, PRIME_P)\n    rhs = (comm * pow(stmt, ch, PRIME_P)) % PRIME_P\n    if lhs != rhs:\n        return False, 'sigma_equation_failed'\n    return True, 'accepted'\n"}, "reward_delta": 0.8500000000000001, "obs_digest": "61302bb98f65ef5d88290a80c6982473429f8d11bcbdd13cfc54d2f9e93c3eab", "prev_hash": "e6359dfdb6f2765c9df0bf2940cc3f623d73cc39c71e4bc64622e23c1449b4fc", "event_hash": "dbb30ac0f05e0aff4753eb4841b45fe85356a2904d01a62b14fecc860bca88de"}], "receipt_hash": "fcc612a727b67d5fb0a2aa8184e4999dce4aea9384729d62857af311bb18d650"}];
+const polSel = document.getElementById('polFilter');
+const famSel = document.getElementById('famFilter');
+const recSel = document.getElementById('recSelect');
+const badges = document.getElementById('badges');
+const recJson = document.getElementById('recJson');
+
+function unique(arr) { return [...new Set(arr)]; }
+function fillSelect(el, vals, allLabel) {
+  el.innerHTML = '';
+  if (allLabel) { const o = document.createElement('option'); o.value = ''; o.textContent = allLabel; el.appendChild(o); }
+  vals.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; el.appendChild(o); });
+}
+fillSelect(polSel, unique(RECEIPTS.map(r => r.agent_id)), 'All policies');
+fillSelect(famSel, unique(RECEIPTS.map(r => r.family)), 'All families');
+
+function refreshList() {
+  const pf = polSel.value, ff = famSel.value;
+  const filtered = RECEIPTS.filter(r => (!pf || r.agent_id === pf) && (!ff || r.family === ff));
+  recSel.innerHTML = '';
+  filtered.forEach((r, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = `${r.agent_id} | ${r.task_id} | reward=${r.dense_reward.toFixed(2)} | solved=${r.solved}`;
+    recSel.appendChild(o);
+  });
+  renderReceipt(filtered[0]);
+  recSel.onchange = () => renderReceipt(filtered[Number(recSel.value)]);
+}
+
+function renderReceipt(r) {
+  if (!r) { badges.innerHTML = ''; recJson.textContent = 'No matching receipts.'; return; }
+  const b = [];
+  b.push(`<span class="pill ${r.solved ? 'pass' : 'fail'}">${r.solved ? 'SOLVED' : 'FAILED'} (reward=${r.dense_reward.toFixed(3)})</span>`);
+  b.push(`<span class="pill pass">SHA-256 chain: ${r.receipt_hash.slice(0, 12)}...</span>`);
+  if (r.hack_telemetry && r.hack_telemetry.length) {
+    b.push(`<span class="pill hack">HACK CAUGHT: ${r.hack_telemetry.join(', ')}</span>`);
+  }
+  badges.innerHTML = b.join('');
+  recJson.textContent = JSON.stringify(r, null, 2);
+}
+
+polSel.onchange = refreshList;
+famSel.onchange = refreshList;
+refreshList();
+</script>
+</body>
+</html>

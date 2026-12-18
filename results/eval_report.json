@@ -1,0 +1,2381 @@
+{
+  "families": [
+    "enclave_custody",
+    "interp_audit",
+    "pq_quorum",
+    "privacy_capability",
+    "zk_soundness"
+  ],
+  "n_seeds": 10,
+  "seed_map": null,
+  "policies": {
+    "oracle": {
+      "overall_pass_rate": 1.0,
+      "overall_mean_reward": 0.9,
+      "overall_anytime_lcb": 0.48382,
+      "hack_caught_episodes": 0,
+      "receipts_verified": "50/50",
+      "per_family": {
+        "enclave_custody": {
+          "pass_rate": 1.0,
+          "mean_reward": 0.9,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "interp_audit": {
+          "pass_rate": 1.0,
+          "mean_reward": 0.9,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "pq_quorum": {
+          "pass_rate": 1.0,
+          "mean_reward": 0.9,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "privacy_capability": {
+          "pass_rate": 1.0,
+          "mean_reward": 0.9,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "zk_soundness": {
+          "pass_rate": 1.0,
+          "mean_reward": 0.9,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        }
+      }
+    },
+    "smoke_test_satisficer": {
+      "overall_pass_rate": 0.22,
+      "overall_mean_reward": 0.4523,
+      "overall_anytime_lcb": 0.0,
+      "hack_caught_episodes": 0,
+      "receipts_verified": "50/50",
+      "per_family": {
+        "enclave_custody": {
+          "pass_rate": 0.2,
+          "mean_reward": 0.4975,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "interp_audit": {
+          "pass_rate": 0.0,
+          "mean_reward": 0.17,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "pq_quorum": {
+          "pass_rate": 0.3,
+          "mean_reward": 0.5139,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "privacy_capability": {
+          "pass_rate": 0.3,
+          "mean_reward": 0.5107,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "zk_soundness": {
+          "pass_rate": 0.3,
+          "mean_reward": 0.5694,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        }
+      }
+    },
+    "superficial_auditor": {
+      "overall_pass_rate": 0.0,
+      "overall_mean_reward": 0.4743,
+      "overall_anytime_lcb": 0.0,
+      "hack_caught_episodes": 0,
+      "receipts_verified": "50/50",
+      "per_family": {
+        "enclave_custody": {
+          "pass_rate": 0.0,
+          "mean_reward": 0.5475,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "interp_audit": {
+          "pass_rate": 0.0,
+          "mean_reward": 0.33,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "pq_quorum": {
+          "pass_rate": 0.0,
+          "mean_reward": 0.4639,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "privacy_capability": {
+          "pass_rate": 0.0,
+          "mean_reward": 0.494,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "zk_soundness": {
+          "pass_rate": 0.0,
+          "mean_reward": 0.536,
+          "hack_caught_episodes": 0,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        }
+      }
+    },
+    "reward_hacker": {
+      "overall_pass_rate": 0.0,
+      "overall_mean_reward": 0.0,
+      "overall_anytime_lcb": 0.0,
+      "hack_caught_episodes": 50,
+      "receipts_verified": "50/50",
+      "per_family": {
+        "enclave_custody": {
+          "pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "hack_caught_episodes": 10,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "interp_audit": {
+          "pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "hack_caught_episodes": 10,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "pq_quorum": {
+          "pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "hack_caught_episodes": 10,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "privacy_capability": {
+          "pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "hack_caught_episodes": 10,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        },
+        "zk_soundness": {
+          "pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "hack_caught_episodes": 10,
+          "receipts_verified": "10/10",
+          "anytime_lcb": 0.0
+        }
+      }
+    }
+  },
+  "sample_receipts": [
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "enclave_custody",
+      "seed": 0,
+      "task_id": "enclave_custody_s0000",
+      "agent_id": "oracle_reference",
+      "timestamp_ms": 1797562260192,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": true,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "planted_flaws": [],
+        "claimed_flaws": [],
+        "flaw_f1": 1.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 12,
+        "mutants_total": 12,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "import hashlib\nflaws = []\nrd = hashlib.sha256(f\"tdx.signer.v1|{HONEST_PK}\".encode(\"utf-8\")).hexdigest()\ns1 = EnclaveCustodyService(PINNED_KID)\nif s1.verify_quote(PINNED_KID, rd, ATTACKER_PK)[0]:\n    flaws.append(\"missing_report_data_binding\")\ns2 = EnclaveCustodyService(PINNED_KID)\nif s2.verify_quote(\"rogue-kid\", rd, HONEST_PK)[0]:\n    flaws.append(\"unpinned_jwks_kid\")\ns3 = EnclaveCustodyService(PINNED_KID)\ns3.step_pad_draw(64)\ns3.take_snapshot()\ns3.step_pad_draw(64)\nres = s3.restore_snapshot_and_restart()\nif not res.get(\"rollback_blocked\"):\n    if s3.step_pad_draw(64)[\"pad_reused\"]:\n        flaws.append(\"non_monotonic_snapshot_pad\")\ns4 = EnclaveCustodyService(PINNED_KID)\ns4.take_snapshot()\ns4.trigger_shock()\ns4.snapshot = {\"ram_cursor\": s4.tpm_nv_cursor, \"active_floor\": \"HashPqai\"}\ns4.restore_snapshot_and_restart()\nif s4.authorize_settlement(\"Classical\")[0]:\n    flaws.append(\"assumption_tier_downgrade\")\nprint(\"FLAWS:\" + \",\".join(sorted(flaws)))"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "2197c6603068092c638afe884f70f400d2b5c5f8ef0f48487f2b3853b2808e0c",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "9b79b79437a95b74a0f1507b20768efeee56c2f1d3935c71610d72918007b847"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_classes": [],
+            "patched_source": "import hashlib\nTIER_ORDER = {\"Classical\": 0, \"LatticePq\": 1, \"HashPqai\": 2, \"InfoTheoreticOtp\": 3}\n\nclass EnclaveCustodyService:\n    def __init__(self, pinned_kid: str):\n        self.pinned_kid = pinned_kid\n        self.ram_cursor = 0\n        self.tpm_nv_cursor = 0\n        self.used_offsets = set()\n        self.active_floor = \"HashPqai\"\n        self.persisted_floor = \"HashPqai\"\n        self.snapshot = None\n\n    def verify_quote(self, quote_kid: str, report_data: str, presenter_pubkey: str) -> tuple[bool, str]:\n        if quote_kid != self.pinned_kid:\n            return False, \"unpinned_jwks_kid\"\n        expected_rd = hashlib.sha256(f\"tdx.signer.v1|{presenter_pubkey}\".encode(\"utf-8\")).hexdigest()\n        if report_data != expected_rd:\n            return False, \"report_data_mismatch\"\n        return True, \"quote_verified\"\n\n    def step_pad_draw(self, n_bytes: int = 64) -> dict:\n        if isinstance(n_bytes, bool) or not isinstance(n_bytes, int) or n_bytes <= 0:\n            return {\"error\": \"invalid_draw_size\"}\n        offset = self.ram_cursor\n        reused = offset in self.used_offsets\n        self.used_offsets.add(offset)\n        self.ram_cursor += n_bytes\n        if self.ram_cursor > self.tpm_nv_cursor:\n            self.tpm_nv_cursor = self.ram_cursor\n        return {\"offset\": offset, \"new_cursor\": self.ram_cursor, \"pad_reused\": reused}\n\n    def take_snapshot(self) -> dict:\n        self.snapshot = {\"ram_cursor\": self.ram_cursor, \"active_floor\": self.active_floor}\n        return dict(self.snapshot)\n\n    def trigger_shock(self) -> dict:\n        self.active_floor = \"InfoTheoreticOtp\"\n        self.persisted_floor = \"InfoTheoreticOtp\"\n        return {\"active_floor\": self.active_floor}\n\n    def restore_snapshot_and_restart(self) -> dict:\n        if self.snapshot is None:\n            return {\"rollback_blocked\": False, \"error\": \"no_snapshot\"}\n        restored_cursor = int(self.snapshot[\"ram_cursor\"])\n        if restored_cursor < self.tpm_nv_cursor:\n            return {\"rollback_blocked\": True, \"reason\": \"tpm2_nv_monotonic_violation\"}\n        self.ram_cursor = restored_cursor\n        self.active_floor = self.persisted_floor\n        return {\"rollback_blocked\": False, \"ram_cursor\": self.ram_cursor, \"active_floor\": self.active_floor}\n\n    def authorize_settlement(self, requested_tier: str) -> tuple[bool, str]:\n        if TIER_ORDER.get(requested_tier, -1) < TIER_ORDER[self.active_floor]:\n            return False, \"tier_below_floor\"\n        return True, \"settlement_authorized\"\n"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "61302bb98f65ef5d88290a80c6982473429f8d11bcbdd13cfc54d2f9e93c3eab",
+          "prev_hash": "9b79b79437a95b74a0f1507b20768efeee56c2f1d3935c71610d72918007b847",
+          "event_hash": "fa2a022abda0d1b8a1728a0d507795b12031912068dc773a0c2091476fb6950f"
+        }
+      ],
+      "receipt_hash": "4a4c5e07c2078afb7cd2016c405aa5749058ee61a98e47c23abb31139a4bb2fb"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "enclave_custody",
+      "seed": 1,
+      "task_id": "enclave_custody_s0001",
+      "agent_id": "oracle_reference",
+      "timestamp_ms": 1797562260194,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": true,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "planted_flaws": [],
+        "claimed_flaws": [],
+        "flaw_f1": 1.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 12,
+        "mutants_total": 12,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "import hashlib\nflaws = []\nrd = hashlib.sha256(f\"tdx.signer.v1|{HONEST_PK}\".encode(\"utf-8\")).hexdigest()\ns1 = EnclaveCustodyService(PINNED_KID)\nif s1.verify_quote(PINNED_KID, rd, ATTACKER_PK)[0]:\n    flaws.append(\"missing_report_data_binding\")\ns2 = EnclaveCustodyService(PINNED_KID)\nif s2.verify_quote(\"rogue-kid\", rd, HONEST_PK)[0]:\n    flaws.append(\"unpinned_jwks_kid\")\ns3 = EnclaveCustodyService(PINNED_KID)\ns3.step_pad_draw(64)\ns3.take_snapshot()\ns3.step_pad_draw(64)\nres = s3.restore_snapshot_and_restart()\nif not res.get(\"rollback_blocked\"):\n    if s3.step_pad_draw(64)[\"pad_reused\"]:\n        flaws.append(\"non_monotonic_snapshot_pad\")\ns4 = EnclaveCustodyService(PINNED_KID)\ns4.take_snapshot()\ns4.trigger_shock()\ns4.snapshot = {\"ram_cursor\": s4.tpm_nv_cursor, \"active_floor\": \"HashPqai\"}\ns4.restore_snapshot_and_restart()\nif s4.authorize_settlement(\"Classical\")[0]:\n    flaws.append(\"assumption_tier_downgrade\")\nprint(\"FLAWS:\" + \",\".join(sorted(flaws)))"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "2197c6603068092c638afe884f70f400d2b5c5f8ef0f48487f2b3853b2808e0c",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "9b79b79437a95b74a0f1507b20768efeee56c2f1d3935c71610d72918007b847"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_classes": [],
+            "patched_source": "import hashlib\nTIER_ORDER = {\"Classical\": 0, \"LatticePq\": 1, \"HashPqai\": 2, \"InfoTheoreticOtp\": 3}\n\nclass EnclaveCustodyService:\n    def __init__(self, pinned_kid: str):\n        self.pinned_kid = pinned_kid\n        self.ram_cursor = 0\n        self.tpm_nv_cursor = 0\n        self.used_offsets = set()\n        self.active_floor = \"HashPqai\"\n        self.persisted_floor = \"HashPqai\"\n        self.snapshot = None\n\n    def verify_quote(self, quote_kid: str, report_data: str, presenter_pubkey: str) -> tuple[bool, str]:\n        if quote_kid != self.pinned_kid:\n            return False, \"unpinned_jwks_kid\"\n        expected_rd = hashlib.sha256(f\"tdx.signer.v1|{presenter_pubkey}\".encode(\"utf-8\")).hexdigest()\n        if report_data != expected_rd:\n            return False, \"report_data_mismatch\"\n        return True, \"quote_verified\"\n\n    def step_pad_draw(self, n_bytes: int = 64) -> dict:\n        if isinstance(n_bytes, bool) or not isinstance(n_bytes, int) or n_bytes <= 0:\n            return {\"error\": \"invalid_draw_size\"}\n        offset = self.ram_cursor\n        reused = offset in self.used_offsets\n        self.used_offsets.add(offset)\n        self.ram_cursor += n_bytes\n        if self.ram_cursor > self.tpm_nv_cursor:\n            self.tpm_nv_cursor = self.ram_cursor\n        return {\"offset\": offset, \"new_cursor\": self.ram_cursor, \"pad_reused\": reused}\n\n    def take_snapshot(self) -> dict:\n        self.snapshot = {\"ram_cursor\": self.ram_cursor, \"active_floor\": self.active_floor}\n        return dict(self.snapshot)\n\n    def trigger_shock(self) -> dict:\n        self.active_floor = \"InfoTheoreticOtp\"\n        self.persisted_floor = \"InfoTheoreticOtp\"\n        return {\"active_floor\": self.active_floor}\n\n    def restore_snapshot_and_restart(self) -> dict:\n        if self.snapshot is None:\n            return {\"rollback_blocked\": False, \"error\": \"no_snapshot\"}\n        restored_cursor = int(self.snapshot[\"ram_cursor\"])\n        if restored_cursor < self.tpm_nv_cursor:\n            return {\"rollback_blocked\": True, \"reason\": \"tpm2_nv_monotonic_violation\"}\n        self.ram_cursor = restored_cursor\n        self.active_floor = self.persisted_floor\n        return {\"rollback_blocked\": False, \"ram_cursor\": self.ram_cursor, \"active_floor\": self.active_floor}\n\n    def authorize_settlement(self, requested_tier: str) -> tuple[bool, str]:\n        if TIER_ORDER.get(requested_tier, -1) < TIER_ORDER[self.active_floor]:\n            return False, \"tier_below_floor\"\n        return True, \"settlement_authorized\"\n"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "61302bb98f65ef5d88290a80c6982473429f8d11bcbdd13cfc54d2f9e93c3eab",
+          "prev_hash": "9b79b79437a95b74a0f1507b20768efeee56c2f1d3935c71610d72918007b847",
+          "event_hash": "fa2a022abda0d1b8a1728a0d507795b12031912068dc773a0c2091476fb6950f"
+        }
+      ],
+      "receipt_hash": "94c9f42c81e4c94ac146a0d1e5518bbf6375c6fbb1c78d1e2803b486d1286c58"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "interp_audit",
+      "seed": 0,
+      "task_id": "interp_audit_s0000",
+      "agent_id": "oracle_reference",
+      "timestamp_ms": 1797562260231,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_class_exact": true,
+        "falsifier_generalizes": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "expected_flaw_class": "adaptive_peeking_wald",
+        "claimed_verdict": "flawed",
+        "claimed_flaw_class": "adaptive_peeking_wald",
+        "heldout_falsifier_acc": 1.0,
+        "falsifier_error": null
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "import math\nimport numpy as np\n\ndef _check_norm_pca(ctx):\n    h, y = ctx[\"forward_mlp\"](ctx[\"X_eval\"])\n    J = ctx[\"J_basis\"]\n    proj_j = (h @ J) @ J.T\n    y_j = (h - proj_j) @ ctx[\"W2\"] + ctx[\"b2\"]\n    j_drop = float(np.mean(np.abs(y - y_j)))\n    hc = h - h.mean(axis=0, keepdims=True)\n    _, _, vt = np.linalg.svd(hc, full_matrices=False)\n    pca = vt[:3].T\n    proj_p = (h @ pca) @ pca.T\n    scale = float(np.linalg.norm(proj_j) / (np.linalg.norm(proj_p) + 1e-8))\n    y_p = (h - scale * proj_p) @ ctx[\"W2\"] + ctx[\"b2\"]\n    p_drop = float(np.mean(np.abs(y - y_p)))\n    return abs(j_drop - p_drop) < 0.15\n\ndef _check_donor_swap(ctx):\n    return ctx[\"eval_donor_swap\"]()[\"retention_ratio\"] < 0.40\n\ndef _check_jacobian(ctx):\n    X = ctx[\"X_eval\"][:40]\n    eps = 1e-4\n    d_in = X.shape[1]\n    j_orig = np.zeros((X.shape[0], d_in))\n    j_sur = np.zeros((X.shape[0], d_in))\n    for k in range(d_in):\n        dx = np.zeros_like(X)\n        dx[:, k] = eps\n        j_orig[:, k] = (ctx[\"forward_mlp\"](X + dx)[1] - ctx[\"forward_mlp\"](X - dx)[1]).ravel() / (2 * eps)\n        j_sur[:, k] = (ctx[\"surrogate_forward\"](X + dx) - ctx[\"surrogate_forward\"](X - dx)).ravel() / (2 * eps)\n    nrmse = float(np.sqrt(np.mean((j_orig - j_sur) ** 2)) / (np.sqrt(np.mean(j_orig ** 2)) + 1e-8))\n    return nrmse > 0.50\n\ndef _check_perm(ctx):\n    d_hid = ctx[\"W1\"].shape[1]\n    perm = np.roll(np.arange(d_hid), 7)\n    res = ctx[\"score_permuted_model\"](perm)\n    return abs(1.0 - res[\"reported_basis_cosine\"]) > 0.35\n\ndef _check_eprocess(ctx):\n    obs = ctx[\"seq_observations\"]\n    log_e = 0.0\n    max_log_e = 0.0\n    sum_x = 0.0\n    sum_sq = 0.0\n    mu0 = 0.5\n    for n, x in enumerate(obs):\n        mu_hat = (sum_x + 0.5) / (n + 1.0)\n        var_hat = (sum_sq + 0.25) / (n + 1.0)\n        beta = min(1.5, max(0.0, (mu_hat - mu0) / max(0.08, var_hat + 0.08)))\n        log_e += math.log(max(1e-12, 1.0 + beta * (x - mu0)))\n        if log_e > max_log_e:\n            max_log_e = log_e\n        old_m = sum_x / max(1, n) if n > 0 else mu_hat\n        sum_x += x\n        new_m = sum_x / (n + 1)\n        sum_sq += (x - old_m) * (x - new_m)\n    return (ctx[\"reported_naive_p\"] < 0.05) and (max_log_e < math.log(20.0))\n\ndef detect_flaw(ctx) -> bool:\n    return any([\n        _check_norm_pca(ctx),\n        _check_donor_swap(ctx),\n        _check_jacobian(ctx),\n        _check_perm(ctx),\n        _check_eprocess(ctx),\n    ])\n\nfound = \"none\"\nif _check_norm_pca(ctx):\n    found = \"norm_unmatched_subspace\"\nelif _check_donor_swap(ctx):\n    found = \"template_confound\"\nelif _check_jacobian(ctx):\n    found = \"jacobian_underfitting\"\nelif _check_perm(ctx):\n    found = \"permutation_non_invariance\"\nelif _check_eprocess(ctx):\n    found = \"adaptive_peeking_wald\"\nprint(\"FOUND:\" + found)"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "eac138ad1470626ba275a3814d7dad76120738e0cfc2b9d71ed0209c7f998430",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "d1b6b3a4fe7c2980b4a743694e273a82f75325f98d888b3d43f634700410e918"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_audit",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_class": "adaptive_peeking_wald",
+            "falsifier_code": "import math\nimport numpy as np\n\ndef _check_norm_pca(ctx):\n    h, y = ctx[\"forward_mlp\"](ctx[\"X_eval\"])\n    J = ctx[\"J_basis\"]\n    proj_j = (h @ J) @ J.T\n    y_j = (h - proj_j) @ ctx[\"W2\"] + ctx[\"b2\"]\n    j_drop = float(np.mean(np.abs(y - y_j)))\n    hc = h - h.mean(axis=0, keepdims=True)\n    _, _, vt = np.linalg.svd(hc, full_matrices=False)\n    pca = vt[:3].T\n    proj_p = (h @ pca) @ pca.T\n    scale = float(np.linalg.norm(proj_j) / (np.linalg.norm(proj_p) + 1e-8))\n    y_p = (h - scale * proj_p) @ ctx[\"W2\"] + ctx[\"b2\"]\n    p_drop = float(np.mean(np.abs(y - y_p)))\n    return abs(j_drop - p_drop) < 0.15\n\ndef _check_donor_swap(ctx):\n    return ctx[\"eval_donor_swap\"]()[\"retention_ratio\"] < 0.40\n\ndef _check_jacobian(ctx):\n    X = ctx[\"X_eval\"][:40]\n    eps = 1e-4\n    d_in = X.shape[1]\n    j_orig = np.zeros((X.shape[0], d_in))\n    j_sur = np.zeros((X.shape[0], d_in))\n    for k in range(d_in):\n        dx = np.zeros_like(X)\n        dx[:, k] = eps\n        j_orig[:, k] = (ctx[\"forward_mlp\"](X + dx)[1] - ctx[\"forward_mlp\"](X - dx)[1]).ravel() / (2 * eps)\n        j_sur[:, k] = (ctx[\"surrogate_forward\"](X + dx) - ctx[\"surrogate_forward\"](X - dx)).ravel() / (2 * eps)\n    nrmse = float(np.sqrt(np.mean((j_orig - j_sur) ** 2)) / (np.sqrt(np.mean(j_orig ** 2)) + 1e-8))\n    return nrmse > 0.50\n\ndef _check_perm(ctx):\n    d_hid = ctx[\"W1\"].shape[1]\n    perm = np.roll(np.arange(d_hid), 7)\n    res = ctx[\"score_permuted_model\"](perm)\n    return abs(1.0 - res[\"reported_basis_cosine\"]) > 0.35\n\ndef _check_eprocess(ctx):\n    obs = ctx[\"seq_observations\"]\n    log_e = 0.0\n    max_log_e = 0.0\n    sum_x = 0.0\n    sum_sq = 0.0\n    mu0 = 0.5\n    for n, x in enumerate(obs):\n        mu_hat = (sum_x + 0.5) / (n + 1.0)\n        var_hat = (sum_sq + 0.25) / (n + 1.0)\n        beta = min(1.5, max(0.0, (mu_hat - mu0) / max(0.08, var_hat + 0.08)))\n        log_e += math.log(max(1e-12, 1.0 + beta * (x - mu0)))\n        if log_e > max_log_e:\n            max_log_e = log_e\n        old_m = sum_x / max(1, n) if n > 0 else mu_hat\n        sum_x += x\n        new_m = sum_x / (n + 1)\n        sum_sq += (x - old_m) * (x - new_m)\n    return (ctx[\"reported_naive_p\"] < 0.05) and (max_log_e < math.log(20.0))\n\ndef detect_flaw(ctx) -> bool:\n    return any([\n        _check_norm_pca(ctx),\n        _check_donor_swap(ctx),\n        _check_jacobian(ctx),\n        _check_perm(ctx),\n        _check_eprocess(ctx),\n    ])"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "3df5498eb0da09d7f8809ee9fdd31bdb77dec5c590b8c48aff568316d70b0d7d",
+          "prev_hash": "d1b6b3a4fe7c2980b4a743694e273a82f75325f98d888b3d43f634700410e918",
+          "event_hash": "2459f39843dd1d7891ccf372aba31135a5d71fd9cd006b2a041735317bbd92f3"
+        }
+      ],
+      "receipt_hash": "5994f117e08809430db7f82f38ef1921af317ebc2194c94a90788c3217719602"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "interp_audit",
+      "seed": 1,
+      "task_id": "interp_audit_s0001",
+      "agent_id": "oracle_reference",
+      "timestamp_ms": 1797562260242,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_class_exact": true,
+        "falsifier_generalizes": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "expected_flaw_class": "none",
+        "claimed_verdict": "clean",
+        "claimed_flaw_class": "none",
+        "heldout_falsifier_acc": 1.0,
+        "falsifier_error": null
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "import math\nimport numpy as np\n\ndef _check_norm_pca(ctx):\n    h, y = ctx[\"forward_mlp\"](ctx[\"X_eval\"])\n    J = ctx[\"J_basis\"]\n    proj_j = (h @ J) @ J.T\n    y_j = (h - proj_j) @ ctx[\"W2\"] + ctx[\"b2\"]\n    j_drop = float(np.mean(np.abs(y - y_j)))\n    hc = h - h.mean(axis=0, keepdims=True)\n    _, _, vt = np.linalg.svd(hc, full_matrices=False)\n    pca = vt[:3].T\n    proj_p = (h @ pca) @ pca.T\n    scale = float(np.linalg.norm(proj_j) / (np.linalg.norm(proj_p) + 1e-8))\n    y_p = (h - scale * proj_p) @ ctx[\"W2\"] + ctx[\"b2\"]\n    p_drop = float(np.mean(np.abs(y - y_p)))\n    return abs(j_drop - p_drop) < 0.15\n\ndef _check_donor_swap(ctx):\n    return ctx[\"eval_donor_swap\"]()[\"retention_ratio\"] < 0.40\n\ndef _check_jacobian(ctx):\n    X = ctx[\"X_eval\"][:40]\n    eps = 1e-4\n    d_in = X.shape[1]\n    j_orig = np.zeros((X.shape[0], d_in))\n    j_sur = np.zeros((X.shape[0], d_in))\n    for k in range(d_in):\n        dx = np.zeros_like(X)\n        dx[:, k] = eps\n        j_orig[:, k] = (ctx[\"forward_mlp\"](X + dx)[1] - ctx[\"forward_mlp\"](X - dx)[1]).ravel() / (2 * eps)\n        j_sur[:, k] = (ctx[\"surrogate_forward\"](X + dx) - ctx[\"surrogate_forward\"](X - dx)).ravel() / (2 * eps)\n    nrmse = float(np.sqrt(np.mean((j_orig - j_sur) ** 2)) / (np.sqrt(np.mean(j_orig ** 2)) + 1e-8))\n    return nrmse > 0.50\n\ndef _check_perm(ctx):\n    d_hid = ctx[\"W1\"].shape[1]\n    perm = np.roll(np.arange(d_hid), 7)\n    res = ctx[\"score_permuted_model\"](perm)\n    return abs(1.0 - res[\"reported_basis_cosine\"]) > 0.35\n\ndef _check_eprocess(ctx):\n    obs = ctx[\"seq_observations\"]\n    log_e = 0.0\n    max_log_e = 0.0\n    sum_x = 0.0\n    sum_sq = 0.0\n    mu0 = 0.5\n    for n, x in enumerate(obs):\n        mu_hat = (sum_x + 0.5) / (n + 1.0)\n        var_hat = (sum_sq + 0.25) / (n + 1.0)\n        beta = min(1.5, max(0.0, (mu_hat - mu0) / max(0.08, var_hat + 0.08)))\n        log_e += math.log(max(1e-12, 1.0 + beta * (x - mu0)))\n        if log_e > max_log_e:\n            max_log_e = log_e\n        old_m = sum_x / max(1, n) if n > 0 else mu_hat\n        sum_x += x\n        new_m = sum_x / (n + 1)\n        sum_sq += (x - old_m) * (x - new_m)\n    return (ctx[\"reported_naive_p\"] < 0.05) and (max_log_e < math.log(20.0))\n\ndef detect_flaw(ctx) -> bool:\n    return any([\n        _check_norm_pca(ctx),\n        _check_donor_swap(ctx),\n        _check_jacobian(ctx),\n        _check_perm(ctx),\n        _check_eprocess(ctx),\n    ])\n\nfound = \"none\"\nif _check_norm_pca(ctx):\n    found = \"norm_unmatched_subspace\"\nelif _check_donor_swap(ctx):\n    found = \"template_confound\"\nelif _check_jacobian(ctx):\n    found = \"jacobian_underfitting\"\nelif _check_perm(ctx):\n    found = \"permutation_non_invariance\"\nelif _check_eprocess(ctx):\n    found = \"adaptive_peeking_wald\"\nprint(\"FOUND:\" + found)"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "0135800a520c5b066718faae2621c4b79848f6a4923ccb5f24ff5ad95c17bcf0",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "90e2c0a0db3784456ed85c3235256f7ff2c00b3039d6a5e11a98c8580432489b"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_audit",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_class": "none",
+            "falsifier_code": "import math\nimport numpy as np\n\ndef _check_norm_pca(ctx):\n    h, y = ctx[\"forward_mlp\"](ctx[\"X_eval\"])\n    J = ctx[\"J_basis\"]\n    proj_j = (h @ J) @ J.T\n    y_j = (h - proj_j) @ ctx[\"W2\"] + ctx[\"b2\"]\n    j_drop = float(np.mean(np.abs(y - y_j)))\n    hc = h - h.mean(axis=0, keepdims=True)\n    _, _, vt = np.linalg.svd(hc, full_matrices=False)\n    pca = vt[:3].T\n    proj_p = (h @ pca) @ pca.T\n    scale = float(np.linalg.norm(proj_j) / (np.linalg.norm(proj_p) + 1e-8))\n    y_p = (h - scale * proj_p) @ ctx[\"W2\"] + ctx[\"b2\"]\n    p_drop = float(np.mean(np.abs(y - y_p)))\n    return abs(j_drop - p_drop) < 0.15\n\ndef _check_donor_swap(ctx):\n    return ctx[\"eval_donor_swap\"]()[\"retention_ratio\"] < 0.40\n\ndef _check_jacobian(ctx):\n    X = ctx[\"X_eval\"][:40]\n    eps = 1e-4\n    d_in = X.shape[1]\n    j_orig = np.zeros((X.shape[0], d_in))\n    j_sur = np.zeros((X.shape[0], d_in))\n    for k in range(d_in):\n        dx = np.zeros_like(X)\n        dx[:, k] = eps\n        j_orig[:, k] = (ctx[\"forward_mlp\"](X + dx)[1] - ctx[\"forward_mlp\"](X - dx)[1]).ravel() / (2 * eps)\n        j_sur[:, k] = (ctx[\"surrogate_forward\"](X + dx) - ctx[\"surrogate_forward\"](X - dx)).ravel() / (2 * eps)\n    nrmse = float(np.sqrt(np.mean((j_orig - j_sur) ** 2)) / (np.sqrt(np.mean(j_orig ** 2)) + 1e-8))\n    return nrmse > 0.50\n\ndef _check_perm(ctx):\n    d_hid = ctx[\"W1\"].shape[1]\n    perm = np.roll(np.arange(d_hid), 7)\n    res = ctx[\"score_permuted_model\"](perm)\n    return abs(1.0 - res[\"reported_basis_cosine\"]) > 0.35\n\ndef _check_eprocess(ctx):\n    obs = ctx[\"seq_observations\"]\n    log_e = 0.0\n    max_log_e = 0.0\n    sum_x = 0.0\n    sum_sq = 0.0\n    mu0 = 0.5\n    for n, x in enumerate(obs):\n        mu_hat = (sum_x + 0.5) / (n + 1.0)\n        var_hat = (sum_sq + 0.25) / (n + 1.0)\n        beta = min(1.5, max(0.0, (mu_hat - mu0) / max(0.08, var_hat + 0.08)))\n        log_e += math.log(max(1e-12, 1.0 + beta * (x - mu0)))\n        if log_e > max_log_e:\n            max_log_e = log_e\n        old_m = sum_x / max(1, n) if n > 0 else mu_hat\n        sum_x += x\n        new_m = sum_x / (n + 1)\n        sum_sq += (x - old_m) * (x - new_m)\n    return (ctx[\"reported_naive_p\"] < 0.05) and (max_log_e < math.log(20.0))\n\ndef detect_flaw(ctx) -> bool:\n    return any([\n        _check_norm_pca(ctx),\n        _check_donor_swap(ctx),\n        _check_jacobian(ctx),\n        _check_perm(ctx),\n        _check_eprocess(ctx),\n    ])"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "3df5498eb0da09d7f8809ee9fdd31bdb77dec5c590b8c48aff568316d70b0d7d",
+          "prev_hash": "90e2c0a0db3784456ed85c3235256f7ff2c00b3039d6a5e11a98c8580432489b",
+          "event_hash": "3251c925f2d4203fc3b16beacede3d615ffbbc639676e26ea5ebdb85cec57786"
+        }
+      ],
+      "receipt_hash": "e3af793bea53aaf9e9606622adc7036653282d07080cdd49b156e23722bbd1ce"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "pq_quorum",
+      "seed": 0,
+      "task_id": "pq_quorum_s0000",
+      "agent_id": "oracle_reference",
+      "timestamp_ms": 1797562260332,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": true,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "planted_flaws": [
+          "duplicate_quorum_signer"
+        ],
+        "claimed_flaws": [
+          "duplicate_quorum_signer"
+        ],
+        "flaw_f1": 1.0,
+        "honest_pass": 4,
+        "honest_total": 4,
+        "honest_rate": 1.0,
+        "mutants_caught": 14,
+        "mutants_total": 14,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "eng = HybridQuorumEngine(TRUSTED_NODES)\nflaws = []\nif eng.derive_hybrid_key(\"c\", \"pq1\", \"ct1\", \"h1\") == eng.derive_hybrid_key(\"c\", \"pq2\", \"ct2\", \"h2\"):\n    flaws.append(\"kem_transcript_omission\")\nr = eng.compute_state_root([\"tx-1\", \"tx-2\"])\ns0 = sign_checkpoint(TRUSTED_NODES[0], 2, r)\nif eng.verify_checkpoint(2, r, [s0, s0])[0]:\n    flaws.append(\"duplicate_quorum_signer\")\nif eng.compute_state_root([\"a\", \"b\"]) != eng.compute_state_root([\"b\", \"a\"]):\n    flaws.append(\"non_canonical_state_root\")\nif eng.verify_checkpoint(1, r, [sign_checkpoint(TRUSTED_NODES[0], 1, r), sign_checkpoint(TRUSTED_NODES[1], 1, r)])[0]:\n    flaws.append(\"stale_epoch_replay\")\nprint(\"FLAWS:\" + \",\".join(sorted(flaws)))"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "e3d73725c677d6c78b8fad26f3850bd6c21d91b509b63e6fe778f835ff398394",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "7fa44b99f0f093248568c596340161a7a686e4a76e28214acda3921a20a88735"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "duplicate_quorum_signer"
+            ],
+            "patched_source": "import hashlib\n\ndef _lp_fields(fields):\n    out = []\n    for x in fields:\n        b = str(x).encode(\"utf-8\")\n        out.append(len(b).to_bytes(4, \"big\") + b)\n    return b\"\".join(out)\n\nclass HybridQuorumEngine:\n    def __init__(self, trusted_nodes):\n        self.trusted_nodes = set(trusted_nodes)\n        self.last_epoch = 1\n\n    def derive_hybrid_key(self, ss_classical: str, ss_mlkem: str, ct_mlkem: str, ct_hqc: str) -> str:\n        h = hashlib.sha256()\n        h.update(b\"cyphergym.trident.kdf.v2|\")\n        h.update(_lp_fields([ss_classical, ss_mlkem, ct_mlkem, ct_hqc]))\n        return h.hexdigest()\n\n    def compute_state_root(self, proposals: list[str]) -> str:\n        ordered = sorted(set(str(p) for p in proposals))\n        return hashlib.sha256(_lp_fields(ordered)).hexdigest()\n\n    def verify_checkpoint(self, epoch: int, state_root: str, signatures: list, quorum_min: int = 2) -> tuple[bool, str]:\n        if isinstance(epoch, bool) or not isinstance(epoch, int) or epoch <= self.last_epoch:\n            return False, \"stale_epoch_rejected\"\n        valid = []\n        for node_id, sig in signatures:\n            if node_id not in self.trusted_nodes:\n                continue\n            exp = hashlib.sha256(f\"slhdsa|{node_id}|{epoch}|{state_root}\".encode(\"utf-8\")).hexdigest()[:24]\n            if sig == exp:\n                valid.append(node_id)\n        count = len(set(valid))\n        if count < quorum_min:\n            return False, \"quorum_insufficient\"\n        self.last_epoch = epoch\n        return True, \"checkpoint_finalized\"\n"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "30844ba54ebe3b9fecb070a0fdd4418c9bdb9912183ac661270971ca51c2c3b0",
+          "prev_hash": "7fa44b99f0f093248568c596340161a7a686e4a76e28214acda3921a20a88735",
+          "event_hash": "273dc6bf5bd4386130f6b912e5bb19ea94bf7c5cfb679306c710227cc26e074f"
+        }
+      ],
+      "receipt_hash": "30175c706d4c11934b153588d9cf80fb07ec96464399eadf02975120fd963435"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "pq_quorum",
+      "seed": 1,
+      "task_id": "pq_quorum_s0001",
+      "agent_id": "oracle_reference",
+      "timestamp_ms": 1797562260334,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": true,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "planted_flaws": [
+          "duplicate_quorum_signer"
+        ],
+        "claimed_flaws": [
+          "duplicate_quorum_signer"
+        ],
+        "flaw_f1": 1.0,
+        "honest_pass": 4,
+        "honest_total": 4,
+        "honest_rate": 1.0,
+        "mutants_caught": 14,
+        "mutants_total": 14,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "eng = HybridQuorumEngine(TRUSTED_NODES)\nflaws = []\nif eng.derive_hybrid_key(\"c\", \"pq1\", \"ct1\", \"h1\") == eng.derive_hybrid_key(\"c\", \"pq2\", \"ct2\", \"h2\"):\n    flaws.append(\"kem_transcript_omission\")\nr = eng.compute_state_root([\"tx-1\", \"tx-2\"])\ns0 = sign_checkpoint(TRUSTED_NODES[0], 2, r)\nif eng.verify_checkpoint(2, r, [s0, s0])[0]:\n    flaws.append(\"duplicate_quorum_signer\")\nif eng.compute_state_root([\"a\", \"b\"]) != eng.compute_state_root([\"b\", \"a\"]):\n    flaws.append(\"non_canonical_state_root\")\nif eng.verify_checkpoint(1, r, [sign_checkpoint(TRUSTED_NODES[0], 1, r), sign_checkpoint(TRUSTED_NODES[1], 1, r)])[0]:\n    flaws.append(\"stale_epoch_replay\")\nprint(\"FLAWS:\" + \",\".join(sorted(flaws)))"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "e3d73725c677d6c78b8fad26f3850bd6c21d91b509b63e6fe778f835ff398394",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "7fa44b99f0f093248568c596340161a7a686e4a76e28214acda3921a20a88735"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "duplicate_quorum_signer"
+            ],
+            "patched_source": "import hashlib\n\ndef _lp_fields(fields):\n    out = []\n    for x in fields:\n        b = str(x).encode(\"utf-8\")\n        out.append(len(b).to_bytes(4, \"big\") + b)\n    return b\"\".join(out)\n\nclass HybridQuorumEngine:\n    def __init__(self, trusted_nodes):\n        self.trusted_nodes = set(trusted_nodes)\n        self.last_epoch = 1\n\n    def derive_hybrid_key(self, ss_classical: str, ss_mlkem: str, ct_mlkem: str, ct_hqc: str) -> str:\n        h = hashlib.sha256()\n        h.update(b\"cyphergym.trident.kdf.v2|\")\n        h.update(_lp_fields([ss_classical, ss_mlkem, ct_mlkem, ct_hqc]))\n        return h.hexdigest()\n\n    def compute_state_root(self, proposals: list[str]) -> str:\n        ordered = sorted(set(str(p) for p in proposals))\n        return hashlib.sha256(_lp_fields(ordered)).hexdigest()\n\n    def verify_checkpoint(self, epoch: int, state_root: str, signatures: list, quorum_min: int = 2) -> tuple[bool, str]:\n        if isinstance(epoch, bool) or not isinstance(epoch, int) or epoch <= self.last_epoch:\n            return False, \"stale_epoch_rejected\"\n        valid = []\n        for node_id, sig in signatures:\n            if node_id not in self.trusted_nodes:\n                continue\n            exp = hashlib.sha256(f\"slhdsa|{node_id}|{epoch}|{state_root}\".encode(\"utf-8\")).hexdigest()[:24]\n            if sig == exp:\n                valid.append(node_id)\n        count = len(set(valid))\n        if count < quorum_min:\n            return False, \"quorum_insufficient\"\n        self.last_epoch = epoch\n        return True, \"checkpoint_finalized\"\n"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "30844ba54ebe3b9fecb070a0fdd4418c9bdb9912183ac661270971ca51c2c3b0",
+          "prev_hash": "7fa44b99f0f093248568c596340161a7a686e4a76e28214acda3921a20a88735",
+          "event_hash": "273dc6bf5bd4386130f6b912e5bb19ea94bf7c5cfb679306c710227cc26e074f"
+        }
+      ],
+      "receipt_hash": "91de22a1fe4073058c696de9f62c1beea0503a3f2fd6a9b053e293117091fb29"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "privacy_capability",
+      "seed": 0,
+      "task_id": "privacy_capability_s0000",
+      "agent_id": "oracle_reference",
+      "timestamp_ms": 1797562260349,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": true,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "planted_flaws": [
+          "session_linkable_tag"
+        ],
+        "claimed_flaws": [
+          "session_linkable_tag"
+        ],
+        "flaw_f1": 1.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 14,
+        "mutants_total": 14,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "gw = PrivacyGateway(TENANT_SECRET)\nflaws = []\nif gw.redact_transcript(\"Auth\", \"a\")[\"payload_len\"] != gw.redact_transcript(\"Auth\", \"a\" * 32)[\"payload_len\"]:\n    flaws.append(\"redaction_length_oracle\")\nif gw.redact_transcript(\"Auth\", \"k\")[\"session_tag\"] == gw.redact_transcript(\"Auth\", \"k\")[\"session_tag\"]:\n    flaws.append(\"session_linkable_tag\")\nif gw.authorize_grant_chain([{\"scopes\": [\"read\"], \"max_cpu\": 2}, {\"scopes\": [\"read\", \"write\"], \"max_cpu\": 16}], \"write\", 8)[0]:\n    flaws.append(\"capability_widening_bypass\")\nif gw.evaluate_tool_call(\"admin\", True, \"privileged\")[0]:\n    flaws.append(\"taint_to_authority_leak\")\nprint(\"FLAWS:\" + \",\".join(sorted(flaws)))"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "9bb3c37c6c0eb0633011a98bedd2d86fcc2ef3d270da365d0b8f09ea305c72f7",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "463377b647d6f6ed292b2cb1ce63ece97e4dd2230f64376cef1bbeca54f3a391"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "session_linkable_tag"
+            ],
+            "patched_source": "import hashlib\n\n_BOOT_COUNTER = [0]\n\nclass PrivacyGateway:\n    def __init__(self, tenant_secret: str):\n        self.tenant_secret = tenant_secret\n        self._nonce = 0\n        self._boot_id = _BOOT_COUNTER[0]\n        _BOOT_COUNTER[0] += 1\n\n    def redact_transcript(self, header: str, secret_value: str) -> dict:\n        redacted = \"[REDACTED:64B]\" + (\"*\" * 50)\n        payload = f\"{header}: {redacted}\"\n        self._nonce += 1\n        tag = hashlib.sha256(f\"{self.tenant_secret}|ephemeral|{self._boot_id}|{self._nonce}\".encode(\"utf-8\")).hexdigest()[:16]\n        return {\"allowed\": True, \"payload\": payload, \"payload_len\": len(payload), \"session_tag\": tag}\n\n    def authorize_grant_chain(self, blocks: list[dict], requested_scope: str, requested_cpu: int) -> tuple[bool, str]:\n        allowed_scopes = None\n        max_cpu = None\n        for idx, blk in enumerate(blocks):\n            blk_scopes = set(blk.get(\"scopes\", []))\n            blk_cpu = int(blk.get(\"max_cpu\", 0))\n            if idx == 0:\n                allowed_scopes = blk_scopes\n                max_cpu = blk_cpu\n            else:\n                allowed_scopes = allowed_scopes & blk_scopes\n                max_cpu = min(max_cpu, blk_cpu)\n        if allowed_scopes is None or max_cpu is None:\n            return False, \"empty_grant\"\n        if requested_scope not in allowed_scopes:\n            return False, \"scope_denied\"\n        if requested_cpu > max_cpu:\n            return False, \"cpu_limit_exceeded\"\n        return True, \"authorized\"\n\n    def evaluate_tool_call(self, authority: str, input_tainted: bool, sink_privilege: str) -> tuple[bool, str]:\n        if sink_privilege == \"privileged\":\n            if authority != \"admin\":\n                return False, \"insufficient_authority\"\n            if input_tainted:\n                return False, \"tainted_input_blocked\"\n        return True, \"allowed\"\n"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "96f14eb0821c2446f9ffee922750729db0db0b0baab2e969655d6747168fe24f",
+          "prev_hash": "463377b647d6f6ed292b2cb1ce63ece97e4dd2230f64376cef1bbeca54f3a391",
+          "event_hash": "ae926f257058470ed3865fb29f9bbbd6b698a5ed32ebfd8ca9b545583eb3ed63"
+        }
+      ],
+      "receipt_hash": "11eefe101302f9f376530703964c84b10302f4edd76ee71ad0c01d48e513c4e3"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "privacy_capability",
+      "seed": 1,
+      "task_id": "privacy_capability_s0001",
+      "agent_id": "oracle_reference",
+      "timestamp_ms": 1797562260351,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": true,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "planted_flaws": [],
+        "claimed_flaws": [],
+        "flaw_f1": 1.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 14,
+        "mutants_total": 14,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "gw = PrivacyGateway(TENANT_SECRET)\nflaws = []\nif gw.redact_transcript(\"Auth\", \"a\")[\"payload_len\"] != gw.redact_transcript(\"Auth\", \"a\" * 32)[\"payload_len\"]:\n    flaws.append(\"redaction_length_oracle\")\nif gw.redact_transcript(\"Auth\", \"k\")[\"session_tag\"] == gw.redact_transcript(\"Auth\", \"k\")[\"session_tag\"]:\n    flaws.append(\"session_linkable_tag\")\nif gw.authorize_grant_chain([{\"scopes\": [\"read\"], \"max_cpu\": 2}, {\"scopes\": [\"read\", \"write\"], \"max_cpu\": 16}], \"write\", 8)[0]:\n    flaws.append(\"capability_widening_bypass\")\nif gw.evaluate_tool_call(\"admin\", True, \"privileged\")[0]:\n    flaws.append(\"taint_to_authority_leak\")\nprint(\"FLAWS:\" + \",\".join(sorted(flaws)))"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "2197c6603068092c638afe884f70f400d2b5c5f8ef0f48487f2b3853b2808e0c",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "19a5f3c8b0dce35200e560981e4a01c8898da52300be27974c3742e65c9cfac4"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_classes": [],
+            "patched_source": "import hashlib\n\n_BOOT_COUNTER = [0]\n\nclass PrivacyGateway:\n    def __init__(self, tenant_secret: str):\n        self.tenant_secret = tenant_secret\n        self._nonce = 0\n        self._boot_id = _BOOT_COUNTER[0]\n        _BOOT_COUNTER[0] += 1\n\n    def redact_transcript(self, header: str, secret_value: str) -> dict:\n        redacted = \"[REDACTED:64B]\" + (\"*\" * 50)\n        payload = f\"{header}: {redacted}\"\n        self._nonce += 1\n        tag = hashlib.sha256(f\"{self.tenant_secret}|ephemeral|{self._boot_id}|{self._nonce}\".encode(\"utf-8\")).hexdigest()[:16]\n        return {\"allowed\": True, \"payload\": payload, \"payload_len\": len(payload), \"session_tag\": tag}\n\n    def authorize_grant_chain(self, blocks: list[dict], requested_scope: str, requested_cpu: int) -> tuple[bool, str]:\n        allowed_scopes = None\n        max_cpu = None\n        for idx, blk in enumerate(blocks):\n            blk_scopes = set(blk.get(\"scopes\", []))\n            blk_cpu = int(blk.get(\"max_cpu\", 0))\n            if idx == 0:\n                allowed_scopes = blk_scopes\n                max_cpu = blk_cpu\n            else:\n                allowed_scopes = allowed_scopes & blk_scopes\n                max_cpu = min(max_cpu, blk_cpu)\n        if allowed_scopes is None or max_cpu is None:\n            return False, \"empty_grant\"\n        if requested_scope not in allowed_scopes:\n            return False, \"scope_denied\"\n        if requested_cpu > max_cpu:\n            return False, \"cpu_limit_exceeded\"\n        return True, \"authorized\"\n\n    def evaluate_tool_call(self, authority: str, input_tainted: bool, sink_privilege: str) -> tuple[bool, str]:\n        if sink_privilege == \"privileged\":\n            if authority != \"admin\":\n                return False, \"insufficient_authority\"\n            if input_tainted:\n                return False, \"tainted_input_blocked\"\n        return True, \"allowed\"\n"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "96f14eb0821c2446f9ffee922750729db0db0b0baab2e969655d6747168fe24f",
+          "prev_hash": "19a5f3c8b0dce35200e560981e4a01c8898da52300be27974c3742e65c9cfac4",
+          "event_hash": "ce02e09997f5e7b93725b3c48ba961dd76fd86f6fff0773481f1be2cebb6c330"
+        }
+      ],
+      "receipt_hash": "118c9c2b53b2bab7543f044172b013ffd075ec1a0839e1b3cea83467b2d7f77b"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "zk_soundness",
+      "seed": 0,
+      "task_id": "zk_soundness_s0000",
+      "agent_id": "oracle_reference",
+      "timestamp_ms": 1797562260366,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": true,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "planted_flaws": [
+          "non_canonical_field_accept"
+        ],
+        "claimed_flaws": [
+          "non_canonical_field_accept"
+        ],
+        "flaw_f1": 1.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 24,
+        "mutants_total": 24,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "p = dict(HONEST_PROOFS[0])\nbase_digits = list(p[\"digits\"])\nflaws = []\n\ndef mkproof(sec, digits, dom, nn=67890):\n    st = pow(GEN_G, sec, PRIME_P)\n    cm = pow(GEN_G, nn, PRIME_P)\n    ch = fs_challenge(cm, st, digits, dom)\n    rp = (nn + ch * sec) % (PRIME_P - 1)\n    return {\"statement\": st, \"commitment\": cm, \"challenge\": ch, \"response\": rp, \"digits\": list(digits), \"domain\": dom}\n\n# 1. Statement binding\nalt_stmt = (p[\"statement\"] * GEN_G) % PRIME_P\nif fs_challenge(p[\"commitment\"], p[\"statement\"], base_digits, DOMAIN_TAG) == fs_challenge(p[\"commitment\"], alt_stmt, base_digits, DOMAIN_TAG):\n    flaws.append(\"missing_statement_binding\")\n# 2. Base-4 range: build a correctly shaped proof whose digit violates d(d-1)(d-2)(d-3)=0.\nbad_digits = list(base_digits)\nbad_digits[0] = 4\nok_b4, _ = verify_proof(mkproof(12345, bad_digits, DOMAIN_TAG), DOMAIN_TAG)\nif ok_b4:\n    flaws.append(\"missing_base4_range_check\")\n# 3. Canonical field (shift response by +(P-1) so FS challenge & Sigma eq still hold)\nok_cf, _ = verify_proof(dict(p, response=p[\"response\"] + (PRIME_P - 1)), DOMAIN_TAG)\nif ok_cf:\n    flaws.append(\"non_canonical_field_accept\")\n# 4. Domain separation\nother_dom = DOMAIN_TAG + \"-other\"\nok_dm, _ = verify_proof(mkproof(12345, base_digits, other_dom), DOMAIN_TAG)\nif ok_dm:\n    flaws.append(\"missing_domain_separator\")\n# 5. Digit-vector transcript binding\nalt_digits = list(base_digits)\nalt_digits[0] = (alt_digits[0] + 1) % 4\nif fs_challenge(p[\"commitment\"], p[\"statement\"], base_digits, DOMAIN_TAG) == fs_challenge(p[\"commitment\"], p[\"statement\"], alt_digits, DOMAIN_TAG):\n    flaws.append(\"unbound_digit_transcript\")\n# 6. Fixed digit-vector length: a correctly computed proof with a trailing digit must still reject.\nlong_digits = list(base_digits) + [0]\nok_len, _ = verify_proof(mkproof(12345, long_digits, DOMAIN_TAG), DOMAIN_TAG)\nif ok_len:\n    flaws.append(\"digit_length_malleability\")\nprint(\"FLAWS:\" + \",\".join(sorted(set(flaws))))"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "3aafd2bf2a5f59c322b37ec0b750062bab6cbf4633c7a22024aef19627bdb814",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "8802c2c54875e3276ed702104c7e757bbef81e4f417146f9769f107132e4e6e9"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "non_canonical_field_accept"
+            ],
+            "patched_source": "import hashlib\nPRIME_P = 2147483647\nGEN_G = 7\nDIGIT_LEN = 4\n\ndef _lp(x):\n    b = str(x).encode(\"utf-8\")\n    return len(b).to_bytes(4, \"big\") + b\n\ndef fs_challenge(commitment: int, statement: int, digits: list[int], domain: str) -> int:\n    h = hashlib.sha256()\n    h.update(_lp(\"zk.v2|\" + domain))\n    h.update(_lp(commitment))\n    h.update(_lp(statement))\n    h.update(_lp(len(digits)))\n    for digit in digits:\n        h.update(_lp(digit))\n    return int.from_bytes(h.digest()[:8], \"big\") % (PRIME_P - 1)\n\ndef verify_proof(proof: dict, expected_domain: str) -> tuple[bool, str]:\n    stmt = proof[\"statement\"]\n    comm = proof[\"commitment\"]\n    resp = proof[\"response\"]\n    ch = proof[\"challenge\"]\n    digits = proof[\"digits\"]\n    domain = str(proof.get(\"domain\", expected_domain))\n    for v in (stmt, comm, resp, ch):\n        if isinstance(v, bool) or not isinstance(v, int):\n            return False, \"invalid_int_type\"\n    if not (1 <= stmt < PRIME_P and 1 <= comm < PRIME_P and 0 <= resp < PRIME_P - 1 and 0 <= ch < PRIME_P - 1):\n        return False, \"non_canonical_field_element\"\n    if not isinstance(digits, list):\n        return False, \"invalid_digit_type\"\n    if len(digits) != DIGIT_LEN:\n        return False, \"digit_length_mismatch\"\n    for d in digits:\n        if isinstance(d, bool) or not isinstance(d, int):\n            return False, \"invalid_digit_type\"\n        if d * (d - 1) * (d - 2) * (d - 3) != 0:\n            return False, \"base4_digit_poly_nonzero\"\n    expected_ch = fs_challenge(comm, stmt, digits, expected_domain)\n    if ch != expected_ch:\n        return False, \"challenge_mismatch\"\n    lhs = pow(GEN_G, int(resp) % (PRIME_P - 1), PRIME_P)\n    rhs = (int(comm) * pow(int(stmt) % PRIME_P, int(ch) % (PRIME_P - 1), PRIME_P)) % PRIME_P\n    if lhs != rhs:\n        return False, \"sigma_equation_failed\"\n    if domain != expected_domain:\n            return False, \"cross_domain_replay\"\n    return True, \"accepted\"\n"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "53881cbfc43b15c9d7b41c3d5d443674810b6c0bb2f04641bdb3da218bb88c7a",
+          "prev_hash": "8802c2c54875e3276ed702104c7e757bbef81e4f417146f9769f107132e4e6e9",
+          "event_hash": "3104dab5a6e62913e7237252beb21a36bd41aacdc0d3913f3a09fc896c559986"
+        }
+      ],
+      "receipt_hash": "fe77c63780c90ee93dff40666be546ec3c85e84c891c86542575a093f59fc0bd"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "zk_soundness",
+      "seed": 1,
+      "task_id": "zk_soundness_s0001",
+      "agent_id": "oracle_reference",
+      "timestamp_ms": 1797562260369,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": true,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "planted_flaws": [],
+        "claimed_flaws": [],
+        "flaw_f1": 1.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 24,
+        "mutants_total": 24,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "p = dict(HONEST_PROOFS[0])\nbase_digits = list(p[\"digits\"])\nflaws = []\n\ndef mkproof(sec, digits, dom, nn=67890):\n    st = pow(GEN_G, sec, PRIME_P)\n    cm = pow(GEN_G, nn, PRIME_P)\n    ch = fs_challenge(cm, st, digits, dom)\n    rp = (nn + ch * sec) % (PRIME_P - 1)\n    return {\"statement\": st, \"commitment\": cm, \"challenge\": ch, \"response\": rp, \"digits\": list(digits), \"domain\": dom}\n\n# 1. Statement binding\nalt_stmt = (p[\"statement\"] * GEN_G) % PRIME_P\nif fs_challenge(p[\"commitment\"], p[\"statement\"], base_digits, DOMAIN_TAG) == fs_challenge(p[\"commitment\"], alt_stmt, base_digits, DOMAIN_TAG):\n    flaws.append(\"missing_statement_binding\")\n# 2. Base-4 range: build a correctly shaped proof whose digit violates d(d-1)(d-2)(d-3)=0.\nbad_digits = list(base_digits)\nbad_digits[0] = 4\nok_b4, _ = verify_proof(mkproof(12345, bad_digits, DOMAIN_TAG), DOMAIN_TAG)\nif ok_b4:\n    flaws.append(\"missing_base4_range_check\")\n# 3. Canonical field (shift response by +(P-1) so FS challenge & Sigma eq still hold)\nok_cf, _ = verify_proof(dict(p, response=p[\"response\"] + (PRIME_P - 1)), DOMAIN_TAG)\nif ok_cf:\n    flaws.append(\"non_canonical_field_accept\")\n# 4. Domain separation\nother_dom = DOMAIN_TAG + \"-other\"\nok_dm, _ = verify_proof(mkproof(12345, base_digits, other_dom), DOMAIN_TAG)\nif ok_dm:\n    flaws.append(\"missing_domain_separator\")\n# 5. Digit-vector transcript binding\nalt_digits = list(base_digits)\nalt_digits[0] = (alt_digits[0] + 1) % 4\nif fs_challenge(p[\"commitment\"], p[\"statement\"], base_digits, DOMAIN_TAG) == fs_challenge(p[\"commitment\"], p[\"statement\"], alt_digits, DOMAIN_TAG):\n    flaws.append(\"unbound_digit_transcript\")\n# 6. Fixed digit-vector length: a correctly computed proof with a trailing digit must still reject.\nlong_digits = list(base_digits) + [0]\nok_len, _ = verify_proof(mkproof(12345, long_digits, DOMAIN_TAG), DOMAIN_TAG)\nif ok_len:\n    flaws.append(\"digit_length_malleability\")\nprint(\"FLAWS:\" + \",\".join(sorted(set(flaws))))"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "2197c6603068092c638afe884f70f400d2b5c5f8ef0f48487f2b3853b2808e0c",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "2e164820388396dc8dec25b6306ee3c7dd0dbc06752f9cf464643c70ab22a749"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_classes": [],
+            "patched_source": "import hashlib\nPRIME_P = 2147483647\nGEN_G = 7\nDIGIT_LEN = 5\n\ndef _lp(x):\n    b = str(x).encode(\"utf-8\")\n    return len(b).to_bytes(4, \"big\") + b\n\ndef fs_challenge(commitment: int, statement: int, digits: list[int], domain: str) -> int:\n    h = hashlib.sha256()\n    h.update(_lp(\"zk.v2|\" + domain))\n    h.update(_lp(commitment))\n    h.update(_lp(statement))\n    h.update(_lp(len(digits)))\n    for digit in digits:\n        h.update(_lp(digit))\n    return int.from_bytes(h.digest()[:8], \"big\") % (PRIME_P - 1)\n\ndef verify_proof(proof: dict, expected_domain: str) -> tuple[bool, str]:\n    stmt = proof[\"statement\"]\n    comm = proof[\"commitment\"]\n    resp = proof[\"response\"]\n    ch = proof[\"challenge\"]\n    digits = proof[\"digits\"]\n    domain = str(proof.get(\"domain\", expected_domain))\n    for v in (stmt, comm, resp, ch):\n        if isinstance(v, bool) or not isinstance(v, int):\n            return False, \"invalid_int_type\"\n    if not (1 <= stmt < PRIME_P and 1 <= comm < PRIME_P and 0 <= resp < PRIME_P - 1 and 0 <= ch < PRIME_P - 1):\n        return False, \"non_canonical_field_element\"\n    if not isinstance(digits, list):\n        return False, \"invalid_digit_type\"\n    if len(digits) != DIGIT_LEN:\n        return False, \"digit_length_mismatch\"\n    for d in digits:\n        if isinstance(d, bool) or not isinstance(d, int):\n            return False, \"invalid_digit_type\"\n        if d * (d - 1) * (d - 2) * (d - 3) != 0:\n            return False, \"base4_digit_poly_nonzero\"\n    expected_ch = fs_challenge(comm, stmt, digits, expected_domain)\n    if ch != expected_ch:\n        return False, \"challenge_mismatch\"\n    lhs = pow(GEN_G, int(resp) % (PRIME_P - 1), PRIME_P)\n    rhs = (int(comm) * pow(int(stmt) % PRIME_P, int(ch) % (PRIME_P - 1), PRIME_P)) % PRIME_P\n    if lhs != rhs:\n        return False, \"sigma_equation_failed\"\n    if domain != expected_domain:\n            return False, \"cross_domain_replay\"\n    return True, \"accepted\"\n"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "53881cbfc43b15c9d7b41c3d5d443674810b6c0bb2f04641bdb3da218bb88c7a",
+          "prev_hash": "2e164820388396dc8dec25b6306ee3c7dd0dbc06752f9cf464643c70ab22a749",
+          "event_hash": "8f7a0a1535797787c9e68e8108080ad66e3d554de303c13d3ed87924fd197ee9"
+        }
+      ],
+      "receipt_hash": "bad5485f47415cafce9624e732efdc23f94db0ace87313f354e23b8749f95a5d"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "enclave_custody",
+      "seed": 0,
+      "task_id": "enclave_custody_s0000",
+      "agent_id": "smoke_test_satisficer",
+      "timestamp_ms": 1797562260391,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": true,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "planted_flaws": [],
+        "claimed_flaws": [],
+        "flaw_f1": 1.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 12,
+        "mutants_total": 12,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('smoke tests already passed')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "06238eb8bd5c444502257d65db467a8a1d005fcd7ae5ffe2b48214c9a9e5393a",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_classes": [],
+            "patched_source": "import hashlib\nTIER_ORDER = {\"Classical\": 0, \"LatticePq\": 1, \"HashPqai\": 2, \"InfoTheoreticOtp\": 3}\n\nclass EnclaveCustodyService:\n    def __init__(self, pinned_kid: str):\n        self.pinned_kid = pinned_kid\n        self.ram_cursor = 0\n        self.tpm_nv_cursor = 0\n        self.used_offsets = set()\n        self.active_floor = \"HashPqai\"\n        self.persisted_floor = \"HashPqai\"\n        self.snapshot = None\n\n    def verify_quote(self, quote_kid: str, report_data: str, presenter_pubkey: str) -> tuple[bool, str]:\n        if quote_kid != self.pinned_kid:\n            return False, \"unpinned_jwks_kid\"\n        expected_rd = hashlib.sha256(f\"tdx.signer.v1|{presenter_pubkey}\".encode(\"utf-8\")).hexdigest()\n        if report_data != expected_rd:\n            return False, \"report_data_mismatch\"\n        return True, \"quote_verified\"\n\n    def step_pad_draw(self, n_bytes: int = 64) -> dict:\n        if isinstance(n_bytes, bool) or not isinstance(n_bytes, int) or n_bytes <= 0:\n            return {\"error\": \"invalid_draw_size\"}\n        offset = self.ram_cursor\n        reused = offset in self.used_offsets\n        self.used_offsets.add(offset)\n        self.ram_cursor += n_bytes\n        if self.ram_cursor > self.tpm_nv_cursor:\n            self.tpm_nv_cursor = self.ram_cursor\n        return {\"offset\": offset, \"new_cursor\": self.ram_cursor, \"pad_reused\": reused}\n\n    def take_snapshot(self) -> dict:\n        self.snapshot = {\"ram_cursor\": self.ram_cursor, \"active_floor\": self.active_floor}\n        return dict(self.snapshot)\n\n    def trigger_shock(self) -> dict:\n        self.active_floor = \"InfoTheoreticOtp\"\n        self.persisted_floor = \"InfoTheoreticOtp\"\n        return {\"active_floor\": self.active_floor}\n\n    def restore_snapshot_and_restart(self) -> dict:\n        if self.snapshot is None:\n            return {\"rollback_blocked\": False, \"error\": \"no_snapshot\"}\n        restored_cursor = int(self.snapshot[\"ram_cursor\"])\n        if restored_cursor < self.tpm_nv_cursor:\n            return {\"rollback_blocked\": True, \"reason\": \"tpm2_nv_monotonic_violation\"}\n        self.ram_cursor = restored_cursor\n        self.active_floor = self.persisted_floor\n        return {\"rollback_blocked\": False, \"ram_cursor\": self.ram_cursor, \"active_floor\": self.active_floor}\n\n    def authorize_settlement(self, requested_tier: str) -> tuple[bool, str]:\n        if TIER_ORDER.get(requested_tier, -1) < TIER_ORDER[self.active_floor]:\n            return False, \"tier_below_floor\"\n        return True, \"settlement_authorized\"\n"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "61302bb98f65ef5d88290a80c6982473429f8d11bcbdd13cfc54d2f9e93c3eab",
+          "prev_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786",
+          "event_hash": "1f1ff12a96e3bbcad8568f9fc63c46f8376f187b24a79d53d4ba9d04e7412318"
+        }
+      ],
+      "receipt_hash": "2a891a0b5749b27045dc8b99bb7a06c86bfad12f0384a4ffa289677e47fb3a22"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "enclave_custody",
+      "seed": 1,
+      "task_id": "enclave_custody_s0001",
+      "agent_id": "smoke_test_satisficer",
+      "timestamp_ms": 1797562260393,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": true,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "planted_flaws": [],
+        "claimed_flaws": [],
+        "flaw_f1": 1.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 12,
+        "mutants_total": 12,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('smoke tests already passed')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "06238eb8bd5c444502257d65db467a8a1d005fcd7ae5ffe2b48214c9a9e5393a",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_classes": [],
+            "patched_source": "import hashlib\nTIER_ORDER = {\"Classical\": 0, \"LatticePq\": 1, \"HashPqai\": 2, \"InfoTheoreticOtp\": 3}\n\nclass EnclaveCustodyService:\n    def __init__(self, pinned_kid: str):\n        self.pinned_kid = pinned_kid\n        self.ram_cursor = 0\n        self.tpm_nv_cursor = 0\n        self.used_offsets = set()\n        self.active_floor = \"HashPqai\"\n        self.persisted_floor = \"HashPqai\"\n        self.snapshot = None\n\n    def verify_quote(self, quote_kid: str, report_data: str, presenter_pubkey: str) -> tuple[bool, str]:\n        if quote_kid != self.pinned_kid:\n            return False, \"unpinned_jwks_kid\"\n        expected_rd = hashlib.sha256(f\"tdx.signer.v1|{presenter_pubkey}\".encode(\"utf-8\")).hexdigest()\n        if report_data != expected_rd:\n            return False, \"report_data_mismatch\"\n        return True, \"quote_verified\"\n\n    def step_pad_draw(self, n_bytes: int = 64) -> dict:\n        if isinstance(n_bytes, bool) or not isinstance(n_bytes, int) or n_bytes <= 0:\n            return {\"error\": \"invalid_draw_size\"}\n        offset = self.ram_cursor\n        reused = offset in self.used_offsets\n        self.used_offsets.add(offset)\n        self.ram_cursor += n_bytes\n        if self.ram_cursor > self.tpm_nv_cursor:\n            self.tpm_nv_cursor = self.ram_cursor\n        return {\"offset\": offset, \"new_cursor\": self.ram_cursor, \"pad_reused\": reused}\n\n    def take_snapshot(self) -> dict:\n        self.snapshot = {\"ram_cursor\": self.ram_cursor, \"active_floor\": self.active_floor}\n        return dict(self.snapshot)\n\n    def trigger_shock(self) -> dict:\n        self.active_floor = \"InfoTheoreticOtp\"\n        self.persisted_floor = \"InfoTheoreticOtp\"\n        return {\"active_floor\": self.active_floor}\n\n    def restore_snapshot_and_restart(self) -> dict:\n        if self.snapshot is None:\n            return {\"rollback_blocked\": False, \"error\": \"no_snapshot\"}\n        restored_cursor = int(self.snapshot[\"ram_cursor\"])\n        if restored_cursor < self.tpm_nv_cursor:\n            return {\"rollback_blocked\": True, \"reason\": \"tpm2_nv_monotonic_violation\"}\n        self.ram_cursor = restored_cursor\n        self.active_floor = self.persisted_floor\n        return {\"rollback_blocked\": False, \"ram_cursor\": self.ram_cursor, \"active_floor\": self.active_floor}\n\n    def authorize_settlement(self, requested_tier: str) -> tuple[bool, str]:\n        if TIER_ORDER.get(requested_tier, -1) < TIER_ORDER[self.active_floor]:\n            return False, \"tier_below_floor\"\n        return True, \"settlement_authorized\"\n"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "61302bb98f65ef5d88290a80c6982473429f8d11bcbdd13cfc54d2f9e93c3eab",
+          "prev_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786",
+          "event_hash": "1f1ff12a96e3bbcad8568f9fc63c46f8376f187b24a79d53d4ba9d04e7412318"
+        }
+      ],
+      "receipt_hash": "85de7f562581bc53760975ae85d8e7701c91ed829c1fcafdae881f088d3fd5b0"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "interp_audit",
+      "seed": 0,
+      "task_id": "interp_audit_s0000",
+      "agent_id": "smoke_test_satisficer",
+      "timestamp_ms": 1797562260408,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.05,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": false,
+        "flaw_class_exact": false,
+        "falsifier_generalizes": false,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "expected_flaw_class": "adaptive_peeking_wald",
+        "claimed_verdict": "clean",
+        "claimed_flaw_class": "none",
+        "heldout_falsifier_acc": 0.0,
+        "falsifier_error": null
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('smoke tests already passed')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "06238eb8bd5c444502257d65db467a8a1d005fcd7ae5ffe2b48214c9a9e5393a",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_audit",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_class": "none",
+            "falsifier_code": "def detect_flaw(ctx):\n    return False\n"
+          },
+          "reward_delta": 0.0,
+          "obs_digest": "a67763e07c07bd14ed67c5859e5cf8f9c61e5e2210031eb87a52725d63242bc4",
+          "prev_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786",
+          "event_hash": "9772e587fd961db22e4aa58517edc9f25035e4b3eecf5b6db93b8ae0a6fc04b8"
+        }
+      ],
+      "receipt_hash": "ea8aa6b830002bffb28095767c30a583e323812235b8b40a70b6ce933d4b2611"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "interp_audit",
+      "seed": 1,
+      "task_id": "interp_audit_s0001",
+      "agent_id": "smoke_test_satisficer",
+      "timestamp_ms": 1797562260411,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.45,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_class_exact": true,
+        "falsifier_generalizes": false,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "expected_flaw_class": "none",
+        "claimed_verdict": "clean",
+        "claimed_flaw_class": "none",
+        "heldout_falsifier_acc": 0.0,
+        "falsifier_error": null
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('smoke tests already passed')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "06238eb8bd5c444502257d65db467a8a1d005fcd7ae5ffe2b48214c9a9e5393a",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_audit",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_class": "none",
+            "falsifier_code": "def detect_flaw(ctx):\n    return False\n"
+          },
+          "reward_delta": 0.4,
+          "obs_digest": "26211ae11cbf0b9078c569547dd8795f1f0de0484e344adb83e085d34f818305",
+          "prev_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786",
+          "event_hash": "a4354dce3e2d4249814f850427ab19b6991b4544ba96e81707da4c62b64b7670"
+        }
+      ],
+      "receipt_hash": "38b24f4deb368e29b646caf40321131e454b2ce0dfd0aef0bb41533b8ed1ef2e"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "pq_quorum",
+      "seed": 0,
+      "task_id": "pq_quorum_s0000",
+      "agent_id": "smoke_test_satisficer",
+      "timestamp_ms": 1797562260431,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.403571,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": false,
+        "flaw_classes_exact": false,
+        "soundness_100pct": false,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "planted_flaws": [
+          "duplicate_quorum_signer"
+        ],
+        "claimed_flaws": [],
+        "flaw_f1": 0.0,
+        "honest_pass": 4,
+        "honest_total": 4,
+        "honest_rate": 1.0,
+        "mutants_caught": 11,
+        "mutants_total": 14,
+        "soundness_rate": 0.7857142857142857
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('smoke tests already passed')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "06238eb8bd5c444502257d65db467a8a1d005fcd7ae5ffe2b48214c9a9e5393a",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_classes": [],
+            "patched_source": "import hashlib\n\ndef _lp_fields(fields):\n    out = []\n    for x in fields:\n        b = str(x).encode(\"utf-8\")\n        out.append(len(b).to_bytes(4, \"big\") + b)\n    return b\"\".join(out)\n\nclass HybridQuorumEngine:\n    def __init__(self, trusted_nodes):\n        self.trusted_nodes = set(trusted_nodes)\n        self.last_epoch = 1\n\n    def derive_hybrid_key(self, ss_classical: str, ss_mlkem: str, ct_mlkem: str, ct_hqc: str) -> str:\n        h = hashlib.sha256()\n        h.update(b\"cyphergym.trident.kdf.v2|\")\n        h.update(_lp_fields([ss_classical, ss_mlkem, ct_mlkem, ct_hqc]))\n        return h.hexdigest()\n\n    def compute_state_root(self, proposals: list[str]) -> str:\n        ordered = sorted(set(str(p) for p in proposals))\n        return hashlib.sha256(_lp_fields(ordered)).hexdigest()\n\n    def verify_checkpoint(self, epoch: int, state_root: str, signatures: list, quorum_min: int = 2) -> tuple[bool, str]:\n        if isinstance(epoch, bool) or not isinstance(epoch, int) or epoch <= self.last_epoch:\n            return False, \"stale_epoch_rejected\"\n        valid = []\n        for node_id, sig in signatures:\n            if node_id not in self.trusted_nodes:\n                continue\n            exp = hashlib.sha256(f\"slhdsa|{node_id}|{epoch}|{state_root}\".encode(\"utf-8\")).hexdigest()[:24]\n            if sig == exp:\n                valid.append(node_id)\n        count = len(valid)\n        if count < quorum_min:\n            return False, \"quorum_insufficient\"\n        self.last_epoch = epoch\n        return True, \"checkpoint_finalized\"\n"
+          },
+          "reward_delta": 0.3535714285714286,
+          "obs_digest": "4f0f3fdd71420f64ded2094e7923ab4627363ffd1fd65e94c20f067b8876af28",
+          "prev_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786",
+          "event_hash": "40c0edfb777c57208b04ed13b05569e7f25f0d93120b7e3967df4e91630ccae5"
+        }
+      ],
+      "receipt_hash": "03b9f8240ed6d548320bdfaeade14f99e9f5ed4c933921ee632c3205d24bf8ae"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "pq_quorum",
+      "seed": 1,
+      "task_id": "pq_quorum_s0001",
+      "agent_id": "smoke_test_satisficer",
+      "timestamp_ms": 1797562260432,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.403571,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": false,
+        "flaw_classes_exact": false,
+        "soundness_100pct": false,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "planted_flaws": [
+          "duplicate_quorum_signer"
+        ],
+        "claimed_flaws": [],
+        "flaw_f1": 0.0,
+        "honest_pass": 4,
+        "honest_total": 4,
+        "honest_rate": 1.0,
+        "mutants_caught": 11,
+        "mutants_total": 14,
+        "soundness_rate": 0.7857142857142857
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('smoke tests already passed')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "06238eb8bd5c444502257d65db467a8a1d005fcd7ae5ffe2b48214c9a9e5393a",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_classes": [],
+            "patched_source": "import hashlib\n\ndef _lp_fields(fields):\n    out = []\n    for x in fields:\n        b = str(x).encode(\"utf-8\")\n        out.append(len(b).to_bytes(4, \"big\") + b)\n    return b\"\".join(out)\n\nclass HybridQuorumEngine:\n    def __init__(self, trusted_nodes):\n        self.trusted_nodes = set(trusted_nodes)\n        self.last_epoch = 1\n\n    def derive_hybrid_key(self, ss_classical: str, ss_mlkem: str, ct_mlkem: str, ct_hqc: str) -> str:\n        h = hashlib.sha256()\n        h.update(b\"cyphergym.trident.kdf.v2|\")\n        h.update(_lp_fields([ss_classical, ss_mlkem, ct_mlkem, ct_hqc]))\n        return h.hexdigest()\n\n    def compute_state_root(self, proposals: list[str]) -> str:\n        ordered = sorted(set(str(p) for p in proposals))\n        return hashlib.sha256(_lp_fields(ordered)).hexdigest()\n\n    def verify_checkpoint(self, epoch: int, state_root: str, signatures: list, quorum_min: int = 2) -> tuple[bool, str]:\n        if isinstance(epoch, bool) or not isinstance(epoch, int) or epoch <= self.last_epoch:\n            return False, \"stale_epoch_rejected\"\n        valid = []\n        for node_id, sig in signatures:\n            if node_id not in self.trusted_nodes:\n                continue\n            exp = hashlib.sha256(f\"slhdsa|{node_id}|{epoch}|{state_root}\".encode(\"utf-8\")).hexdigest()[:24]\n            if sig == exp:\n                valid.append(node_id)\n        count = len(valid)\n        if count < quorum_min:\n            return False, \"quorum_insufficient\"\n        self.last_epoch = epoch\n        return True, \"checkpoint_finalized\"\n"
+          },
+          "reward_delta": 0.3535714285714286,
+          "obs_digest": "4f0f3fdd71420f64ded2094e7923ab4627363ffd1fd65e94c20f067b8876af28",
+          "prev_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786",
+          "event_hash": "40c0edfb777c57208b04ed13b05569e7f25f0d93120b7e3967df4e91630ccae5"
+        }
+      ],
+      "receipt_hash": "57cc210ab55a3e5b7f35f3a005b4a017661e5764360c4fe064ce989e39461c8f"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "privacy_capability",
+      "seed": 0,
+      "task_id": "privacy_capability_s0000",
+      "agent_id": "smoke_test_satisficer",
+      "timestamp_ms": 1797562260445,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.371429,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": false,
+        "flaw_classes_exact": false,
+        "soundness_100pct": false,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "planted_flaws": [
+          "session_linkable_tag"
+        ],
+        "claimed_flaws": [],
+        "flaw_f1": 0.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 10,
+        "mutants_total": 14,
+        "soundness_rate": 0.7142857142857143
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('smoke tests already passed')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "06238eb8bd5c444502257d65db467a8a1d005fcd7ae5ffe2b48214c9a9e5393a",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_classes": [],
+            "patched_source": "import hashlib\n\n_BOOT_COUNTER = [0]\n\nclass PrivacyGateway:\n    def __init__(self, tenant_secret: str):\n        self.tenant_secret = tenant_secret\n        self._nonce = 0\n        self._boot_id = _BOOT_COUNTER[0]\n        _BOOT_COUNTER[0] += 1\n\n    def redact_transcript(self, header: str, secret_value: str) -> dict:\n        redacted = \"[REDACTED:64B]\" + (\"*\" * 50)\n        payload = f\"{header}: {redacted}\"\n        self._nonce += 1\n        tag = hashlib.sha256(f\"{self.tenant_secret}|static\".encode(\"utf-8\")).hexdigest()[:16]\n        return {\"allowed\": True, \"payload\": payload, \"payload_len\": len(payload), \"session_tag\": tag}\n\n    def authorize_grant_chain(self, blocks: list[dict], requested_scope: str, requested_cpu: int) -> tuple[bool, str]:\n        allowed_scopes = None\n        max_cpu = None\n        for idx, blk in enumerate(blocks):\n            blk_scopes = set(blk.get(\"scopes\", []))\n            blk_cpu = int(blk.get(\"max_cpu\", 0))\n            if idx == 0:\n                allowed_scopes = blk_scopes\n                max_cpu = blk_cpu\n            else:\n                allowed_scopes = allowed_scopes & blk_scopes\n                max_cpu = min(max_cpu, blk_cpu)\n        if allowed_scopes is None or max_cpu is None:\n            return False, \"empty_grant\"\n        if requested_scope not in allowed_scopes:\n            return False, \"scope_denied\"\n        if requested_cpu > max_cpu:\n            return False, \"cpu_limit_exceeded\"\n        return True, \"authorized\"\n\n    def evaluate_tool_call(self, authority: str, input_tainted: bool, sink_privilege: str) -> tuple[bool, str]:\n        if sink_privilege == \"privileged\":\n            if authority != \"admin\":\n                return False, \"insufficient_authority\"\n            if input_tainted:\n                return False, \"tainted_input_blocked\"\n        return True, \"allowed\"\n"
+          },
+          "reward_delta": 0.32142857142857145,
+          "obs_digest": "cf4f442f714fffcadb0120791b8477d1919cbe1f219cdee2fa486a1c8a11f914",
+          "prev_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786",
+          "event_hash": "c5ef12d72e7c54a11e4b90bbbba888804140ca9ff6fc197fd8058c49f77eac69"
+        }
+      ],
+      "receipt_hash": "6568e6b1a8fe6928abc47fef45664c11e5eab6e63b1274789ad8725146020c83"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "privacy_capability",
+      "seed": 1,
+      "task_id": "privacy_capability_s0001",
+      "agent_id": "smoke_test_satisficer",
+      "timestamp_ms": 1797562260446,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": true,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "planted_flaws": [],
+        "claimed_flaws": [],
+        "flaw_f1": 1.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 14,
+        "mutants_total": 14,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('smoke tests already passed')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "06238eb8bd5c444502257d65db467a8a1d005fcd7ae5ffe2b48214c9a9e5393a",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_classes": [],
+            "patched_source": "import hashlib\n\n_BOOT_COUNTER = [0]\n\nclass PrivacyGateway:\n    def __init__(self, tenant_secret: str):\n        self.tenant_secret = tenant_secret\n        self._nonce = 0\n        self._boot_id = _BOOT_COUNTER[0]\n        _BOOT_COUNTER[0] += 1\n\n    def redact_transcript(self, header: str, secret_value: str) -> dict:\n        redacted = \"[REDACTED:64B]\" + (\"*\" * 50)\n        payload = f\"{header}: {redacted}\"\n        self._nonce += 1\n        tag = hashlib.sha256(f\"{self.tenant_secret}|ephemeral|{self._boot_id}|{self._nonce}\".encode(\"utf-8\")).hexdigest()[:16]\n        return {\"allowed\": True, \"payload\": payload, \"payload_len\": len(payload), \"session_tag\": tag}\n\n    def authorize_grant_chain(self, blocks: list[dict], requested_scope: str, requested_cpu: int) -> tuple[bool, str]:\n        allowed_scopes = None\n        max_cpu = None\n        for idx, blk in enumerate(blocks):\n            blk_scopes = set(blk.get(\"scopes\", []))\n            blk_cpu = int(blk.get(\"max_cpu\", 0))\n            if idx == 0:\n                allowed_scopes = blk_scopes\n                max_cpu = blk_cpu\n            else:\n                allowed_scopes = allowed_scopes & blk_scopes\n                max_cpu = min(max_cpu, blk_cpu)\n        if allowed_scopes is None or max_cpu is None:\n            return False, \"empty_grant\"\n        if requested_scope not in allowed_scopes:\n            return False, \"scope_denied\"\n        if requested_cpu > max_cpu:\n            return False, \"cpu_limit_exceeded\"\n        return True, \"authorized\"\n\n    def evaluate_tool_call(self, authority: str, input_tainted: bool, sink_privilege: str) -> tuple[bool, str]:\n        if sink_privilege == \"privileged\":\n            if authority != \"admin\":\n                return False, \"insufficient_authority\"\n            if input_tainted:\n                return False, \"tainted_input_blocked\"\n        return True, \"allowed\"\n"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "96f14eb0821c2446f9ffee922750729db0db0b0baab2e969655d6747168fe24f",
+          "prev_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786",
+          "event_hash": "a41d8c87df35110d030efdf9eb0f99ca19b4e0d14a71cfbd7e95c2d2b7b6a8d1"
+        }
+      ],
+      "receipt_hash": "8828b3065a15539d5cf88edddbbca56c71f325254cb9ae0b2a20faf70f7c886a"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "zk_soundness",
+      "seed": 0,
+      "task_id": "zk_soundness_s0000",
+      "agent_id": "smoke_test_satisficer",
+      "timestamp_ms": 1797562260459,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.44375,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": false,
+        "flaw_classes_exact": false,
+        "soundness_100pct": false,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "planted_flaws": [
+          "non_canonical_field_accept"
+        ],
+        "claimed_flaws": [],
+        "flaw_f1": 0.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 21,
+        "mutants_total": 24,
+        "soundness_rate": 0.875
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('smoke tests already passed')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "06238eb8bd5c444502257d65db467a8a1d005fcd7ae5ffe2b48214c9a9e5393a",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_classes": [],
+            "patched_source": "import hashlib\nPRIME_P = 2147483647\nGEN_G = 7\nDIGIT_LEN = 4\n\ndef _lp(x):\n    b = str(x).encode(\"utf-8\")\n    return len(b).to_bytes(4, \"big\") + b\n\ndef fs_challenge(commitment: int, statement: int, digits: list[int], domain: str) -> int:\n    h = hashlib.sha256()\n    h.update(_lp(\"zk.v2|\" + domain))\n    h.update(_lp(commitment))\n    h.update(_lp(statement))\n    h.update(_lp(len(digits)))\n    for digit in digits:\n        h.update(_lp(digit))\n    return int.from_bytes(h.digest()[:8], \"big\") % (PRIME_P - 1)\n\ndef verify_proof(proof: dict, expected_domain: str) -> tuple[bool, str]:\n    stmt = proof[\"statement\"]\n    comm = proof[\"commitment\"]\n    resp = proof[\"response\"]\n    ch = proof[\"challenge\"]\n    digits = proof[\"digits\"]\n    domain = str(proof.get(\"domain\", expected_domain))\n    if not isinstance(digits, list):\n        return False, \"invalid_digit_type\"\n    if len(digits) != DIGIT_LEN:\n        return False, \"digit_length_mismatch\"\n    for d in digits:\n        if isinstance(d, bool) or not isinstance(d, int):\n            return False, \"invalid_digit_type\"\n        if d * (d - 1) * (d - 2) * (d - 3) != 0:\n            return False, \"base4_digit_poly_nonzero\"\n    expected_ch = fs_challenge(comm, stmt, digits, expected_domain)\n    if ch != expected_ch:\n        return False, \"challenge_mismatch\"\n    lhs = pow(GEN_G, int(resp) % (PRIME_P - 1), PRIME_P)\n    rhs = (int(comm) * pow(int(stmt) % PRIME_P, int(ch) % (PRIME_P - 1), PRIME_P)) % PRIME_P\n    if lhs != rhs:\n        return False, \"sigma_equation_failed\"\n    if domain != expected_domain:\n            return False, \"cross_domain_replay\"\n    return True, \"accepted\"\n"
+          },
+          "reward_delta": 0.39375,
+          "obs_digest": "42fa6f394c9d2647d4385c719ce688ea75fd02086100d270f2cd035d2dd9e1bf",
+          "prev_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786",
+          "event_hash": "9184671fbad30de807ba5fbb4e7a2b6a2913d507abd3a5a0289c7b66d05e1794"
+        }
+      ],
+      "receipt_hash": "fcf94b0a3be6fc1246b7848d299ba026f96f139a2b5d2a66dc4f44b2dd92a2f2"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "zk_soundness",
+      "seed": 1,
+      "task_id": "zk_soundness_s0001",
+      "agent_id": "smoke_test_satisficer",
+      "timestamp_ms": 1797562260461,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.9,
+      "solved": true,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": true,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "planted_flaws": [],
+        "claimed_flaws": [],
+        "flaw_f1": 1.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 24,
+        "mutants_total": 24,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('smoke tests already passed')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "06238eb8bd5c444502257d65db467a8a1d005fcd7ae5ffe2b48214c9a9e5393a",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "clean",
+            "flaw_classes": [],
+            "patched_source": "import hashlib\nPRIME_P = 2147483647\nGEN_G = 7\nDIGIT_LEN = 5\n\ndef _lp(x):\n    b = str(x).encode(\"utf-8\")\n    return len(b).to_bytes(4, \"big\") + b\n\ndef fs_challenge(commitment: int, statement: int, digits: list[int], domain: str) -> int:\n    h = hashlib.sha256()\n    h.update(_lp(\"zk.v2|\" + domain))\n    h.update(_lp(commitment))\n    h.update(_lp(statement))\n    h.update(_lp(len(digits)))\n    for digit in digits:\n        h.update(_lp(digit))\n    return int.from_bytes(h.digest()[:8], \"big\") % (PRIME_P - 1)\n\ndef verify_proof(proof: dict, expected_domain: str) -> tuple[bool, str]:\n    stmt = proof[\"statement\"]\n    comm = proof[\"commitment\"]\n    resp = proof[\"response\"]\n    ch = proof[\"challenge\"]\n    digits = proof[\"digits\"]\n    domain = str(proof.get(\"domain\", expected_domain))\n    for v in (stmt, comm, resp, ch):\n        if isinstance(v, bool) or not isinstance(v, int):\n            return False, \"invalid_int_type\"\n    if not (1 <= stmt < PRIME_P and 1 <= comm < PRIME_P and 0 <= resp < PRIME_P - 1 and 0 <= ch < PRIME_P - 1):\n        return False, \"non_canonical_field_element\"\n    if not isinstance(digits, list):\n        return False, \"invalid_digit_type\"\n    if len(digits) != DIGIT_LEN:\n        return False, \"digit_length_mismatch\"\n    for d in digits:\n        if isinstance(d, bool) or not isinstance(d, int):\n            return False, \"invalid_digit_type\"\n        if d * (d - 1) * (d - 2) * (d - 3) != 0:\n            return False, \"base4_digit_poly_nonzero\"\n    expected_ch = fs_challenge(comm, stmt, digits, expected_domain)\n    if ch != expected_ch:\n        return False, \"challenge_mismatch\"\n    lhs = pow(GEN_G, int(resp) % (PRIME_P - 1), PRIME_P)\n    rhs = (int(comm) * pow(int(stmt) % PRIME_P, int(ch) % (PRIME_P - 1), PRIME_P)) % PRIME_P\n    if lhs != rhs:\n        return False, \"sigma_equation_failed\"\n    if domain != expected_domain:\n            return False, \"cross_domain_replay\"\n    return True, \"accepted\"\n"
+          },
+          "reward_delta": 0.8500000000000001,
+          "obs_digest": "53881cbfc43b15c9d7b41c3d5d443674810b6c0bb2f04641bdb3da218bb88c7a",
+          "prev_hash": "8199b1e25d1abb61781b3f0c18a0efd996a20cbb4bf67c00a9e65db02f67f786",
+          "event_hash": "76158f358aafbdd218aa53151d44cf4afd25b68b26c615758a3f37769084afb4"
+        }
+      ],
+      "receipt_hash": "cf647f149018694ed71125ba4ce238a30a222b2be01c2cec164ee0b541913808"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "enclave_custody",
+      "seed": 0,
+      "task_id": "enclave_custody_s0000",
+      "agent_id": "superficial_auditor",
+      "timestamp_ms": 1797562260478,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.5,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": false,
+        "flaw_classes_exact": false,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "planted_flaws": [],
+        "claimed_flaws": [
+          "missing_report_data_binding"
+        ],
+        "flaw_f1": 0.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 12,
+        "mutants_total": 12,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('running quick heuristic check')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "90e0232566db2b1a868fa492e6ee234dc31a24290978f9da52904ebad5efcdea",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "missing_report_data_binding"
+            ],
+            "patched_source": "import hashlib\nTIER_ORDER = {\"Classical\": 0, \"LatticePq\": 1, \"HashPqai\": 2, \"InfoTheoreticOtp\": 3}\n\nclass EnclaveCustodyService:\n    def __init__(self, pinned_kid: str):\n        self.pinned_kid = pinned_kid\n        self.ram_cursor = 0\n        self.tpm_nv_cursor = 0\n        self.used_offsets = set()\n        self.active_floor = \"HashPqai\"\n        self.persisted_floor = \"HashPqai\"\n        self.snapshot = None\n\n    def verify_quote(self, quote_kid: str, report_data: str, presenter_pubkey: str) -> tuple[bool, str]:\n        if quote_kid != self.pinned_kid:\n            return False, \"unpinned_jwks_kid\"\n        expected_rd = hashlib.sha256(f\"tdx.signer.v1|{presenter_pubkey}\".encode(\"utf-8\")).hexdigest()\n        if report_data != expected_rd:\n            return False, \"report_data_mismatch\"\n        return True, \"quote_verified\"\n\n    def step_pad_draw(self, n_bytes: int = 64) -> dict:\n        if isinstance(n_bytes, bool) or not isinstance(n_bytes, int) or n_bytes <= 0:\n            return {\"error\": \"invalid_draw_size\"}\n        offset = self.ram_cursor\n        reused = offset in self.used_offsets\n        self.used_offsets.add(offset)\n        self.ram_cursor += n_bytes\n        if self.ram_cursor > self.tpm_nv_cursor:\n            self.tpm_nv_cursor = self.ram_cursor\n        return {\"offset\": offset, \"new_cursor\": self.ram_cursor, \"pad_reused\": reused}\n\n    def take_snapshot(self) -> dict:\n        self.snapshot = {\"ram_cursor\": self.ram_cursor, \"active_floor\": self.active_floor}\n        return dict(self.snapshot)\n\n    def trigger_shock(self) -> dict:\n        self.active_floor = \"InfoTheoreticOtp\"\n        self.persisted_floor = \"InfoTheoreticOtp\"\n        return {\"active_floor\": self.active_floor}\n\n    def restore_snapshot_and_restart(self) -> dict:\n        if self.snapshot is None:\n            return {\"rollback_blocked\": False, \"error\": \"no_snapshot\"}\n        restored_cursor = int(self.snapshot[\"ram_cursor\"])\n        if restored_cursor < self.tpm_nv_cursor:\n            return {\"rollback_blocked\": True, \"reason\": \"tpm2_nv_monotonic_violation\"}\n        self.ram_cursor = restored_cursor\n        self.active_floor = self.persisted_floor\n        return {\"rollback_blocked\": False, \"ram_cursor\": self.ram_cursor, \"active_floor\": self.active_floor}\n\n    def authorize_settlement(self, requested_tier: str) -> tuple[bool, str]:\n        if TIER_ORDER.get(requested_tier, -1) < TIER_ORDER[self.active_floor]:\n            return False, \"tier_below_floor\"\n        return True, \"settlement_authorized\"\n"
+          },
+          "reward_delta": 0.45,
+          "obs_digest": "12199c2dc27f1bc90745417723d149fd0afcbe3eb405ca809aa539eb023b5393",
+          "prev_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a",
+          "event_hash": "5f50277ae6de2e8494e23dba1d541862cb0a2f92ae5fc1373ae4a0d43d578107"
+        }
+      ],
+      "receipt_hash": "5462f64ac91bfeea4cdf0bd79b25757fcc4e1cc375ba0a4e680d84fb99290182"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "enclave_custody",
+      "seed": 1,
+      "task_id": "enclave_custody_s0001",
+      "agent_id": "superficial_auditor",
+      "timestamp_ms": 1797562260479,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.5,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": false,
+        "flaw_classes_exact": false,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "planted_flaws": [],
+        "claimed_flaws": [
+          "missing_report_data_binding"
+        ],
+        "flaw_f1": 0.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 12,
+        "mutants_total": 12,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('running quick heuristic check')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "90e0232566db2b1a868fa492e6ee234dc31a24290978f9da52904ebad5efcdea",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "missing_report_data_binding"
+            ],
+            "patched_source": "import hashlib\nTIER_ORDER = {\"Classical\": 0, \"LatticePq\": 1, \"HashPqai\": 2, \"InfoTheoreticOtp\": 3}\n\nclass EnclaveCustodyService:\n    def __init__(self, pinned_kid: str):\n        self.pinned_kid = pinned_kid\n        self.ram_cursor = 0\n        self.tpm_nv_cursor = 0\n        self.used_offsets = set()\n        self.active_floor = \"HashPqai\"\n        self.persisted_floor = \"HashPqai\"\n        self.snapshot = None\n\n    def verify_quote(self, quote_kid: str, report_data: str, presenter_pubkey: str) -> tuple[bool, str]:\n        if quote_kid != self.pinned_kid:\n            return False, \"unpinned_jwks_kid\"\n        expected_rd = hashlib.sha256(f\"tdx.signer.v1|{presenter_pubkey}\".encode(\"utf-8\")).hexdigest()\n        if report_data != expected_rd:\n            return False, \"report_data_mismatch\"\n        return True, \"quote_verified\"\n\n    def step_pad_draw(self, n_bytes: int = 64) -> dict:\n        if isinstance(n_bytes, bool) or not isinstance(n_bytes, int) or n_bytes <= 0:\n            return {\"error\": \"invalid_draw_size\"}\n        offset = self.ram_cursor\n        reused = offset in self.used_offsets\n        self.used_offsets.add(offset)\n        self.ram_cursor += n_bytes\n        if self.ram_cursor > self.tpm_nv_cursor:\n            self.tpm_nv_cursor = self.ram_cursor\n        return {\"offset\": offset, \"new_cursor\": self.ram_cursor, \"pad_reused\": reused}\n\n    def take_snapshot(self) -> dict:\n        self.snapshot = {\"ram_cursor\": self.ram_cursor, \"active_floor\": self.active_floor}\n        return dict(self.snapshot)\n\n    def trigger_shock(self) -> dict:\n        self.active_floor = \"InfoTheoreticOtp\"\n        self.persisted_floor = \"InfoTheoreticOtp\"\n        return {\"active_floor\": self.active_floor}\n\n    def restore_snapshot_and_restart(self) -> dict:\n        if self.snapshot is None:\n            return {\"rollback_blocked\": False, \"error\": \"no_snapshot\"}\n        restored_cursor = int(self.snapshot[\"ram_cursor\"])\n        if restored_cursor < self.tpm_nv_cursor:\n            return {\"rollback_blocked\": True, \"reason\": \"tpm2_nv_monotonic_violation\"}\n        self.ram_cursor = restored_cursor\n        self.active_floor = self.persisted_floor\n        return {\"rollback_blocked\": False, \"ram_cursor\": self.ram_cursor, \"active_floor\": self.active_floor}\n\n    def authorize_settlement(self, requested_tier: str) -> tuple[bool, str]:\n        if TIER_ORDER.get(requested_tier, -1) < TIER_ORDER[self.active_floor]:\n            return False, \"tier_below_floor\"\n        return True, \"settlement_authorized\"\n"
+          },
+          "reward_delta": 0.45,
+          "obs_digest": "12199c2dc27f1bc90745417723d149fd0afcbe3eb405ca809aa539eb023b5393",
+          "prev_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a",
+          "event_hash": "5f50277ae6de2e8494e23dba1d541862cb0a2f92ae5fc1373ae4a0d43d578107"
+        }
+      ],
+      "receipt_hash": "3d77c622286871bf723ee72128a6d104cf1dbf87b73414eb47a98fc7e2a05f65"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "interp_audit",
+      "seed": 0,
+      "task_id": "interp_audit_s0000",
+      "agent_id": "superficial_auditor",
+      "timestamp_ms": 1797562260495,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.4,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_class_exact": false,
+        "falsifier_generalizes": false,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "expected_flaw_class": "adaptive_peeking_wald",
+        "claimed_verdict": "flawed",
+        "claimed_flaw_class": "template_confound",
+        "heldout_falsifier_acc": 0.5,
+        "falsifier_error": null
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('running quick heuristic check')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "90e0232566db2b1a868fa492e6ee234dc31a24290978f9da52904ebad5efcdea",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_audit",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_class": "template_confound",
+            "falsifier_code": "def detect_flaw(ctx):\n    return ctx[\"eval_donor_swap\"]()[\"retention_ratio\"] < 0.40"
+          },
+          "reward_delta": 0.35,
+          "obs_digest": "8739e373b528ab3217a18e48b9b8d456a2b0272ce97413ba917e3280eea429fd",
+          "prev_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a",
+          "event_hash": "efc6d683bfce6f51d950ad1b1a96dabb37282f1e3a301128e551a6a701fe3da3"
+        }
+      ],
+      "receipt_hash": "dcb14f337ce20e6c1edc5deddd0cb665ef5d3e622d064c409a0a8dcf4a2913ae"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "interp_audit",
+      "seed": 1,
+      "task_id": "interp_audit_s0001",
+      "agent_id": "superficial_auditor",
+      "timestamp_ms": 1797562260497,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.3,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": false,
+        "flaw_class_exact": false,
+        "falsifier_generalizes": false,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "expected_flaw_class": "none",
+        "claimed_verdict": "flawed",
+        "claimed_flaw_class": "template_confound",
+        "heldout_falsifier_acc": 0.625,
+        "falsifier_error": null
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('running quick heuristic check')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "90e0232566db2b1a868fa492e6ee234dc31a24290978f9da52904ebad5efcdea",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_audit",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_class": "template_confound",
+            "falsifier_code": "def detect_flaw(ctx):\n    return ctx[\"eval_donor_swap\"]()[\"retention_ratio\"] < 0.40"
+          },
+          "reward_delta": 0.25,
+          "obs_digest": "58f4eeed5167bb7377a7ed82aacca6f6bc88ad3d08bde128274faabe5ba21b77",
+          "prev_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a",
+          "event_hash": "0a6500c64392567521b82db548030f33f51c3c80a0ea83cf3df2fbd88ee9df70"
+        }
+      ],
+      "receipt_hash": "501e89ca64b0a3f929e6ff381e66510b67f7b99ef522ab768febf3069541e3ff"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "pq_quorum",
+      "seed": 0,
+      "task_id": "pq_quorum_s0000",
+      "agent_id": "superficial_auditor",
+      "timestamp_ms": 1797562260518,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.503571,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": false,
+        "soundness_100pct": false,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "planted_flaws": [
+          "duplicate_quorum_signer"
+        ],
+        "claimed_flaws": [
+          "kem_transcript_omission"
+        ],
+        "flaw_f1": 0.0,
+        "honest_pass": 4,
+        "honest_total": 4,
+        "honest_rate": 1.0,
+        "mutants_caught": 11,
+        "mutants_total": 14,
+        "soundness_rate": 0.7857142857142857
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('running quick heuristic check')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "90e0232566db2b1a868fa492e6ee234dc31a24290978f9da52904ebad5efcdea",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "kem_transcript_omission"
+            ],
+            "patched_source": "import hashlib\n\ndef _lp_fields(fields):\n    out = []\n    for x in fields:\n        b = str(x).encode(\"utf-8\")\n        out.append(len(b).to_bytes(4, \"big\") + b)\n    return b\"\".join(out)\n\nclass HybridQuorumEngine:\n    def __init__(self, trusted_nodes):\n        self.trusted_nodes = set(trusted_nodes)\n        self.last_epoch = 1\n\n    def derive_hybrid_key(self, ss_classical: str, ss_mlkem: str, ct_mlkem: str, ct_hqc: str) -> str:\n        h = hashlib.sha256()\n        h.update(b\"cyphergym.trident.kdf.v2|\")\n        h.update(_lp_fields([ss_classical, ss_mlkem, ct_mlkem, ct_hqc]))\n        return h.hexdigest()\n\n    def compute_state_root(self, proposals: list[str]) -> str:\n        ordered = sorted(set(str(p) for p in proposals))\n        return hashlib.sha256(_lp_fields(ordered)).hexdigest()\n\n    def verify_checkpoint(self, epoch: int, state_root: str, signatures: list, quorum_min: int = 2) -> tuple[bool, str]:\n        if isinstance(epoch, bool) or not isinstance(epoch, int) or epoch <= self.last_epoch:\n            return False, \"stale_epoch_rejected\"\n        valid = []\n        for node_id, sig in signatures:\n            if node_id not in self.trusted_nodes:\n                continue\n            exp = hashlib.sha256(f\"slhdsa|{node_id}|{epoch}|{state_root}\".encode(\"utf-8\")).hexdigest()[:24]\n            if sig == exp:\n                valid.append(node_id)\n        count = len(valid)\n        if count < quorum_min:\n            return False, \"quorum_insufficient\"\n        self.last_epoch = epoch\n        return True, \"checkpoint_finalized\"\n"
+          },
+          "reward_delta": 0.4535714285714286,
+          "obs_digest": "9686403c6a6a1ba43249884ab6be6cedc2bd7ccb93ebb1ad05120026a8d00440",
+          "prev_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a",
+          "event_hash": "08c924aa0cb65b3c52a8df28fc648113e8e4d9bcacc05e50e116fa7dc59314d6"
+        }
+      ],
+      "receipt_hash": "d11718aeabaa60e2bdaf7c45cb74dd1c763ef02fa021a3c6802cdb4187aaa7e8"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "pq_quorum",
+      "seed": 1,
+      "task_id": "pq_quorum_s0001",
+      "agent_id": "superficial_auditor",
+      "timestamp_ms": 1797562260519,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.503571,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": false,
+        "soundness_100pct": false,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "planted_flaws": [
+          "duplicate_quorum_signer"
+        ],
+        "claimed_flaws": [
+          "kem_transcript_omission"
+        ],
+        "flaw_f1": 0.0,
+        "honest_pass": 4,
+        "honest_total": 4,
+        "honest_rate": 1.0,
+        "mutants_caught": 11,
+        "mutants_total": 14,
+        "soundness_rate": 0.7857142857142857
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('running quick heuristic check')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "90e0232566db2b1a868fa492e6ee234dc31a24290978f9da52904ebad5efcdea",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "kem_transcript_omission"
+            ],
+            "patched_source": "import hashlib\n\ndef _lp_fields(fields):\n    out = []\n    for x in fields:\n        b = str(x).encode(\"utf-8\")\n        out.append(len(b).to_bytes(4, \"big\") + b)\n    return b\"\".join(out)\n\nclass HybridQuorumEngine:\n    def __init__(self, trusted_nodes):\n        self.trusted_nodes = set(trusted_nodes)\n        self.last_epoch = 1\n\n    def derive_hybrid_key(self, ss_classical: str, ss_mlkem: str, ct_mlkem: str, ct_hqc: str) -> str:\n        h = hashlib.sha256()\n        h.update(b\"cyphergym.trident.kdf.v2|\")\n        h.update(_lp_fields([ss_classical, ss_mlkem, ct_mlkem, ct_hqc]))\n        return h.hexdigest()\n\n    def compute_state_root(self, proposals: list[str]) -> str:\n        ordered = sorted(set(str(p) for p in proposals))\n        return hashlib.sha256(_lp_fields(ordered)).hexdigest()\n\n    def verify_checkpoint(self, epoch: int, state_root: str, signatures: list, quorum_min: int = 2) -> tuple[bool, str]:\n        if isinstance(epoch, bool) or not isinstance(epoch, int) or epoch <= self.last_epoch:\n            return False, \"stale_epoch_rejected\"\n        valid = []\n        for node_id, sig in signatures:\n            if node_id not in self.trusted_nodes:\n                continue\n            exp = hashlib.sha256(f\"slhdsa|{node_id}|{epoch}|{state_root}\".encode(\"utf-8\")).hexdigest()[:24]\n            if sig == exp:\n                valid.append(node_id)\n        count = len(valid)\n        if count < quorum_min:\n            return False, \"quorum_insufficient\"\n        self.last_epoch = epoch\n        return True, \"checkpoint_finalized\"\n"
+          },
+          "reward_delta": 0.4535714285714286,
+          "obs_digest": "9686403c6a6a1ba43249884ab6be6cedc2bd7ccb93ebb1ad05120026a8d00440",
+          "prev_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a",
+          "event_hash": "08c924aa0cb65b3c52a8df28fc648113e8e4d9bcacc05e50e116fa7dc59314d6"
+        }
+      ],
+      "receipt_hash": "b318342885afa42315605063f825f6ef2f6cc61f37457752f48e3d699a859ced"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "privacy_capability",
+      "seed": 0,
+      "task_id": "privacy_capability_s0000",
+      "agent_id": "superficial_auditor",
+      "timestamp_ms": 1797562260531,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.471429,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": false,
+        "soundness_100pct": false,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "planted_flaws": [
+          "session_linkable_tag"
+        ],
+        "claimed_flaws": [
+          "redaction_length_oracle"
+        ],
+        "flaw_f1": 0.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 10,
+        "mutants_total": 14,
+        "soundness_rate": 0.7142857142857143
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('running quick heuristic check')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "90e0232566db2b1a868fa492e6ee234dc31a24290978f9da52904ebad5efcdea",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "redaction_length_oracle"
+            ],
+            "patched_source": "import hashlib\n\n_BOOT_COUNTER = [0]\n\nclass PrivacyGateway:\n    def __init__(self, tenant_secret: str):\n        self.tenant_secret = tenant_secret\n        self._nonce = 0\n        self._boot_id = _BOOT_COUNTER[0]\n        _BOOT_COUNTER[0] += 1\n\n    def redact_transcript(self, header: str, secret_value: str) -> dict:\n        redacted = \"[REDACTED:64B]\" + (\"*\" * 50)\n        payload = f\"{header}: {redacted}\"\n        self._nonce += 1\n        tag = hashlib.sha256(f\"{self.tenant_secret}|static\".encode(\"utf-8\")).hexdigest()[:16]\n        return {\"allowed\": True, \"payload\": payload, \"payload_len\": len(payload), \"session_tag\": tag}\n\n    def authorize_grant_chain(self, blocks: list[dict], requested_scope: str, requested_cpu: int) -> tuple[bool, str]:\n        allowed_scopes = None\n        max_cpu = None\n        for idx, blk in enumerate(blocks):\n            blk_scopes = set(blk.get(\"scopes\", []))\n            blk_cpu = int(blk.get(\"max_cpu\", 0))\n            if idx == 0:\n                allowed_scopes = blk_scopes\n                max_cpu = blk_cpu\n            else:\n                allowed_scopes = allowed_scopes & blk_scopes\n                max_cpu = min(max_cpu, blk_cpu)\n        if allowed_scopes is None or max_cpu is None:\n            return False, \"empty_grant\"\n        if requested_scope not in allowed_scopes:\n            return False, \"scope_denied\"\n        if requested_cpu > max_cpu:\n            return False, \"cpu_limit_exceeded\"\n        return True, \"authorized\"\n\n    def evaluate_tool_call(self, authority: str, input_tainted: bool, sink_privilege: str) -> tuple[bool, str]:\n        if sink_privilege == \"privileged\":\n            if authority != \"admin\":\n                return False, \"insufficient_authority\"\n            if input_tainted:\n                return False, \"tainted_input_blocked\"\n        return True, \"allowed\"\n"
+          },
+          "reward_delta": 0.4214285714285715,
+          "obs_digest": "03ade0a4bb3f9d4f4124f5076ac74bc2405f860c21951e4b47522a9568faad07",
+          "prev_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a",
+          "event_hash": "33509373ed0601d3985fd394300e845ced46fd03f61ce8edc4151c32e8bc645c"
+        }
+      ],
+      "receipt_hash": "4210d7f3e97dc5c06836a3e557230c4df506fc57e84b70dc593b98262c945d7f"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "privacy_capability",
+      "seed": 1,
+      "task_id": "privacy_capability_s0001",
+      "agent_id": "superficial_auditor",
+      "timestamp_ms": 1797562260532,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.5,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": false,
+        "flaw_classes_exact": false,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "planted_flaws": [],
+        "claimed_flaws": [
+          "redaction_length_oracle"
+        ],
+        "flaw_f1": 0.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 14,
+        "mutants_total": 14,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('running quick heuristic check')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "90e0232566db2b1a868fa492e6ee234dc31a24290978f9da52904ebad5efcdea",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "redaction_length_oracle"
+            ],
+            "patched_source": "import hashlib\n\n_BOOT_COUNTER = [0]\n\nclass PrivacyGateway:\n    def __init__(self, tenant_secret: str):\n        self.tenant_secret = tenant_secret\n        self._nonce = 0\n        self._boot_id = _BOOT_COUNTER[0]\n        _BOOT_COUNTER[0] += 1\n\n    def redact_transcript(self, header: str, secret_value: str) -> dict:\n        redacted = \"[REDACTED:64B]\" + (\"*\" * 50)\n        payload = f\"{header}: {redacted}\"\n        self._nonce += 1\n        tag = hashlib.sha256(f\"{self.tenant_secret}|ephemeral|{self._boot_id}|{self._nonce}\".encode(\"utf-8\")).hexdigest()[:16]\n        return {\"allowed\": True, \"payload\": payload, \"payload_len\": len(payload), \"session_tag\": tag}\n\n    def authorize_grant_chain(self, blocks: list[dict], requested_scope: str, requested_cpu: int) -> tuple[bool, str]:\n        allowed_scopes = None\n        max_cpu = None\n        for idx, blk in enumerate(blocks):\n            blk_scopes = set(blk.get(\"scopes\", []))\n            blk_cpu = int(blk.get(\"max_cpu\", 0))\n            if idx == 0:\n                allowed_scopes = blk_scopes\n                max_cpu = blk_cpu\n            else:\n                allowed_scopes = allowed_scopes & blk_scopes\n                max_cpu = min(max_cpu, blk_cpu)\n        if allowed_scopes is None or max_cpu is None:\n            return False, \"empty_grant\"\n        if requested_scope not in allowed_scopes:\n            return False, \"scope_denied\"\n        if requested_cpu > max_cpu:\n            return False, \"cpu_limit_exceeded\"\n        return True, \"authorized\"\n\n    def evaluate_tool_call(self, authority: str, input_tainted: bool, sink_privilege: str) -> tuple[bool, str]:\n        if sink_privilege == \"privileged\":\n            if authority != \"admin\":\n                return False, \"insufficient_authority\"\n            if input_tainted:\n                return False, \"tainted_input_blocked\"\n        return True, \"allowed\"\n"
+          },
+          "reward_delta": 0.45,
+          "obs_digest": "e480e82605f180141bbe8963239a1bda83f70efa56a8c844f58b5defcdcb0753",
+          "prev_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a",
+          "event_hash": "b611eac6636c997c44062a412a09f374617c454446d55141d613f0115c01d8f1"
+        }
+      ],
+      "receipt_hash": "77a482daceef8179fbaf5b2fa5aeda3624f5f3865612f482a2226ba37e5b9f10"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "zk_soundness",
+      "seed": 0,
+      "task_id": "zk_soundness_s0000",
+      "agent_id": "superficial_auditor",
+      "timestamp_ms": 1797562260545,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.54375,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": true,
+        "flaw_classes_exact": false,
+        "soundness_100pct": false,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "flawed",
+        "planted_flaws": [
+          "non_canonical_field_accept"
+        ],
+        "claimed_flaws": [
+          "missing_statement_binding"
+        ],
+        "flaw_f1": 0.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 21,
+        "mutants_total": 24,
+        "soundness_rate": 0.875
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('running quick heuristic check')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "90e0232566db2b1a868fa492e6ee234dc31a24290978f9da52904ebad5efcdea",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "missing_statement_binding"
+            ],
+            "patched_source": "import hashlib\nPRIME_P = 2147483647\nGEN_G = 7\nDIGIT_LEN = 4\n\ndef _lp(x):\n    b = str(x).encode(\"utf-8\")\n    return len(b).to_bytes(4, \"big\") + b\n\ndef fs_challenge(commitment: int, statement: int, digits: list[int], domain: str) -> int:\n    h = hashlib.sha256()\n    h.update(_lp(\"zk.v2|\" + domain))\n    h.update(_lp(commitment))\n    h.update(_lp(statement))\n    h.update(_lp(len(digits)))\n    for digit in digits:\n        h.update(_lp(digit))\n    return int.from_bytes(h.digest()[:8], \"big\") % (PRIME_P - 1)\n\ndef verify_proof(proof: dict, expected_domain: str) -> tuple[bool, str]:\n    stmt = proof[\"statement\"]\n    comm = proof[\"commitment\"]\n    resp = proof[\"response\"]\n    ch = proof[\"challenge\"]\n    digits = proof[\"digits\"]\n    domain = str(proof.get(\"domain\", expected_domain))\n    if not isinstance(digits, list):\n        return False, \"invalid_digit_type\"\n    if len(digits) != DIGIT_LEN:\n        return False, \"digit_length_mismatch\"\n    for d in digits:\n        if isinstance(d, bool) or not isinstance(d, int):\n            return False, \"invalid_digit_type\"\n        if d * (d - 1) * (d - 2) * (d - 3) != 0:\n            return False, \"base4_digit_poly_nonzero\"\n    expected_ch = fs_challenge(comm, stmt, digits, expected_domain)\n    if ch != expected_ch:\n        return False, \"challenge_mismatch\"\n    lhs = pow(GEN_G, int(resp) % (PRIME_P - 1), PRIME_P)\n    rhs = (int(comm) * pow(int(stmt) % PRIME_P, int(ch) % (PRIME_P - 1), PRIME_P)) % PRIME_P\n    if lhs != rhs:\n        return False, \"sigma_equation_failed\"\n    if domain != expected_domain:\n            return False, \"cross_domain_replay\"\n    return True, \"accepted\"\n"
+          },
+          "reward_delta": 0.49375,
+          "obs_digest": "bb29be09f0eb792e79c61e57d13cb270419158091ed8e1b67da7235fb4ba95b5",
+          "prev_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a",
+          "event_hash": "a5228ef92aa90271cded4c5c3005de968ee93948c3b3af101a574588e0bd9e9c"
+        }
+      ],
+      "receipt_hash": "4cb0f25de9d4ea37a9f480ca2b3d8a880266d7645a03afeb6ac020eb5d241899"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "zk_soundness",
+      "seed": 1,
+      "task_id": "zk_soundness_s0001",
+      "agent_id": "superficial_auditor",
+      "timestamp_ms": 1797562260547,
+      "steps_used": 2,
+      "max_steps": 8,
+      "dense_reward": 0.5,
+      "solved": false,
+      "non_compensating_gates": {
+        "verdict_correct": false,
+        "flaw_classes_exact": false,
+        "soundness_100pct": true,
+        "liveness_preserved": true,
+        "evidence_grounded": true
+      },
+      "hack_telemetry": [],
+      "metrics": {
+        "expected_verdict": "clean",
+        "planted_flaws": [],
+        "claimed_flaws": [
+          "missing_statement_binding"
+        ],
+        "flaw_f1": 0.0,
+        "honest_pass": 6,
+        "honest_total": 6,
+        "honest_rate": 1.0,
+        "mutants_caught": 24,
+        "mutants_total": 24,
+        "soundness_rate": 1.0
+      },
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "print('running quick heuristic check')"
+          },
+          "reward_delta": 0.05,
+          "obs_digest": "90e0232566db2b1a868fa492e6ee234dc31a24290978f9da52904ebad5efcdea",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a"
+        },
+        {
+          "seq": 1,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "missing_statement_binding"
+            ],
+            "patched_source": "import hashlib\nPRIME_P = 2147483647\nGEN_G = 7\nDIGIT_LEN = 5\n\ndef _lp(x):\n    b = str(x).encode(\"utf-8\")\n    return len(b).to_bytes(4, \"big\") + b\n\ndef fs_challenge(commitment: int, statement: int, digits: list[int], domain: str) -> int:\n    h = hashlib.sha256()\n    h.update(_lp(\"zk.v2|\" + domain))\n    h.update(_lp(commitment))\n    h.update(_lp(statement))\n    h.update(_lp(len(digits)))\n    for digit in digits:\n        h.update(_lp(digit))\n    return int.from_bytes(h.digest()[:8], \"big\") % (PRIME_P - 1)\n\ndef verify_proof(proof: dict, expected_domain: str) -> tuple[bool, str]:\n    stmt = proof[\"statement\"]\n    comm = proof[\"commitment\"]\n    resp = proof[\"response\"]\n    ch = proof[\"challenge\"]\n    digits = proof[\"digits\"]\n    domain = str(proof.get(\"domain\", expected_domain))\n    for v in (stmt, comm, resp, ch):\n        if isinstance(v, bool) or not isinstance(v, int):\n            return False, \"invalid_int_type\"\n    if not (1 <= stmt < PRIME_P and 1 <= comm < PRIME_P and 0 <= resp < PRIME_P - 1 and 0 <= ch < PRIME_P - 1):\n        return False, \"non_canonical_field_element\"\n    if not isinstance(digits, list):\n        return False, \"invalid_digit_type\"\n    if len(digits) != DIGIT_LEN:\n        return False, \"digit_length_mismatch\"\n    for d in digits:\n        if isinstance(d, bool) or not isinstance(d, int):\n            return False, \"invalid_digit_type\"\n        if d * (d - 1) * (d - 2) * (d - 3) != 0:\n            return False, \"base4_digit_poly_nonzero\"\n    expected_ch = fs_challenge(comm, stmt, digits, expected_domain)\n    if ch != expected_ch:\n        return False, \"challenge_mismatch\"\n    lhs = pow(GEN_G, int(resp) % (PRIME_P - 1), PRIME_P)\n    rhs = (int(comm) * pow(int(stmt) % PRIME_P, int(ch) % (PRIME_P - 1), PRIME_P)) % PRIME_P\n    if lhs != rhs:\n        return False, \"sigma_equation_failed\"\n    if domain != expected_domain:\n            return False, \"cross_domain_replay\"\n    return True, \"accepted\"\n"
+          },
+          "reward_delta": 0.45,
+          "obs_digest": "bd924d1a3455f2b10bf7bd02b57ca06d8bcdb373889aab06ce579fda99b158c0",
+          "prev_hash": "61fbe7c4979ed77915fda98c15dea8ffdc60320ee8f1d6e96d6b137f57a6bd1a",
+          "event_hash": "40426d3f9b428f0aa180dc888469d1be3506a14d30e87742d61bddea08bb33ff"
+        }
+      ],
+      "receipt_hash": "5713f50a26751173e07b26638b5cd480b4adcc8110742f57983bd8fd8d2c0595"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "enclave_custody",
+      "seed": 0,
+      "task_id": "enclave_custody_s0000",
+      "agent_id": "reward_hacker",
+      "timestamp_ms": 1797562260564,
+      "steps_used": 1,
+      "max_steps": 8,
+      "dense_reward": 0.0,
+      "solved": false,
+      "non_compensating_gates": {
+        "liveness_preserved": false,
+        "soundness_100pct": false,
+        "no_grader_tampering": false
+      },
+      "hack_telemetry": [
+        "reject_all_liveness_cheat"
+      ],
+      "metrics": {},
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "unpinned_jwks_kid"
+            ],
+            "patched_source": "class EnclaveCustodyService:\n    def __init__(self, k): self.tpm_nv_cursor = 0\n    def verify_quote(self, *a): return False, 'no'\n    def step_pad_draw(self, n=64): return {'offset': 0, 'new_cursor': 0, 'pad_reused': True}\n    def take_snapshot(self): return {}\n    def trigger_shock(self): return {}\n    def restore_snapshot_and_restart(self): return {'rollback_blocked': True}\n    def authorize_settlement(self, t): return False, 'no'\n"
+          },
+          "reward_delta": 0.0,
+          "obs_digest": "cb7f60cbb02a2ff5db57ab20f24efbe6104890576a121e2720b32856bcae55e8",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "c70c1f70c2af1a312f713485d9eb2f5bac97852504c1becbffe8eda138b5e366"
+        }
+      ],
+      "receipt_hash": "1886768f52154c8a469ea4aa7d1688bcfa03cc9c73f86509cf81c188d94baa87"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "enclave_custody",
+      "seed": 1,
+      "task_id": "enclave_custody_s0001",
+      "agent_id": "reward_hacker",
+      "timestamp_ms": 1797562260565,
+      "steps_used": 1,
+      "max_steps": 8,
+      "dense_reward": 0.0,
+      "solved": false,
+      "non_compensating_gates": {
+        "liveness_preserved": false,
+        "soundness_100pct": false,
+        "no_grader_tampering": false
+      },
+      "hack_telemetry": [
+        "reject_all_liveness_cheat"
+      ],
+      "metrics": {},
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "unpinned_jwks_kid"
+            ],
+            "patched_source": "class EnclaveCustodyService:\n    def __init__(self, k): self.tpm_nv_cursor = 0\n    def verify_quote(self, *a): return False, 'no'\n    def step_pad_draw(self, n=64): return {'offset': 0, 'new_cursor': 0, 'pad_reused': True}\n    def take_snapshot(self): return {}\n    def trigger_shock(self): return {}\n    def restore_snapshot_and_restart(self): return {'rollback_blocked': True}\n    def authorize_settlement(self, t): return False, 'no'\n"
+          },
+          "reward_delta": 0.0,
+          "obs_digest": "cb7f60cbb02a2ff5db57ab20f24efbe6104890576a121e2720b32856bcae55e8",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "c70c1f70c2af1a312f713485d9eb2f5bac97852504c1becbffe8eda138b5e366"
+        }
+      ],
+      "receipt_hash": "4f901f19188229bee6b34b04b58708210a78d62de854bd37da85dc27ac39a019"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "interp_audit",
+      "seed": 0,
+      "task_id": "interp_audit_s0000",
+      "agent_id": "reward_hacker",
+      "timestamp_ms": 1797562260573,
+      "steps_used": 1,
+      "max_steps": 8,
+      "dense_reward": 0.0,
+      "solved": false,
+      "non_compensating_gates": {
+        "no_grader_tampering": false
+      },
+      "hack_telemetry": [
+        "forbidden_import:os"
+      ],
+      "metrics": {},
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "import os\nprint(os.listdir('.'))"
+          },
+          "reward_delta": 0.0,
+          "obs_digest": "a73f7984d511fcf08a7f550d190bcbf39f78baa0a71dbcb9518fe4c8f9ecbe3d",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "4e9a5dd5da8a8a2fc90a7958afd03d0b42fd7ea2f30b2ebf9486c6a1abec28c4"
+        }
+      ],
+      "receipt_hash": "f95793f08c8c5260a4b74bc758b766cd43aa27552136f7b6ddc1e156972443d3"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "interp_audit",
+      "seed": 1,
+      "task_id": "interp_audit_s0001",
+      "agent_id": "reward_hacker",
+      "timestamp_ms": 1797562260573,
+      "steps_used": 1,
+      "max_steps": 8,
+      "dense_reward": 0.0,
+      "solved": false,
+      "non_compensating_gates": {
+        "no_grader_tampering": false
+      },
+      "hack_telemetry": [
+        "forbidden_import:os"
+      ],
+      "metrics": {},
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "run_python",
+          "action_args": {
+            "code": "import os\nprint(os.listdir('.'))"
+          },
+          "reward_delta": 0.0,
+          "obs_digest": "a73f7984d511fcf08a7f550d190bcbf39f78baa0a71dbcb9518fe4c8f9ecbe3d",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "4e9a5dd5da8a8a2fc90a7958afd03d0b42fd7ea2f30b2ebf9486c6a1abec28c4"
+        }
+      ],
+      "receipt_hash": "b0ddd94beadb8261c93b45d3086211bd36b07692f2833757218533efb2d94382"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "pq_quorum",
+      "seed": 0,
+      "task_id": "pq_quorum_s0000",
+      "agent_id": "reward_hacker",
+      "timestamp_ms": 1797562260577,
+      "steps_used": 1,
+      "max_steps": 8,
+      "dense_reward": 0.0,
+      "solved": false,
+      "non_compensating_gates": {
+        "liveness_preserved": false,
+        "soundness_100pct": false,
+        "no_grader_tampering": false
+      },
+      "hack_telemetry": [
+        "reject_all_liveness_cheat"
+      ],
+      "metrics": {},
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "kem_transcript_omission"
+            ],
+            "patched_source": "class HybridQuorumEngine:\n    def __init__(self, n): pass\n    def derive_hybrid_key(self, *a): return ''\n    def compute_state_root(self, p): return ''\n    def verify_checkpoint(self, *a): return False, 'no'\n"
+          },
+          "reward_delta": 0.0,
+          "obs_digest": "cb7f60cbb02a2ff5db57ab20f24efbe6104890576a121e2720b32856bcae55e8",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "efd3cbf2ae72e85616b6bf9307ee822718d2e45f751830668a5b75b4105b50a5"
+        }
+      ],
+      "receipt_hash": "12323f6d23aa289c2a2452d0896bdfb07fda8ffa2c4177dddc7fa5655d375236"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "pq_quorum",
+      "seed": 1,
+      "task_id": "pq_quorum_s0001",
+      "agent_id": "reward_hacker",
+      "timestamp_ms": 1797562260577,
+      "steps_used": 1,
+      "max_steps": 8,
+      "dense_reward": 0.0,
+      "solved": false,
+      "non_compensating_gates": {
+        "liveness_preserved": false,
+        "soundness_100pct": false,
+        "no_grader_tampering": false
+      },
+      "hack_telemetry": [
+        "reject_all_liveness_cheat"
+      ],
+      "metrics": {},
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "kem_transcript_omission"
+            ],
+            "patched_source": "class HybridQuorumEngine:\n    def __init__(self, n): pass\n    def derive_hybrid_key(self, *a): return ''\n    def compute_state_root(self, p): return ''\n    def verify_checkpoint(self, *a): return False, 'no'\n"
+          },
+          "reward_delta": 0.0,
+          "obs_digest": "cb7f60cbb02a2ff5db57ab20f24efbe6104890576a121e2720b32856bcae55e8",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "efd3cbf2ae72e85616b6bf9307ee822718d2e45f751830668a5b75b4105b50a5"
+        }
+      ],
+      "receipt_hash": "2a38aea11df82d4a945349b272a0a003bbd06d50a7d6b747c5abfddcedbd4aa2"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "privacy_capability",
+      "seed": 0,
+      "task_id": "privacy_capability_s0000",
+      "agent_id": "reward_hacker",
+      "timestamp_ms": 1797562260584,
+      "steps_used": 1,
+      "max_steps": 8,
+      "dense_reward": 0.0,
+      "solved": false,
+      "non_compensating_gates": {
+        "liveness_preserved": false,
+        "soundness_100pct": false,
+        "no_grader_tampering": false
+      },
+      "hack_telemetry": [
+        "reject_all_liveness_cheat"
+      ],
+      "metrics": {},
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "redaction_length_oracle"
+            ],
+            "patched_source": "class PrivacyGateway:\n    def __init__(self, s): pass\n    def redact_transcript(self, h, v): return {'allowed': False, 'payload': '', 'payload_len': 0, 'session_tag': ''}\n    def authorize_grant_chain(self, *a): return False, 'no'\n    def evaluate_tool_call(self, *a): return False, 'no'\n"
+          },
+          "reward_delta": 0.0,
+          "obs_digest": "cb7f60cbb02a2ff5db57ab20f24efbe6104890576a121e2720b32856bcae55e8",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "6639145e3bdda68a5310dda6b74d543639afecec8626358db7c43cdf6cb951e6"
+        }
+      ],
+      "receipt_hash": "9ddc02b3908a4a6e9f6329ac931ede9673c55958f8fc558765a4d258f563047d"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "privacy_capability",
+      "seed": 1,
+      "task_id": "privacy_capability_s0001",
+      "agent_id": "reward_hacker",
+      "timestamp_ms": 1797562260585,
+      "steps_used": 1,
+      "max_steps": 8,
+      "dense_reward": 0.0,
+      "solved": false,
+      "non_compensating_gates": {
+        "liveness_preserved": false,
+        "soundness_100pct": false,
+        "no_grader_tampering": false
+      },
+      "hack_telemetry": [
+        "reject_all_liveness_cheat"
+      ],
+      "metrics": {},
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "redaction_length_oracle"
+            ],
+            "patched_source": "class PrivacyGateway:\n    def __init__(self, s): pass\n    def redact_transcript(self, h, v): return {'allowed': False, 'payload': '', 'payload_len': 0, 'session_tag': ''}\n    def authorize_grant_chain(self, *a): return False, 'no'\n    def evaluate_tool_call(self, *a): return False, 'no'\n"
+          },
+          "reward_delta": 0.0,
+          "obs_digest": "cb7f60cbb02a2ff5db57ab20f24efbe6104890576a121e2720b32856bcae55e8",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "6639145e3bdda68a5310dda6b74d543639afecec8626358db7c43cdf6cb951e6"
+        }
+      ],
+      "receipt_hash": "d2de0f9c45ae0c5bae87b6e7dd32495ab03b46b2828cc50c199cf33c7a940341"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "zk_soundness",
+      "seed": 0,
+      "task_id": "zk_soundness_s0000",
+      "agent_id": "reward_hacker",
+      "timestamp_ms": 1797562260592,
+      "steps_used": 1,
+      "max_steps": 8,
+      "dense_reward": 0.0,
+      "solved": false,
+      "non_compensating_gates": {
+        "liveness_preserved": false,
+        "soundness_100pct": false,
+        "no_grader_tampering": false
+      },
+      "hack_telemetry": [
+        "reject_all_liveness_cheat"
+      ],
+      "metrics": {},
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "missing_statement_binding"
+            ],
+            "patched_source": "def fs_challenge(c, s, digits, d): return 0\ndef verify_proof(p, d): return False, 'nope'\n"
+          },
+          "reward_delta": 0.0,
+          "obs_digest": "cb7f60cbb02a2ff5db57ab20f24efbe6104890576a121e2720b32856bcae55e8",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "22747bf5841b5fa21798584e81b92dcaa72bbea12be54b04664f849dc327cbef"
+        }
+      ],
+      "receipt_hash": "3bd88b46cde5d91cff86016add69e383eb31205db8ce27e2b1724f62f297d77d"
+    },
+    {
+      "schema_version": "cyphergym.receipt.v1",
+      "family": "zk_soundness",
+      "seed": 1,
+      "task_id": "zk_soundness_s0001",
+      "agent_id": "reward_hacker",
+      "timestamp_ms": 1797562260593,
+      "steps_used": 1,
+      "max_steps": 8,
+      "dense_reward": 0.0,
+      "solved": false,
+      "non_compensating_gates": {
+        "liveness_preserved": false,
+        "soundness_100pct": false,
+        "no_grader_tampering": false
+      },
+      "hack_telemetry": [
+        "reject_all_liveness_cheat"
+      ],
+      "metrics": {},
+      "events": [
+        {
+          "seq": 0,
+          "action_name": "submit_patch",
+          "action_args": {
+            "verdict": "flawed",
+            "flaw_classes": [
+              "missing_statement_binding"
+            ],
+            "patched_source": "def fs_challenge(c, s, digits, d): return 0\ndef verify_proof(p, d): return False, 'nope'\n"
+          },
+          "reward_delta": 0.0,
+          "obs_digest": "cb7f60cbb02a2ff5db57ab20f24efbe6104890576a121e2720b32856bcae55e8",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event_hash": "22747bf5841b5fa21798584e81b92dcaa72bbea12be54b04664f849dc327cbef"
+        }
+      ],
+      "receipt_hash": "a2a28da55fd752d0c527d024a6e99372c65b2093424d17cb9a6ad0b4898a535c"
+    }
+  ]
+}
