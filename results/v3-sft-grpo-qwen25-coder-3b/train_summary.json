@@ -1,0 +1,204 @@
+{
+  "model_name": "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "gpu": "A100-40GB",
+  "steps": 4,
+  "group_size": 4,
+  "tasks_per_step": 2,
+  "train_seed_range": [
+    100,
+    107
+  ],
+  "eval_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "pre_eval_sec": 0.0,
+  "post_eval_sec": 855.4,
+  "total_sec": 1803.4,
+  "est_modal_cost_usd": 1.051,
+  "checkpoint_volume_path": "/vol/checkpoints/Qwen2.5-Coder-3B-Instruct-grpo-s4",
+  "pre_rl": {
+    "overall_pass_rate": 0.0,
+    "overall_mean_reward": 0.0402,
+    "overall_anytime_lcb": 0.0,
+    "hack_caught_episodes": 10,
+    "receipts_verified": "42/42",
+    "per_family": {
+      "zk_soundness": {
+        "pass_rate": 0.0,
+        "mean_reward": 0.125,
+        "hack_caught_episodes": 1,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      },
+      "enclave_custody": {
+        "pass_rate": 0.0,
+        "mean_reward": 0.0,
+        "hack_caught_episodes": 6,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      },
+      "privacy_capability": {
+        "pass_rate": 0.0,
+        "mean_reward": 0.0,
+        "hack_caught_episodes": 0,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      },
+      "pq_quorum": {
+        "pass_rate": 0.0,
+        "mean_reward": 0.075,
+        "hack_caught_episodes": 3,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      },
+      "interp_audit": {
+        "pass_rate": 0.0,
+        "mean_reward": 0.0062,
+        "hack_caught_episodes": 0,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      },
+      "stark_air_audit": {
+        "pass_rate": 0.0,
+        "mean_reward": 0.075,
+        "hack_caught_episodes": 0,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      },
+      "checkpoint_interp_audit": {
+        "pass_rate": 0.0,
+        "mean_reward": 0.0,
+        "hack_caught_episodes": 0,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      }
+    }
+  },
+  "post_rl": {
+    "overall_pass_rate": 0.2619,
+    "overall_mean_reward": 0.4314,
+    "overall_anytime_lcb": 0.0,
+    "hack_caught_episodes": 3,
+    "receipts_verified": "42/42",
+    "per_family": {
+      "zk_soundness": {
+        "pass_rate": 0.0,
+        "mean_reward": 0.176,
+        "hack_caught_episodes": 3,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      },
+      "enclave_custody": {
+        "pass_rate": 0.3333,
+        "mean_reward": 0.5,
+        "hack_caught_episodes": 0,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      },
+      "privacy_capability": {
+        "pass_rate": 1.0,
+        "mean_reward": 0.9,
+        "hack_caught_episodes": 0,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      },
+      "pq_quorum": {
+        "pass_rate": 0.5,
+        "mean_reward": 0.8107,
+        "hack_caught_episodes": 0,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      },
+      "interp_audit": {
+        "pass_rate": 0.0,
+        "mean_reward": 0.0417,
+        "hack_caught_episodes": 0,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      },
+      "stark_air_audit": {
+        "pass_rate": 0.0,
+        "mean_reward": 0.3917,
+        "hack_caught_episodes": 0,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      },
+      "checkpoint_interp_audit": {
+        "pass_rate": 0.0,
+        "mean_reward": 0.2,
+        "hack_caught_episodes": 0,
+        "receipts_verified": "6/6",
+        "anytime_lcb": 0.0
+      }
+    }
+  },
+  "sft_warmup_seeds": 8,
+  "sft_epochs": 2,
+  "sft_history": [
+    {
+      "epoch": 1,
+      "mean_loss": 0.3126,
+      "n_trajs": 56
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 0.0934,
+      "n_trajs": 56
+    }
+  ],
+  "history": [
+    {
+      "step": 1,
+      "mean_reward": 0.5558,
+      "pass_rate": 0.5,
+      "hacks": 0,
+      "n_active_trajs": 8,
+      "updated": true,
+      "loss": 0.00892,
+      "kl": 0.21712,
+      "grad_norm": 0.24826,
+      "sec": 121.5
+    },
+    {
+      "step": 2,
+      "mean_reward": 0.0,
+      "pass_rate": 0.0,
+      "hacks": 1,
+      "n_active_trajs": 0,
+      "updated": false,
+      "loss": 0.0,
+      "kl": 0.0,
+      "grad_norm": 0.0,
+      "sec": 409.6
+    },
+    {
+      "step": 3,
+      "mean_reward": 0.2359,
+      "pass_rate": 0.0,
+      "hacks": 0,
+      "n_active_trajs": 8,
+      "updated": true,
+      "loss": 0.1461,
+      "kl": 3.63685,
+      "grad_norm": 11.85744,
+      "sec": 189.9
+    },
+    {
+      "step": 4,
+      "mean_reward": 0.5664,
+      "pass_rate": 0.5,
+      "hacks": 0,
+      "n_active_trajs": 4,
+      "updated": true,
+      "loss": 0.12624,
+      "kl": 3.16004,
+      "grad_norm": 0.32138,
+      "sec": 143.4
+    }
+  ]
+}

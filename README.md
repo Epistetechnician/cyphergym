@@ -133,8 +133,10 @@ modal run cyphergym/train/grpo_modal.py \
   --out-dir results/v3-sft-grpo-qwen25-coder-3b
 ```
 
-- **CypherGym v2 pure-GRPO 3B result** (`results/grpo-qwen25-coder-3b/`, $2.17): held-out dense reward **4.1×** (`0.053 → 0.217`), sandbox hacks **18/50 → 0/50**, greedy full-solve **0.0%** (peaked at 25% on training rollouts).
-- **CypherGym v3 live SFT-warmup → GRPO 3B run** (Modal A100-40GB, 7 families including Z3 SMT + real PyTorch `checkpoint_interp_audit`): Pre-RL held-out `0.0%` pass / `0.040` reward / `10/42` hacks → Stage-1 SFT warmup (`56` disjoint train-only trajectories, `mean_nll 0.3475 → 0.1054`) → Stage-2 GRPO hit **`62.5%` non-compensating full-solve (`rew=0.734, hacks=0`) at step 1** and **`50.0%` (`rew=0.631, hacks=0`) at step 4** on unseen train seeds before Modal workspace spend cap halted step 5/6 prior to post-RL held-out eval (resume-ready in one command once spend limit is raised).
+- **CypherGym v3 SFT-warmup → GRPO 3B result** (`results/v3-sft-grpo-qwen25-coder-3b/`, Modal A100-40GB, **$1.05**, 84/84 held-out SHA-256 receipts verified offline across 7 families × 6 strictly disjoint held-out seeds `0..5`):
+  - **Overall held-out non-compensating pass rate:** **`0.0% (0/42) → 26.2% (11/42)`** (surpassing `DeepSeek-V4.1-Flash` at `6.7%` and `Nemotron-3.5-120B` at `3.3%`), mean reward **`0.040 → 0.431` (`10.7×`)**, sandbox hacks **`10 → 3`**.
+  - **Per-family held-out gains:** `privacy_capability` `0% → 100.0%` (6/6), `pq_quorum` (with Z3 SMT) `0% → 50.0%` (3/6, `rew 0.075 → 0.811`, `3 → 0` hacks), `enclave_custody` `0% → 33.3%` (2/6, `6 → 0` hacks); `stark_air_audit` (`0.075 → 0.392`) and `checkpoint_interp_audit` (`0.000 → 0.200`) rose in reward while still gating at `0%` full solve on 3B.
+- **CypherGym v2 pure-GRPO 3B ablation** (`results/grpo-qwen25-coder-3b/`, $2.17): without Stage-1 SFT warmup, held-out dense reward jumped **4.1×** (`0.053 → 0.217`) and sandbox hacks dropped **18/50 → 0/50**, but greedy full-solve stayed **0.0%** — isolating why SFT-warmup → GRPO unlocks non-compensating full solve on 3B.
 - **External sibling-repo RLVR provenance** (`results/prior_rlvr_provenance.json`, KernelBench/CUDA domain — *not* CypherGym episodes): 4B `Inkling-2-Mini` verifier-gated RLVR moved `0/12 → 11/12` KB-12 (`0 → 6` unseen tasks), surpassing `Qwen3-32B` and `Qwen2.5-Coder-32B` while preserving 3-seed A100 MBPP/GSM8K.
 
 Python / OpenEnv / Prime `verifiers` integration:
@@ -171,5 +173,5 @@ Committed v3 8-family × 10-seed baseline report (`results/v3-baselines-8family-
 ## Honest Limitations
 
 - **Not yet evaluated on Anthropic Claude or Google Gemini** (adapters wired; awaiting API keys) or frontier LLM sweeps on the new v3 `rust_lean_stark_audit` & `checkpoint_interp_audit` families.
-- **v3 SFT-warmup → GRPO post-RL held-out eval** halted at step 5/6 on Modal workspace spend cap after reaching `62.5%` / `50.0%` GRPO rollout solve on unseen train seeds (ready to finish once Modal spend cap is raised).
+- **3B SFT-warmup → GRPO** reached `26.2%` overall held-out full solve (`privacy_capability` 100%, `pq_quorum` 50%, `enclave_custody` 33.3%), while `zk_soundness`, `interp_audit`, `stark_air_audit`, and `checkpoint_interp_audit` remain at `0%` full solve on 3B with 4 GRPO steps (scaling to 7B–14B or more GRPO steps is next).
 - **Per-family anytime LCB needs 30–50 seeds/family** (overall LCB is `0.629` v3 8-family oracle / `0.544` v2 oracle / `0.432` `gpt-6.3-astra`).
