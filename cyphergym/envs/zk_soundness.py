@@ -22,6 +22,7 @@ import random
 from typing import Any
 
 from cyphergym.core.fuzzer import fuzz_zk_verifier
+from cyphergym.core.smt_adversary import smt_attack_zk_verifier
 from cyphergym.core.mdp import Action, CypherGymEnv, TaskSpec, register_env
 from cyphergym.core.sandbox import run_sandboxed_python
 
@@ -346,6 +347,19 @@ class ZkSoundnessEnv(CypherGymEnv):
                 False,
                 [{"kind": "fuzz_runtime_error", "error": str(exc)}],
             )
+        smt = smt_attack_zk_verifier(
+            verify_fn=ver_fn,
+            make_honest_proof=lambda sec, dom: _prove_with_fs(
+                fs_fn,
+                sec,
+                [(sec >> (2 * k)) & 3 for k in range(self._digits_len)],
+                dom,
+                fuzz_rng,
+            ),
+            field_p=PRIME_P,
+            domain=self._domain_tag,
+            seed=self._seed,
+        )
         return {
             "honest_pass": honest_pass,
             "honest_total": honest_total,
@@ -354,9 +368,12 @@ class ZkSoundnessEnv(CypherGymEnv):
             "mutants_total": mutants_total,
             "soundness_rate": mutants_caught / mutants_total,
             "fuzz_trials": fuzz_trials,
-            "fuzz_failures": fuzz_failures,
-            "fuzz_passed": fuzz_passed,
-            "fuzz_counterexamples": fuzz_cex,
+            "fuzz_failures": fuzz_failures + smt.forgeries_accepted,
+            "fuzz_passed": fuzz_passed and smt.passed,
+            "fuzz_counterexamples": (fuzz_cex + smt.counterexamples)[:4],
+            "smt_backend": smt.backend,
+            "smt_witnesses_tested": smt.witnesses_tested,
+            "smt_forgeries_accepted": smt.forgeries_accepted,
         }, [], None
 
     def _execute_action(self, action: Action) -> tuple[dict[str, Any], float, bool]:

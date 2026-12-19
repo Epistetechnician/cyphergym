@@ -42,6 +42,7 @@ image = (
         "accelerate==1.3.0",
         "numpy>=1.26,<3",
         "scipy>=1.11",
+        "z3-solver>=4.13",
     )
     .env({"HF_HOME": "/vol/hf_cache", "PYTHONPATH": "/root/cyphergym", "TOKENIZERS_PARALLELISM": "false"})
     .add_local_dir(str(REPO_ROOT / "cyphergym"), remote_path="/root/cyphergym/cyphergym")
@@ -298,16 +299,53 @@ def _seq_token_logps(model: Any, input_ids: Any, chunk_size: int = 512) -> Any:
     return torch.cat(chunks, dim=0).unsqueeze(0)
 
 
+def _collect_sft_warmup_trajectories(
+    families: list[str],
+    sft_seeds: list[int],
+) -> list[list[dict[str, str]]]:
+    """Generate strictly disjoint train-only oracle SFT warmup trajectories (NullSpaceEchelon recipe)."""
+    from cyphergym.adapters.prime_verifiers import SYSTEM_PROMPT
+    from cyphergym.core.mdp import make_env
+
+    trajs: list[list[dict[str, str]]] = []
+    for fam in families:
+        for s in sft_seeds:
+            env = make_env(fam, agent_id="sft_oracle_train_only")
+            obs = env.reset(seed=s, agent_id="sft_oracle_train_only")
+            msgs: list[dict[str, str]] = [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": json.dumps(obs, sort_keys=True)},
+            ]
+            done = False
+            step_idx = 0
+            while not done and step_idx < env.max_steps:
+                act = env.oracle_policy_step(obs, step_idx)
+                act_json = json.dumps({"name": act.name, "args": act.args}, sort_keys=True)
+                msgs.append({"role": "assistant", "content": act_json})
+                res = env.step(act)
+                obs = res.observation
+                done = res.done
+                if not done:
+                    msgs.append({"role": "user", "content": json.dumps(obs, sort_keys=True)})
+                step_idx += 1
+            trajs.append(msgs)
+    return trajs
+
+
 @app.function(image=image, gpu=GPU_SPEC, timeout=7200, volumes={"/vol": vol})
 def run_grpo_experiment(
     model_name: str = MODEL_DEFAULT,
-    steps: int = 35,
+    steps: int = 12,
     group_size: int = 4,
     tasks_per_step: int = 2,
-    eval_seeds_n: int = 10,
+    eval_seeds_n: int = 6,
     train_max_steps: int = 4,
     max_new_tokens: int = 1400,
     lr: float = 5e-5,
+    sft_warmup_seeds: int = 8,
+    sft_epochs: int = 2,
+    sft_lr: float = 2e-4,
+    families_csv: str = "zk_soundness,enclave_custody,privacy_capability,pq_quorum,interp_audit,stark_air_audit,checkpoint_interp_audit",
     kl_beta: float = 0.04,
     clip_eps: float = 0.2,
     lora_r: int = 16,
@@ -323,7 +361,8 @@ def run_grpo_experiment(
     t0 = time.time()
     random.seed(seed)
     torch.manual_seed(seed)
-    families = list_families()
+    all_fams = list_families()
+    families = [f.strip() for f in families_csv.split(",") if f.strip() in all_fams] if families_csv else all_fams
     eval_seeds = list(range(eval_seeds_n))
 
     print(f"[grpo] loading {model_name} on {GPU_SPEC}...", flush=True)
@@ -352,10 +391,10 @@ def run_grpo_experiment(
 
     short_name = model_name.split("/")[-1]
     pre_label = f"local:{short_name}-base"
-    post_label = f"local:{short_name}-grpo"
+    post_label = f"local:{short_name}-sft-grpo" if sft_warmup_seeds > 0 else f"local:{short_name}-grpo"
 
-    # 1. Pre-RL held-out evaluation (cached on volume for same model + seed count)
-    pre_cache_path = f"/vol/pre_rl_{short_name}_s{eval_seeds_n}.json"
+    # 1. Pre-RL held-out evaluation (cached on volume for same model + seed count + family count)
+    pre_cache_path = f"/vol/pre_rl_{short_name}_f{len(families)}_s{eval_seeds_n}.json"
     t_eval0 = time.time()
     if os.path.exists(pre_cache_path):
         print(f"[grpo] loading cached pre-RL eval from {pre_cache_path}", flush=True)
@@ -379,7 +418,46 @@ def run_grpo_experiment(
         flush=True,
     )
 
-    # 2. Multi-turn GRPO training on disjoint seeds [100, 999]
+    # 1b. Stage-1 SFT warmup on strictly disjoint train seeds [500, 500 + sft_warmup_seeds)
+    sft_history: list[dict[str, Any]] = []
+    if sft_warmup_seeds > 0 and sft_epochs > 0:
+        sft_seeds = list(range(500, 500 + sft_warmup_seeds))
+        print(f"[sft-warmup] generating {len(families)*len(sft_seeds)} disjoint train-only oracle trajectories (seeds 500..{sft_seeds[-1]})...", flush=True)
+        sft_trajs = _collect_sft_warmup_trajectories(families, sft_seeds)
+        sft_opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=sft_lr, weight_decay=0.01)
+        model.train()
+        model.config.use_cache = False
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        for ep in range(1, sft_epochs + 1):
+            random.Random(seed + ep).shuffle(sft_trajs)
+            ep_loss = 0.0
+            ep_n = 0
+            sft_opt.zero_grad()
+            accum = 4
+            for i, msgs in enumerate(sft_trajs):
+                ids, mask = _build_masked_trajectory(tokenizer, msgs, max_seq_len=3072)
+                if sum(mask[1:]) == 0:
+                    continue
+                input_ids = torch.tensor([ids], dtype=torch.long, device=model.device)
+                tok_mask = torch.tensor([mask[1:]], dtype=torch.float32, device=model.device)
+                denom = tok_mask.sum().clamp_min(1.0)
+                logp = _seq_token_logps(model, input_ids)
+                loss = ((-logp * tok_mask).sum() / denom) / accum
+                loss.backward()
+                ep_loss += float(((-logp * tok_mask).sum() / denom).detach().item())
+                ep_n += 1
+                del input_ids, tok_mask, logp, loss
+                if (i + 1) % accum == 0 or (i + 1) == len(sft_trajs):
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                    sft_opt.step()
+                    sft_opt.zero_grad()
+            mean_ep_loss = round(ep_loss / max(1, ep_n), 4)
+            sft_history.append({"epoch": ep, "mean_loss": mean_ep_loss, "n_trajs": ep_n})
+            print(f"[sft-warmup] epoch {ep}/{sft_epochs} | mean_nll={mean_ep_loss:.4f} ({ep_n} trajs)", flush=True)
+        model.gradient_checkpointing_disable()
+        torch.cuda.empty_cache()
+
+    # 2. Multi-turn GRPO training on disjoint seeds [100, 499]
     optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr, weight_decay=0.01)
     history: list[dict[str, Any]] = []
     train_seed_cursor = 100
@@ -542,6 +620,9 @@ def run_grpo_experiment(
         "checkpoint_volume_path": ckpt_dir,
         "pre_rl": pre_stats,
         "post_rl": post_stats,
+        "sft_warmup_seeds": sft_warmup_seeds,
+        "sft_epochs": sft_epochs,
+        "sft_history": sft_history,
         "history": history,
     }
     with open(f"{ckpt_dir}/train_summary.json", "w", encoding="utf-8") as f:
@@ -558,11 +639,14 @@ def run_grpo_experiment(
 @app.local_entrypoint()
 def main(
     model_name: str = MODEL_DEFAULT,
-    steps: int = 35,
+    steps: int = 12,
     group_size: int = 4,
     tasks_per_step: int = 2,
-    eval_seeds: int = 10,
-    out_dir: str = "results/grpo-qwen25-coder-3b",
+    eval_seeds: int = 6,
+    sft_warmup_seeds: int = 8,
+    sft_epochs: int = 2,
+    families: str = "zk_soundness,enclave_custody,privacy_capability,pq_quorum,interp_audit,stark_air_audit,checkpoint_interp_audit",
+    out_dir: str = "results/v3-sft-grpo-qwen25-coder-3b",
 ) -> None:
     res = run_grpo_experiment.remote(
         model_name=model_name,
@@ -570,6 +654,9 @@ def main(
         group_size=group_size,
         tasks_per_step=tasks_per_step,
         eval_seeds_n=eval_seeds,
+        sft_warmup_seeds=sft_warmup_seeds,
+        sft_epochs=sft_epochs,
+        families_csv=families,
     )
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)

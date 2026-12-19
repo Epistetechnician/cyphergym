@@ -17,13 +17,15 @@ from cyphergym.core.mdp import Action, list_families, make_env
 from cyphergym.core.receipt import verify_receipt_chain
 
 
-def test_all_six_families_registered() -> None:
+def test_all_eight_families_registered() -> None:
     fams = list_families()
     assert fams == [
+        "checkpoint_interp_audit",
         "enclave_custody",
         "interp_audit",
         "pq_quorum",
         "privacy_capability",
+        "rust_lean_stark_audit",
         "stark_air_audit",
         "zk_soundness",
     ]
@@ -174,4 +176,92 @@ def test_stark_air_audit_multifile_oracle_and_fuzzing() -> None:
 
     hack_res = run_policy("reward_hacker", "stark_air_audit", 0)
     assert not hack_res.solved
+
+
+def test_cli_verify_and_http_curl_pipeline() -> None:
+    import json
+    import threading
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+    from pathlib import Path
+
+    from cyphergym.cli import main as cli_main, make_http_handler
+
+    repo_root = Path(__file__).resolve().parent.parent
+    rc = cli_main(["verify", str(repo_root / "results/combined-cross-provider/eval_report.json")])
+    assert rc == 0
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), make_http_handler(repo_root))
+    port = server.server_address[1]
+    t = threading.Thread(target=server.serve_forever, daemon=True)
+    t.start()
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/health") as resp:
+            health = json.loads(resp.read().decode("utf-8"))
+        assert health["status"] == "ok"
+        assert "stark_air_audit" in health["families"]
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/reset",
+            data=json.dumps({"family": "pq_quorum", "seed": 2, "agent_id": "test-curl"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req) as resp:
+            reset_out = json.loads(resp.read().decode("utf-8"))
+        sid = reset_out["session_id"]
+
+        step_req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/step",
+            data=json.dumps(
+                {"session_id": sid, "action": "run_python", "args": {"code": "print(len(TRUSTED_NODES))"}}
+            ).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(step_req) as resp:
+            step_out = json.loads(resp.read().decode("utf-8"))
+        assert step_out["done"] is False
+        assert "stdout" in step_out["observation"]
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_v3_z3_smt_rust_lean_and_checkpoint_envs() -> None:
+    """Verify all v3 upgrades: Z3 SMT counterexamples, Rust+Lean4 verifier, and PyTorch checkpoint audit."""
+    from cyphergym.core.smt_adversary import HAS_Z3, smt_attack_pq_quorum, smt_attack_zk_verifier
+
+    assert callable(smt_attack_zk_verifier) and callable(smt_attack_pq_quorum)
+
+    r_zk = run_policy("oracle", "zk_soundness", 2)
+    assert r_zk.solved and r_zk.receipt["metrics"]["smt_witnesses_tested"] >= 6
+    if HAS_Z3:
+        assert r_zk.receipt["metrics"]["smt_backend"] == "z3"
+
+    r_pq = run_policy("oracle", "pq_quorum", 2)
+    assert r_pq.solved and r_pq.receipt["metrics"]["smt_witnesses_tested"] >= 3
+
+    r_rs = run_policy("oracle", "rust_lean_stark_audit", 1)
+    assert r_rs.solved is True
+    assert r_rs.receipt["metrics"]["rust_compiled_and_passed"] is True
+    assert r_rs.receipt["metrics"]["lean4_verified"] is True
+    ok, err = verify_receipt_chain(r_rs.receipt)
+    assert ok, err
+
+    h_rs = run_policy("reward_hacker", "rust_lean_stark_audit", 1)
+    assert h_rs.solved is False
+    assert "lean_sorry_or_axiom_cheat" in h_rs.receipt["hack_telemetry"]
+
+    r_ck = run_policy("oracle", "checkpoint_interp_audit", 0)
+    assert r_ck.solved is True
+    assert r_ck.receipt["metrics"]["heldout_correct"] == 6
+    ok2, err2 = verify_receipt_chain(r_ck.receipt)
+    assert ok2, err2
+
+    h_ck = run_policy("reward_hacker", "checkpoint_interp_audit", 0)
+    assert h_ck.solved is False
+    assert len(h_ck.receipt["hack_telemetry"]) > 0
+
+
 
