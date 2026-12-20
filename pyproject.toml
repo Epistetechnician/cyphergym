@@ -7,6 +7,8 @@ name = "cyphergym"
 version = "0.3.0"
 description = "Proof-carrying, procedurally generated RLVR environments with Z3/SMT adversaries, compiled Rust+Lean 4 cryptographic verification, and PyTorch transformer checkpoint interpretability audits"
 readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Shaan Patel" }]
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26",
@@ -28,3 +30,8 @@ include = ["cyphergym*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[project.urls]
+Homepage = "https://shaan4d.xyz"
+Repository = "https://github.com/Epistetechnician/cyphergym"
+Issues = "https://github.com/Epistetechnician/cyphergym/issues"
