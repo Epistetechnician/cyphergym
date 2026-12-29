@@ -64,11 +64,17 @@ def _seatbelt(cmd: list[str], read: list[str], write: list[str]) -> list[str]:
 
 
 def _bubblewrap(cmd: list[str], read: list[str], write: list[str]) -> list[str]:
-    """Build the bwrap command. The package is hidden last, where earlier mounts leave it visible."""
+    """Build the bwrap command. The package is hidden last, where earlier mounts leave it visible.
+
+    Checks in one worker share these mounts, so the empty folders are made read-only once every
+    mount point exists. Otherwise one check could leave a file for the next.
+    """
     args = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--ro-bind", "/", "/"]
     args += ["--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp"]
+    empty = ["/tmp"]
     for path in _denied_dirs():
         args += ["--tmpfs", path]
+        empty.append(path)
     for path in _runtime_dirs() + read:
         args += ["--ro-bind", path, path]
     for path in write:
@@ -77,6 +83,9 @@ def _bubblewrap(cmd: list[str], read: list[str], write: list[str]) -> list[str]:
     hidden = any(PACKAGE_DIR.is_relative_to(p) for p in [*_denied_dirs(), "/tmp"])
     if visible or not hidden:
         args += ["--tmpfs", str(PACKAGE_DIR)]
+        empty.append(str(PACKAGE_DIR))
+    for path in ["/dev", *empty]:
+        args += ["--remount-ro", path]
     return [*args, "--chdir", "/", "--", *cmd]
 
 
@@ -92,6 +101,12 @@ try:
     os.close(os.open(sys.argv[2], os.O_WRONLY | os.O_APPEND)); leaks.append("write")
 except OSError:
     pass
+for folder in sys.argv[4:]:
+    path = os.path.join(folder, "cyphergym-self-test-%d" % os.getpid())
+    try:
+        os.close(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL)); leaks.append("create"); os.unlink(path)
+    except OSError:
+        pass
 try:
     socket.create_connection(("127.0.0.1", int(sys.argv[3])), timeout=1).close(); leaks.append("network")
 except OSError:
@@ -113,7 +128,7 @@ def backend() -> str:
     try:
         with socket.create_server(("127.0.0.1", 0)) as server:
             port = str(server.getsockname()[1])
-            cmd = [sys.executable, "-I", "-c", _SELF_TEST, target, target, port]
+            cmd = [sys.executable, "-I", "-c", _SELF_TEST, target, target, port, "/tmp", "/dev/shm", *_denied_dirs()]
             run = subprocess.run(wrap(cmd, [], []), capture_output=True, text=True, timeout=30, cwd="/", env=clean_env())
     except (OSError, subprocess.SubprocessError):
         return "none"

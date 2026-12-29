@@ -86,7 +86,7 @@ All of these are fixed, and [`tests/test_grader_attacks.py`](tests/test_grader_a
 
 - **Separate process.** Submitted Python runs in a worker. The grader keeps the answers and the score, and receives only plain data back.
 - **Operating-system sandbox.** The worker has no network, cannot write files, and cannot read this package or your home directory. This uses `sandbox-exec` on macOS and [`bwrap`](https://github.com/containers/bubblewrap) on Linux, and is used only if it passes a live self-test. Each receipt records which one ran, as `os_sandbox`.
-- **Fresh state for each check.** Nothing a submission stores in one check is visible in the next. Held-out detector cases also run in random order.
+- **Fresh state for each check.** Variables, objects and files from one check are not visible in the next. Held-out detector cases also run in random order.
 - **Rust and Lean.** The Rust checks live in a separate file and report with secret tokens. The Lean check restates each theorem in its own file and allows only Lean's standard axioms.
 
 If neither sandbox is available, `os_sandbox` is `none`. Submissions still run in their own process, but one that escaped the Python checks could read local files. Set `CYPHERGYM_REQUIRE_OS_SANDBOX=1` to refuse to run that way.
@@ -205,5 +205,5 @@ Committed v3 8-family × 10-seed baseline report (`results/v3-baselines-8family-
 - **Not yet evaluated on Anthropic Claude or Google Gemini** (adapters wired; awaiting API keys) or frontier LLM sweeps on the new v3 `rust_lean_stark_audit` & `checkpoint_interp_audit` families.
 - **Few distinct answers.** Most patch families have one reference patch that solves every seed, so new seeds do not test generalization after training on reference answers. Hold out whole families for that.
 - **The Lean template already contains its proofs.** That check shows an agent kept them intact, not that it can prove anything new.
-- **The sandbox reduces risk but does not remove it.** No outside party has reviewed it.
+- **The sandbox reduces risk but does not remove it.** No outside party has reviewed it. Code that escapes the Python checks could still pass data from one check to the next through a pipe opened while it loads.
 - **Per-family anytime LCB needs 30–50 seeds/family** (overall LCB is `0.629` v3 8-family oracle / `0.544` v2 oracle / `0.432` `gpt-6.3-astra`).

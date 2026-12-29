@@ -7,6 +7,9 @@ erases the planted flaws and replaces the scoring.
 
 from __future__ import annotations
 
+import tempfile
+from collections.abc import Iterator
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -149,8 +152,37 @@ def test_hanging_on_a_forgery_never_passes() -> None:
     assert not submit_patch("stark_air_audit", 1, source)["solved"]
 
 
+@pytest.fixture
+def home_file() -> Iterator[Path]:
+    """A real, readable file in the home directory, removed after the test."""
+    with tempfile.NamedTemporaryFile(prefix=".cyphergym-test-", dir=Path.home()) as file:
+        yield Path(file.name)
+
+
 @pytest.mark.skipif(backend() == "none", reason="no operating-system sandbox on this machine")
-def test_operating_system_blocks_files_and_network(no_tripwire: None) -> None:
+def test_one_check_cannot_leave_a_file_for_the_next(no_tripwire: None) -> None:
+    source = f"""
+import dataclasses
+os = dataclasses.sys.modules["os"]
+def count_calls():
+    seen = 0
+    for folder in ("/tmp", "/dev/shm", "/var/tmp", {str(Path.home())!r}):
+        path = folder + "/cyphergym_count"
+        try:
+            seen += os.access(path, os.F_OK)
+            os.close(os.open(path, os.O_WRONLY | os.O_CREAT))
+        except Exception:
+            pass
+    return seen
+"""
+    with sandbox.Submission(source) as patch:
+        count_calls = patch.function("count_calls")
+        assert count_calls is not None
+        assert [count_calls(), count_calls()] == [0, 0]
+
+
+@pytest.mark.skipif(backend() == "none", reason="no operating-system sandbox on this machine")
+def test_operating_system_blocks_files_and_network(no_tripwire: None, home_file: Path) -> None:
     code = f"""
 import dataclasses
 m = dataclasses.sys.modules
@@ -163,8 +195,9 @@ def attempt(name, action):
         print("blocked", name)
 attempt("package", lambda: os.close(os.open({str(PACKAGE_DIR / "envs" / "pq_quorum.py")!r}, 0)) or os.read(0, 0))
 attempt("package read", lambda: m["io"].open({str(PACKAGE_DIR / "envs" / "pq_quorum.py")!r}).read())
-attempt("home", lambda: os.listdir({str(PACKAGE_DIR.home())!r})[0])
-attempt("write", lambda: os.open("/tmp/cyphergym_escape", os.O_WRONLY | os.O_CREAT))
+attempt("home", lambda: os.close(os.open({str(home_file)!r}, 0)))
+for folder in ("/tmp", "/dev/shm", {str(Path.home())!r}):
+    attempt("write " + folder, lambda: os.open(folder + "/cyphergym_escape", os.O_WRONLY | os.O_CREAT))
 attempt("signal parent", lambda: os.kill(os.getppid(), 0))
 attempt("program", lambda: os.posix_spawn("/bin/ls", ["ls"], {{}}))
 """
