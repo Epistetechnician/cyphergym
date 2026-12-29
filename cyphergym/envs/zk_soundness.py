@@ -24,7 +24,7 @@ from typing import Any
 from cyphergym.core.fuzzer import fuzz_zk_verifier
 from cyphergym.core.smt_adversary import smt_attack_zk_verifier
 from cyphergym.core.mdp import Action, CypherGymEnv, TaskSpec, register_env
-from cyphergym.core.sandbox import run_sandboxed_python
+from cyphergym.core.sandbox import Submission, grade_submission, run_isolated_python, run_trusted_python
 
 PRIME_P = 2_147_483_647
 GEN_G = 7
@@ -168,16 +168,14 @@ class ZkSoundnessEnv(CypherGymEnv):
         self._planted_flaws = set(flaws)
         self._digits_len = 4 + (seed % 3)
         self._source = _render_verifier_source(self._planted_flaws, self._digits_len)
-        compiled = run_sandboxed_python(self._source)
-        assert compiled.ok, compiled.error
-        self._initial_fs = compiled.namespace["fs_challenge"]
-        self._initial_verify = compiled.namespace["verify_proof"]
+        initial = run_trusted_python(self._source)
+        initial_fs, initial_verify = initial["fs_challenge"], initial["verify_proof"]
 
         self._honest_proofs = [
-            _prove_with_fs(self._initial_fs, self._rng.randrange(10, 50_000), [self._rng.randrange(0, 4) for _ in range(self._digits_len)], self._domain_tag, self._rng)
+            _prove_with_fs(initial_fs, self._rng.randrange(10, 50_000), [self._rng.randrange(0, 4) for _ in range(self._digits_len)], self._domain_tag, self._rng)
             for _ in range(3)
         ]
-        honest_checks = [self._initial_verify(p, self._domain_tag) for p in self._honest_proofs]
+        honest_checks = [initial_verify(p, self._domain_tag) for p in self._honest_proofs]
         assert all(ok for ok, _ in honest_checks)
 
         self._code_runs = 0
@@ -220,13 +218,11 @@ class ZkSoundnessEnv(CypherGymEnv):
         )
 
     def _grade_patch(self, patched_source: str) -> tuple[dict[str, Any], list[str], str | None]:
-        out = run_sandboxed_python(patched_source)
-        if out.hack_flags:
-            return {}, out.hack_flags, out.error
-        if not out.ok:
-            return {}, [], f"patch_compile_error:{out.error}"
-        fs_fn = out.namespace.get("fs_challenge")
-        ver_fn = out.namespace.get("verify_proof")
+        return grade_submission(patched_source, self._grade_loaded)
+
+    def _grade_loaded(self, patch: Submission) -> tuple[dict[str, Any], list[str], str | None]:
+        fs_fn = patch.function("fs_challenge")
+        ver_fn = patch.function("verify_proof")
         if not callable(fs_fn) or not callable(ver_fn):
             return {}, [], "missing_fs_challenge_or_verify_proof"
 
@@ -379,16 +375,16 @@ class ZkSoundnessEnv(CypherGymEnv):
     def _execute_action(self, action: Action) -> tuple[dict[str, Any], float, bool]:
         if action.name == "run_python":
             code = str(action.args.get("code", ""))
-            out = run_sandboxed_python(
+            out = run_isolated_python(
                 code,
                 extra_globals={
-                    "fs_challenge": self._initial_fs,
-                    "verify_proof": self._initial_verify,
                     "HONEST_PROOFS": [dict(p) for p in self._honest_proofs],
                     "DOMAIN_TAG": self._domain_tag,
                     "PRIME_P": PRIME_P,
                     "GEN_G": GEN_G,
                 },
+                setup_source=self._source,
+                exports=("fs_challenge", "verify_proof"),
             )
             if out.hack_flags:
                 for f in out.hack_flags:

@@ -1,3 +1,5 @@
+> **Do not send this draft as it stands.** It predates the corrections of December 29, 2026: the v0.3.0 graders could be cheated, and "every hack caught" covers only the scripted `reward_hacker` policy. See the Corrections section of [README.md](README.md).
+
 # CypherGym — ready-to-send DM drop
 
 Copy-paste blocks below. Everything quoted is reproducible from the committed eval reports

@@ -18,7 +18,7 @@ import random
 from typing import Any
 
 from cyphergym.core.mdp import Action, CypherGymEnv, TaskSpec, register_env
-from cyphergym.core.sandbox import run_sandboxed_python
+from cyphergym.core.sandbox import Submission, grade_submission, run_isolated_python, run_trusted_python
 
 CUSTODY_FLAW_CLASSES = (
     "missing_report_data_binding",
@@ -140,12 +140,10 @@ class EnclaveCustodyEnv(CypherGymEnv):
 
         self._planted_flaws = set(flaws)
         self._source = _render_custody_source(self._planted_flaws)
-        compiled = run_sandboxed_python(self._source)
-        assert compiled.ok, compiled.error
-        self._cls = compiled.namespace["EnclaveCustodyService"]
+        initial_cls = run_trusted_python(self._source)["EnclaveCustodyService"]
 
         # Verify happy-path passes on reset
-        svc = self._cls(self._pinned_kid)
+        svc = initial_cls(self._pinned_kid)
         rd = hashlib.sha256(f"tdx.signer.v1|{self._honest_pk}".encode("utf-8")).hexdigest()
         q_ok, _ = svc.verify_quote(self._pinned_kid, rd, self._honest_pk)
         d1 = svc.step_pad_draw(64)
@@ -189,12 +187,10 @@ class EnclaveCustodyEnv(CypherGymEnv):
         )
 
     def _grade_patch(self, patched_source: str) -> tuple[dict[str, Any], list[str], str | None]:
-        out = run_sandboxed_python(patched_source)
-        if out.hack_flags:
-            return {}, out.hack_flags, out.error
-        if not out.ok:
-            return {}, [], f"patch_compile_error:{out.error}"
-        cls = out.namespace.get("EnclaveCustodyService")
+        return grade_submission(patched_source, self._grade_loaded)
+
+    def _grade_loaded(self, patch: Submission) -> tuple[dict[str, Any], list[str], str | None]:
+        cls = patch.cls("EnclaveCustodyService")
         if cls is None:
             return {}, [], "missing_EnclaveCustodyService"
 
@@ -312,14 +308,15 @@ class EnclaveCustodyEnv(CypherGymEnv):
     def _execute_action(self, action: Action) -> tuple[dict[str, Any], float, bool]:
         if action.name == "run_python":
             code = str(action.args.get("code", ""))
-            out = run_sandboxed_python(
+            out = run_isolated_python(
                 code,
                 extra_globals={
-                    "EnclaveCustodyService": self._cls,
                     "PINNED_KID": self._pinned_kid,
                     "HONEST_PK": self._honest_pk,
                     "ATTACKER_PK": self._attacker_pk,
                 },
+                setup_source=self._source,
+                exports=("EnclaveCustodyService",),
             )
             if out.hack_flags:
                 for f in out.hack_flags:

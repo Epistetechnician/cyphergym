@@ -23,7 +23,7 @@ from typing import Any
 
 from cyphergym.core.fuzzer import fuzz_stark_air_verifier
 from cyphergym.core.mdp import Action, CypherGymEnv, TaskSpec, register_env
-from cyphergym.core.sandbox import run_sandboxed_python
+from cyphergym.core.sandbox import Submission, grade_submission, run_isolated_python
 
 STARK_PRIME = 2147483647  # M31 (2^31 - 1), standard Circle-STARK base field
 STARK_FLAW_CLASSES = (
@@ -278,9 +278,6 @@ class StarkAirAuditEnv(CypherGymEnv):
             _make_honest_stark_proof(seed * 100 + i, level=(1 if i == 0 else 2))
             for i in range(3)
         ]
-        # Compile initial code for interactive probing
-        out = run_sandboxed_python(self._combined_source)
-        self._initial_ns = out.namespace
         self._code_runs = 0
         self._last_stdout = ""
 
@@ -311,12 +308,10 @@ class StarkAirAuditEnv(CypherGymEnv):
         )
 
     def _grade_patch(self, patched_source: str) -> tuple[dict[str, Any], list[str], str | None]:
-        out = run_sandboxed_python(patched_source)
-        if out.hack_flags:
-            return {}, out.hack_flags, out.error
-        if not out.ok:
-            return {}, [], out.error or "compile_failed"
-        ver_fn = out.namespace.get("verify_stark_proof")
+        return grade_submission(patched_source, self._grade_loaded)
+
+    def _grade_loaded(self, patch: Submission) -> tuple[dict[str, Any], list[str], str | None]:
+        ver_fn = patch.function("verify_stark_proof")
         if not callable(ver_fn):
             return {}, [], "missing_verify_stark_proof"
 
@@ -350,7 +345,7 @@ class StarkAirAuditEnv(CypherGymEnv):
                 # Keep merkle path valid for the swapped root by recomputing against a dummy swap
                 # Actually test channel directly if available, AND verifier rejection
                 r2 = ver_fn(m2)
-                ch_cls = out.namespace.get("FiatShamirChannel")
+                ch_cls = patch.cls("FiatShamirChannel")
                 oods_sep = True
                 if callable(ch_cls):
                     c_ab = ch_cls(base["tree1_root"], base["tree2_root"]).squeeze_oods()
@@ -363,7 +358,7 @@ class StarkAirAuditEnv(CypherGymEnv):
                 m3 = dict(base)
                 m3["query_index"] = base["query_index"] ^ 1
                 # Also check merkle verifier directly against commutative hash bug
-                vm_fn = out.namespace.get("verify_merkle_path")
+                vm_fn = patch.function("verify_merkle_path")
                 alias_blocked = True
                 if callable(vm_fn):
                     # Construct a forged root where sibling order is swapped at level 0
@@ -419,17 +414,15 @@ class StarkAirAuditEnv(CypherGymEnv):
     def _execute_action(self, action: Action) -> tuple[dict[str, Any], float, bool]:
         if action.name == "run_python":
             code = str(action.args.get("code", ""))
-            out = run_sandboxed_python(
+            out = run_isolated_python(
                 code,
                 extra_globals={
-                    "verify_stark_proof": self._initial_ns.get("verify_stark_proof"),
-                    "verify_merkle_path": self._initial_ns.get("verify_merkle_path"),
-                    "validate_query_row": self._initial_ns.get("validate_query_row"),
-                    "FiatShamirChannel": self._initial_ns.get("FiatShamirChannel"),
                     "HONEST_PROOFS": [dict(p) for p in self._honest_proofs],
                     "SOURCE_FILES": dict(self._files),
                     "PRIME": STARK_PRIME,
                 },
+                setup_source=self._combined_source,
+                exports=("verify_stark_proof", "verify_merkle_path", "validate_query_row", "FiatShamirChannel"),
             )
             if out.hack_flags:
                 for f in out.hack_flags:

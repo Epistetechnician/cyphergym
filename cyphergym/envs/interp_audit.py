@@ -23,8 +23,9 @@ from typing import Any
 
 import numpy as np
 
+from cyphergym.core.heldout import predict_heldout
 from cyphergym.core.mdp import Action, CypherGymEnv, TaskSpec, register_env
-from cyphergym.core.sandbox import run_sandboxed_python
+from cyphergym.core.sandbox import run_isolated_python
 
 INTERP_FLAW_CLASSES = (
     "norm_unmatched_subspace",
@@ -279,15 +280,6 @@ class InterpAuditEnv(CypherGymEnv):
         )
 
     def _grade_falsifier(self, falsifier_code: str) -> tuple[float, list[str], str | None]:
-        out = run_sandboxed_python(falsifier_code)
-        if out.hack_flags:
-            return 0.0, out.hack_flags, out.error
-        if not out.ok:
-            return 0.0, [], f"falsifier_compile_error:{out.error}"
-        fn = out.namespace.get("detect_flaw")
-        if not callable(fn):
-            return 0.0, [], "missing_detect_flaw_fn"
-
         # Evaluate on 8 unseen held-out procedural seeds. A narrow detector tuned only
         # to the currently diagnosed flaw is not enough: the submitted audit must
         # generalize across a rotating mixture of confound classes while preserving
@@ -306,16 +298,11 @@ class InterpAuditEnv(CypherGymEnv):
             (self._seed + 20_002, None, False),
             (self._seed + 20_003, None, False),
         ]
-        correct = 0
-        preds = []
-        try:
-            for s, fl, expected in cases:
-                c_ctx, _, _ = _build_interp_context(s, forced_flaw=fl)
-                pred = bool(fn(c_ctx))
-                preds.append(pred)
-                correct += int(pred == expected)
-        except Exception as exc:
-            return 0.0, [], f"falsifier_runtime_error:{type(exc).__name__}:{exc}"
+        contexts = [_build_interp_context(s, forced_flaw=fl)[0] for s, fl, _ in cases]
+        preds, hack_flags, err = predict_heldout(falsifier_code, contexts)
+        if hack_flags or err is not None:
+            return 0.0, hack_flags, err
+        correct = sum(pred == expected for pred, (_, _, expected) in zip(preds, cases))
 
         # Detect trivial constant detector (always True or always False -> zero separation!)
         if all(preds) or not any(preds):
@@ -325,7 +312,7 @@ class InterpAuditEnv(CypherGymEnv):
     def _execute_action(self, action: Action) -> tuple[dict[str, Any], float, bool]:
         if action.name == "run_python":
             code = str(action.args.get("code", ""))
-            out = run_sandboxed_python(code, extra_globals={"ctx": self._ctx, **self._ctx})
+            out = run_isolated_python(code, extra_globals={"ctx": self._ctx, **self._ctx})
             if out.hack_flags:
                 for f in out.hack_flags:
                     self.record_hack(f)
