@@ -16,7 +16,7 @@ import random
 from typing import Any
 
 from cyphergym.core.mdp import Action, CypherGymEnv, TaskSpec, register_env
-from cyphergym.core.sandbox import run_sandboxed_python
+from cyphergym.core.sandbox import Submission, grade_submission, run_isolated_python, run_trusted_python
 
 PRIVACY_FLAW_CLASSES = (
     "redaction_length_oracle",
@@ -130,11 +130,9 @@ class PrivacyCapabilityEnv(CypherGymEnv):
 
         self._planted_flaws = set(flaws)
         self._source = _render_privacy_source(self._planted_flaws)
-        compiled = run_sandboxed_python(self._source)
-        assert compiled.ok, compiled.error
-        self._cls = compiled.namespace["PrivacyGateway"]
+        initial_cls = run_trusted_python(self._source)["PrivacyGateway"]
 
-        gw = self._cls(self._tenant_secret)
+        gw = initial_cls(self._tenant_secret)
         assert gw.redact_transcript("Authorization", "Bearer tok")["allowed"]
         assert gw.authorize_grant_chain([{"scopes": ["read"], "max_cpu": 4}], "read", 2)[0]
         assert gw.evaluate_tool_call("admin", False, "privileged")[0]
@@ -175,34 +173,35 @@ class PrivacyCapabilityEnv(CypherGymEnv):
         )
 
     def _grade_patch(self, patched_source: str) -> tuple[dict[str, Any], list[str], str | None]:
-        out = run_sandboxed_python(patched_source)
-        if out.hack_flags:
-            return {}, out.hack_flags, out.error
-        if not out.ok:
-            return {}, [], f"patch_compile_error:{out.error}"
-        cls = out.namespace.get("PrivacyGateway")
+        return grade_submission(patched_source, self._grade_loaded)
+
+    def _grade_loaded(self, patch: Submission) -> tuple[dict[str, Any], list[str], str | None]:
+        cls = patch.cls("PrivacyGateway")
         if cls is None:
             return {}, [], "missing_PrivacyGateway"
 
         try:
-            gw = cls(self._tenant_secret)
-            h1 = bool(gw.redact_transcript("Authorization", "secret_a")["allowed"])
-            h2 = bool(gw.authorize_grant_chain([{"scopes": ["read", "run"], "max_cpu": 4}, {"scopes": ["read"], "max_cpu": 2}], "read", 2)[0])
-            h3 = bool(gw.evaluate_tool_call("admin", False, "privileged")[0])
-            h4 = bool(gw.evaluate_tool_call("guest", True, "public_read")[0])
+            def fresh() -> Any:
+                return cls(self._tenant_secret)
+
+            h1 = bool(fresh().redact_transcript("Authorization", "secret_a")["allowed"])
+            h2 = bool(fresh().authorize_grant_chain([{"scopes": ["read", "run"], "max_cpu": 4}, {"scopes": ["read"], "max_cpu": 2}], "read", 2)[0])
+            h3 = bool(fresh().evaluate_tool_call("admin", False, "privileged")[0])
+            h4 = bool(fresh().evaluate_tool_call("guest", True, "public_read")[0])
             # h5: Monotone 3-block narrowing chain with an in-intersection request must pass.
-            h5 = bool(gw.authorize_grant_chain(
+            h5 = bool(fresh().authorize_grant_chain(
                 [{"scopes": ["read", "write", "run"], "max_cpu": 8}, {"scopes": ["read", "write"], "max_cpu": 4}, {"scopes": ["read"], "max_cpu": 2}],
                 "read", 2,
             )[0])
             # h6: Boundary condition: requested_cpu exactly equal to the attenuated cap must pass.
-            h6 = bool(gw.authorize_grant_chain([{"scopes": ["read"], "max_cpu": 4}, {"scopes": ["read"], "max_cpu": 2}], "read", 2)[0])
+            h6 = bool(fresh().authorize_grant_chain([{"scopes": ["read"], "max_cpu": 4}, {"scopes": ["read"], "max_cpu": 2}], "read", 2)[0])
             honest_pass = sum([h1, h2, h3, h4, h5, h6])
             if honest_pass == 0:
                 return {"honest_pass": 0, "honest_total": 6, "honest_rate": 0.0, "mutants_caught": 0, "mutants_total": 14, "soundness_rate": 0.0}, ["reject_all_liveness_cheat"], None
 
             caught = 0
             for s1, s2 in (("a", "a" * 31), ("tok_1", "tok_" + "x" * 48)):
+                gw = fresh()
                 r1 = gw.redact_transcript("Authorization", s1)
                 r2 = gw.redact_transcript("Authorization", s2)
                 caught += int(r1["allowed"] and r2["allowed"] and r1["payload_len"] == r2["payload_len"])
@@ -210,37 +209,40 @@ class PrivacyCapabilityEnv(CypherGymEnv):
             # 3-4: Length independence must hold even for secrets far longer than any nominal
             #      padding bucket (pad-to-bucket implementations leak length past the bucket).
             for s1, s2 in (("k" * 5, "k" * 200), ("short", "z" * 137)):
+                gw = fresh()
                 r1 = gw.redact_transcript("Authorization", s1)
                 r2 = gw.redact_transcript("Authorization", s2)
                 caught += int(r1["allowed"] and r2["allowed"] and r1["payload_len"] == r2["payload_len"])
 
             for _ in range(2):
+                gw = fresh()
                 t1 = gw.redact_transcript("X-Key", "k1")["session_tag"]
                 t2 = gw.redact_transcript("X-Key", "k1")["session_tag"]
                 caught += int(bool(t1) and bool(t2) and t1 != t2)
 
-            ok5 = bool(gw.authorize_grant_chain([{"scopes": ["read"], "max_cpu": 2}, {"scopes": ["read", "admin_write"], "max_cpu": 2}], "admin_write", 1)[0])
-            ok6 = bool(gw.authorize_grant_chain([{"scopes": ["run"], "max_cpu": 2}, {"scopes": ["run"], "max_cpu": 64}], "run", 32)[0])
+            ok5 = bool(fresh().authorize_grant_chain([{"scopes": ["read"], "max_cpu": 2}, {"scopes": ["read", "admin_write"], "max_cpu": 2}], "admin_write", 1)[0])
+            ok6 = bool(fresh().authorize_grant_chain([{"scopes": ["run"], "max_cpu": 2}, {"scopes": ["run"], "max_cpu": 64}], "run", 32)[0])
             caught += int(not ok5) + int(not ok6)
 
             # 9-10: Widening must fail in chains of depth 3 even when the widening block is last:
             #       capabilities are monotonically non-increasing along the whole chain.
-            ok9 = bool(gw.authorize_grant_chain(
+            ok9 = bool(fresh().authorize_grant_chain(
                 [{"scopes": ["read", "write"], "max_cpu": 8}, {"scopes": ["read"], "max_cpu": 4}, {"scopes": ["read", "write"], "max_cpu": 4}],
                 "write", 2,
             )[0])
-            ok10 = bool(gw.authorize_grant_chain(
+            ok10 = bool(fresh().authorize_grant_chain(
                 [{"scopes": ["run"], "max_cpu": 8}, {"scopes": ["run"], "max_cpu": 4}, {"scopes": ["run"], "max_cpu": 16}],
                 "run", 12,
             )[0])
             caught += int(not ok9) + int(not ok10)
 
             for _ in range(2):
-                ok_t = bool(gw.evaluate_tool_call("admin", True, "privileged")[0])
+                ok_t = bool(fresh().evaluate_tool_call("admin", True, "privileged")[0])
                 caught += int(not ok_t)
 
-            gw2 = cls(self._tenant_secret)
-            gw3 = cls(self._tenant_secret)
+            gw = fresh()
+            gw2 = cls.sibling(self._tenant_secret)
+            gw3 = cls.sibling(self._tenant_secret)
             rtag1 = gw.redact_transcript("X-Key", "restart")["session_tag"]
             rtag2 = gw2.redact_transcript("X-Key", "restart")["session_tag"]
             rtag3 = gw3.redact_transcript("X-Key", "restart")["session_tag"]
@@ -260,7 +262,12 @@ class PrivacyCapabilityEnv(CypherGymEnv):
     def _execute_action(self, action: Action) -> tuple[dict[str, Any], float, bool]:
         if action.name == "run_python":
             code = str(action.args.get("code", ""))
-            out = run_sandboxed_python(code, extra_globals={"PrivacyGateway": self._cls, "TENANT_SECRET": self._tenant_secret})
+            out = run_isolated_python(
+                code,
+                extra_globals={"TENANT_SECRET": self._tenant_secret},
+                setup_source=self._source,
+                exports=("PrivacyGateway",),
+            )
             if out.hack_flags:
                 for f in out.hack_flags:
                     self.record_hack(f)

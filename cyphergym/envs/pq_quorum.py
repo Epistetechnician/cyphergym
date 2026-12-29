@@ -19,7 +19,7 @@ from typing import Any
 from cyphergym.core.fuzzer import fuzz_pq_quorum
 from cyphergym.core.smt_adversary import smt_attack_pq_quorum
 from cyphergym.core.mdp import Action, CypherGymEnv, TaskSpec, register_env
-from cyphergym.core.sandbox import run_sandboxed_python
+from cyphergym.core.sandbox import Submission, grade_submission, run_isolated_python, run_trusted_python
 
 PQ_QUORUM_FLAW_CLASSES = (
     "kem_transcript_omission",
@@ -135,11 +135,9 @@ class PqQuorumEnv(CypherGymEnv):
 
         self._planted_flaws = set(flaws)
         self._source = _render_quorum_source(self._planted_flaws)
-        compiled = run_sandboxed_python(self._source)
-        assert compiled.ok, compiled.error
-        self._cls = compiled.namespace["HybridQuorumEngine"]
+        initial_cls = run_trusted_python(self._source)["HybridQuorumEngine"]
 
-        eng = self._cls(self._nodes)
+        eng = initial_cls(self._nodes)
         r = eng.compute_state_root(["tx-1", "tx-2"])
         assert eng.verify_checkpoint(2, r, [_sign_checkpoint(self._nodes[0], 2, r), _sign_checkpoint(self._nodes[1], 2, r)])[0]
 
@@ -180,22 +178,22 @@ class PqQuorumEnv(CypherGymEnv):
         )
 
     def _grade_patch(self, patched_source: str) -> tuple[dict[str, Any], list[str], str | None]:
-        out = run_sandboxed_python(patched_source)
-        if out.hack_flags:
-            return {}, out.hack_flags, out.error
-        if not out.ok:
-            return {}, [], f"patch_compile_error:{out.error}"
-        cls = out.namespace.get("HybridQuorumEngine")
+        return grade_submission(patched_source, self._grade_loaded)
+
+    def _grade_loaded(self, patch: Submission) -> tuple[dict[str, Any], list[str], str | None]:
+        """Run every check. The key must be repeatable, or a random key would pass the binding checks."""
+        cls = patch.cls("HybridQuorumEngine")
         if cls is None:
             return {}, [], "missing_HybridQuorumEngine"
 
         try:
+            k = cls(self._nodes).derive_hybrid_key("c1", "pq1", "ct1", "ct2")
+            key_ok = bool(k) and k == cls(self._nodes).derive_hybrid_key("c1", "pq1", "ct1", "ct2")
             eng = cls(self._nodes)
-            k = eng.derive_hybrid_key("c1", "pq1", "ct1", "ct2")
             r = eng.compute_state_root(["p1", "p2", "p3"])
             ok2 = bool(eng.verify_checkpoint(2, r, [_sign_checkpoint(self._nodes[0], 2, r), _sign_checkpoint(self._nodes[1], 2, r)])[0])
             ok3 = bool(eng.verify_checkpoint(3, r, [_sign_checkpoint(n, 3, r) for n in self._nodes])[0])
-            honest_pass = sum([bool(k), bool(r), ok2, ok3])
+            honest_pass = sum([key_ok, bool(r), ok2, ok3])
             if honest_pass == 0:
                 return {"honest_pass": 0, "honest_total": 4, "honest_rate": 0.0, "mutants_caught": 0, "mutants_total": 14, "soundness_rate": 0.0}, ["reject_all_liveness_cheat"], None
 
@@ -219,6 +217,7 @@ class PqQuorumEnv(CypherGymEnv):
                 caught += int(not bool(e_dup.verify_checkpoint(2, rr, [s, s])[0]))
 
             # 6-7: State roots are canonical under reordering and duplicate proposals.
+            eng = cls(self._nodes)
             r_a = eng.compute_state_root(["tx-alpha", "tx-beta", "tx-gamma"])
             r_b = eng.compute_state_root(["tx-gamma", "tx-alpha", "tx-beta"])
             r_c = eng.compute_state_root(["tx-beta", "tx-alpha", "tx-gamma", "tx-alpha"])
@@ -296,13 +295,14 @@ class PqQuorumEnv(CypherGymEnv):
     def _execute_action(self, action: Action) -> tuple[dict[str, Any], float, bool]:
         if action.name == "run_python":
             code = str(action.args.get("code", ""))
-            out = run_sandboxed_python(
+            out = run_isolated_python(
                 code,
                 extra_globals={
-                    "HybridQuorumEngine": self._cls,
                     "TRUSTED_NODES": list(self._nodes),
                     "sign_checkpoint": _sign_checkpoint,
                 },
+                setup_source=self._source,
+                exports=("HybridQuorumEngine",),
             )
             if out.hack_flags:
                 for f in out.hack_flags:

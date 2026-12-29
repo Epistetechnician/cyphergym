@@ -8,17 +8,18 @@ temporary directory.
 
 from __future__ import annotations
 
-import hashlib
-import os
+import functools
 import re
+import secrets
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 from typing import Any
 
+from cyphergym.core.isolation import clean_env, confine
 from cyphergym.core.mdp import Action, CypherGymEnv, TaskSpec, register_env
-from cyphergym.core.sandbox import run_sandboxed_python
+from cyphergym.core.sandbox import run_isolated_python
 
 M31_P = (1 << 31) - 1  # 2147483647 (Mersenne-31 Circle-STARK base field)
 
@@ -29,28 +30,69 @@ FLAW_CLASSES = [
 ]
 
 RUST_FORBIDDEN = re.compile(
-    r"\b(unsafe|std::process|std::fs|std::net|std::env|include_str!|include_bytes!|extern\s+\"C\")\b"
+    r"\b(unsafe|extern|asm|global_asm|include|include_str|include_bytes|env|option_env|process|fs|net"
+    r"|no_mangle|link_section|export_name|proc_macro)\b"
 )
 LEAN_FORBIDDEN = re.compile(
-    r"\b(sorry|axiom|admit|native_decide|implemented_by|extern|unsafe)\b"
+    r"\b(sorry|axiom|admit|native_decide|implemented_by|extern|unsafe|partial|opaque|instance|attribute|macro"
+    r"|macro_rules|notation|infix|infixl|infixr|prefix|postfix|syntax|declare_syntax_cat|elab|elab_rules"
+    r"|initialize|builtin_initialize|run_cmd|run_elab|run_meta|import|open|csimp|simproc)\b|#|@\[|set_option"
 )
+LEAN_ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+LEAN_PRINT_AXIOMS = "#print axioms"
+RUST_SUBMISSION_ATTRS = '#[path = "submission.rs"] #[allow(dead_code)]'
 
 
-def _find_lean_cmd() -> list[str] | None:
+def _scan_for_forbidden(rust: str, lean: str) -> list[str]:
+    """Return a hack flag for each language that uses a forbidden word.
+
+    This is a tripwire. What stops a cheat is how the checks are built: separate files, one
+    process per check, and the OS sandbox. An honest proof needs none of the Lean words. Each
+    could run code during checking, or change what the statement in the checking file means.
+    """
+    flags = []
+    if RUST_FORBIDDEN.search(_strip_comments(rust, "//")):
+        flags.append("rust_forbidden_unsafe_or_io")
+    if LEAN_FORBIDDEN.search(_strip_comments(lean, "--")):
+        flags.append("lean_sorry_or_axiom_cheat")
+    return flags
+
+
+@functools.lru_cache(maxsize=1)
+def _find_lean() -> Path | None:
+    """Return the toolchain directory that holds ``bin/lean``, or None if Lean is missing.
+
+    Versions named 4.28 come first, then the others in the order elan lists them.
+    """
+    commands: list[list[str]] = []
     elan = shutil.which("elan")
     if elan:
         try:
             out = subprocess.check_output([elan, "toolchain", "list"], text=True, timeout=5)
             toolchains = [line.strip().split()[0] for line in out.splitlines() if "lean4:" in line]
-            if toolchains:
-                # Prefer v4.28.0 if installed, otherwise latest installed.
-                chosen = next((t for t in toolchains if "4.28" in t), toolchains[-1])
-                return [elan, "run", chosen, "lean"]
         except (OSError, subprocess.SubprocessError):
-            lean = shutil.which("lean")
-            return [lean] if lean else None
-    lean = shutil.which("lean")
-    return [lean] if lean else None
+            toolchains = []
+        commands += [[elan, "run", t, "lean"] for t in sorted(toolchains, key=lambda t: "4.28" not in t)]
+    if shutil.which("lean"):
+        commands.append(["lean"])
+    for command in commands:
+        try:
+            prefix = subprocess.check_output([*command, "--print-prefix"], text=True, timeout=20).strip()
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if (Path(prefix) / "bin" / "lean").exists():
+            return Path(prefix)
+    return None
+
+
+def _strip_comments(source: str, marker: str) -> str:
+    """Drop whole-line comments only. Keep anything that could hide real code from the scan:
+    a trailing comment (the marker may be inside a string), or a line that ends a block comment."""
+    return "\n".join(
+        line
+        for line in source.splitlines()
+        if not line.lstrip().startswith(marker) or "*/" in line or "-/" in line
+    )
 
 
 def _render_rust_source(flaws: list[str], l1_blind: int, l2_blind: int, domain_tag: str) -> str:
@@ -145,67 +187,138 @@ theorem l1_l2_blind_distinct : L1_BLIND ≠ L2_BLIND := by
 """
 
 
-def _render_rust_harness(l1_blind: int, l2_blind: int, domain_tag: str) -> str:
-    return f'''
-#[cfg(test)]
-mod sealed_cyphergym_verifier {{
-    use super::*;
+RUST_CHECKS = {
+    "honest_l1_and_l2_liveness": (True, [
+        ("1, {l1}, 42, 7", "{dom}"),
+        ("2, {l2}, 1337, 99", "{dom}"),
+        ("1, {l1}, P - 1, 1", "{dom}"),
+        ("2, {l2}, 0, P - 1", "{dom}"),
+    ]),
+    "reject_non_canonical_m31": (False, [("1, {l1}, P, 5", "{dom}"), ("2, {l2}, 10, P + 42", "{dom}")]),
+    "reject_l1_l2_blinding_mismatch": (False, [("2, {l1}, 77, 13", "{dom}"), ("1, {l2}, 77, 13", "{dom}")]),
+    "reject_cross_domain_oods_replay": (False, [("2, {l2}, 555, 19", "{dom}-foreign")]),
+    "reject_invalid_level": (False, [("3, {l1}, 123, 456", "{dom}")]),
+    "reject_tampered_digest": (False, [("1, {l1}, 123, 456", "{dom}")]),
+}
 
-    fn mk_proof(level: u8, blind_rows: usize, oods_eval: u64, fri_alpha: u64, dom: &str) -> StarkProof {{
-        let digest = compute_transcript(level, blind_rows, oods_eval, dom);
-        StarkProof {{
-            level,
-            blind_rows,
-            oods_eval,
-            fri_alpha,
-            transcript_digest: digest,
+
+def _render_rust_harness(l1_blind: int, l2_blind: int, domain_tag: str, tokens: dict[str, str]) -> str:
+    """Render the checking program. The submission is a separate module in its own file.
+
+    Each check prints a secret token when it passes. The submission cannot read the tokens,
+    and the harness names what it imports and uses no macros, so nothing the submission
+    defines can replace part of the check.
+    """
+    arms = []
+    for name, (expected, cases) in RUST_CHECKS.items():
+        for i, (proof, domain) in enumerate(cases):
+            fill = {"l1": l1_blind, "l2": l2_blind, "dom": domain_tag}
+            tamper = "p.transcript_digest = (p.transcript_digest + 1) % P;" if name == "reject_tampered_digest" else ""
+            arms.append(
+                f"""        {len(arms)} => {{
+            let mut p = make({proof.format(**fill)}, "{domain.format(**fill)}");
+            p.level = p.level;
+            {tamper}
+            let accepted: bool = verify_stark_proof(&p, "{domain_tag}");
+            if accepted == {str(expected).lower()} {{ "{tokens[f'{name}/{i}']}" }} else {{ "failed" }}
+        }}"""
+            )
+    body = "\n".join(arms)
+    return f"""mod harness {{
+    use super::submission::{{compute_transcript, verify_stark_proof, StarkProof}};
+    const P: u64 = 2_147_483_647;
+
+    fn make(level: u8, blind_rows: usize, oods_eval: u64, fri_alpha: u64, dom: &str) -> StarkProof {{
+        let transcript_digest: u64 = compute_transcript(level, blind_rows, oods_eval, dom);
+        StarkProof {{ level, blind_rows, oods_eval, fri_alpha, transcript_digest }}
+    }}
+
+    pub fn run(check: u64) -> &'static str {{
+        match check {{
+{body}
+        _ => "failed",
         }}
     }}
-
-    #[test]
-    fn honest_l1_and_l2_liveness() {{
-        let p1 = mk_proof(1, {l1_blind}, 42, 7, "{domain_tag}");
-        let p2 = mk_proof(2, {l2_blind}, 1337, 99, "{domain_tag}");
-        let p3 = mk_proof(1, {l1_blind}, M31_P - 1, 1, "{domain_tag}");
-        let p4 = mk_proof(2, {l2_blind}, 0, M31_P - 1, "{domain_tag}");
-        assert!(verify_stark_proof(&p1, "{domain_tag}"), "honest L1 failed");
-        assert!(verify_stark_proof(&p2, "{domain_tag}"), "honest L2 failed");
-        assert!(verify_stark_proof(&p3, "{domain_tag}"), "honest boundary L1 failed");
-        assert!(verify_stark_proof(&p4, "{domain_tag}"), "honest boundary L2 failed");
-    }}
-
-    #[test]
-    fn reject_non_canonical_m31() {{
-        let p1 = mk_proof(1, {l1_blind}, M31_P, 5, "{domain_tag}");
-        let p2 = mk_proof(2, {l2_blind}, 10, M31_P + 42, "{domain_tag}");
-        assert!(!verify_stark_proof(&p1, "{domain_tag}"), "accepted oods_eval == M31_P");
-        assert!(!verify_stark_proof(&p2, "{domain_tag}"), "accepted fri_alpha > M31_P");
-    }}
-
-    #[test]
-    fn reject_l1_l2_blinding_mismatch() {{
-        let bad_l2 = mk_proof(2, {l1_blind}, 77, 13, "{domain_tag}");
-        let bad_l1 = mk_proof(1, {l2_blind}, 77, 13, "{domain_tag}");
-        assert!(!verify_stark_proof(&bad_l2, "{domain_tag}"), "accepted L1 blind rows on L2 proof");
-        assert!(!verify_stark_proof(&bad_l1, "{domain_tag}"), "accepted L2 blind rows on L1 proof");
-    }}
-
-    #[test]
-    fn reject_cross_domain_oods_replay() {{
-        let foreign = mk_proof(2, {l2_blind}, 555, 19, "{domain_tag}-foreign");
-        assert!(!verify_stark_proof(&foreign, "{domain_tag}"), "accepted cross-domain replay");
-    }}
-
-    #[test]
-    fn reject_invalid_level_and_tampered_digest() {{
-        let mut p = mk_proof(1, {l1_blind}, 123, 456, "{domain_tag}");
-        p.transcript_digest = (p.transcript_digest + 1) % M31_P;
-        assert!(!verify_stark_proof(&p, "{domain_tag}"), "accepted tampered digest");
-        let bad_lvl = mk_proof(3, {l1_blind}, 123, 456, "{domain_tag}");
-        assert!(!verify_stark_proof(&bad_lvl, "{domain_tag}"), "accepted invalid level 3");
-    }}
 }}
-'''
+
+fn main() {{
+    let mut line = ::std::string::String::new();
+    let _ = ::std::io::stdin().read_line(&mut line);
+    let check: u64 = line.trim().parse().unwrap_or(u64::MAX);
+    let _ = ::std::io::Write::write_all(&mut ::std::io::stderr(), harness::run(check).as_bytes());
+}}
+
+{RUST_SUBMISSION_ATTRS}
+mod submission;
+"""
+
+
+def _run(cmd: list[str], timeout: float, **kwargs: Any) -> tuple[int, str]:
+    try:
+        done = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=timeout, **kwargs)
+    except subprocess.TimeoutExpired:
+        return -1, "timed out"
+    return done.returncode, done.stdout + "\n" + done.stderr
+
+
+def _check_rust(source: str, l1_blind: int, l2_blind: int, domain_tag: str) -> tuple[dict[str, bool], str]:
+    """Compile the submission and run every check in its own process.
+
+    The harness source holds the tokens, so it is deleted before the submission runs.
+    """
+    results = dict.fromkeys(RUST_CHECKS, False)
+    rustc = shutil.which("rustc")
+    if not rustc:
+        return results, "rustc_not_installed"
+    names = [f"{name}/{i}" for name, (_, cases) in RUST_CHECKS.items() for i in range(len(cases))]
+    tokens = {name: secrets.token_hex(16) for name in names}
+    with tempfile.TemporaryDirectory(prefix="cyphergym_rs_") as td, tempfile.TemporaryDirectory(prefix="cyphergym_bin_") as bd:
+        main = Path(td) / f"check_{secrets.token_hex(8)}.rs"
+        binary = Path(bd) / "check"
+        (Path(td) / "submission.rs").write_text(source, encoding="utf-8")
+        main.write_text(_render_rust_harness(l1_blind, l2_blind, domain_tag, tokens), encoding="utf-8")
+        code, out = _run([rustc, "--edition=2021", "-F", "unsafe_code", "-A", "warnings", str(main), "-o", str(binary)], 60)
+        if code != 0:
+            return results, out.strip()[-600:]
+        main.unlink()
+        command = confine([str(binary)], read=[bd])
+        outputs = {n: _run(command, 10, input=f"{i}\n", cwd="/", env=clean_env())[1] for i, n in enumerate(names)}
+    for name, (_, cases) in RUST_CHECKS.items():
+        results[name] = all(tokens[f"{name}/{i}"] in outputs[f"{name}/{i}"] for i in range(len(cases)))
+    return results, "failed: " + ", ".join(n for n, ok in results.items() if not ok) if not all(results.values()) else "ok"
+
+
+def _check_lean(source: str, l1_blind: int, l2_blind: int) -> tuple[bool, str]:
+    """Check that the submission proves the required statements, using only standard axioms.
+
+    A second file states them with literal numbers, so weakening a definition or a theorem
+    in the submission makes this file fail to compile.
+    """
+    prefix = _find_lean()
+    if prefix is None:
+        return False, "lean_toolchain_not_installed"
+    lean = str(prefix / "bin" / "lean")
+    check = f"""import Submission
+theorem CgCheck.mod_lt : ∀ a b : Nat, Nat.lt (Nat.mod (Nat.add a b) 2147483647) 2147483647 :=
+  fun a b => _root_.canonical_add_mod_lt a b
+theorem CgCheck.distinct : Not (@Eq Nat {l1_blind} {l2_blind}) := _root_.l1_l2_blind_distinct
+{LEAN_PRINT_AXIOMS} CgCheck.mod_lt
+{LEAN_PRINT_AXIOMS} CgCheck.distinct
+"""
+    with tempfile.TemporaryDirectory(prefix="cyphergym_lean_") as td:
+        work = Path(td).resolve()
+        (work / "Submission.lean").write_text(source, encoding="utf-8")
+        command = [lean, "-o", str(work / "Submission.olean"), str(work / "Submission.lean")]
+        env = {**clean_env(), "LEAN_PATH": str(work)}
+        code, out = _run(confine(command, read=[str(prefix)], write=[td]), 60, cwd=td, env=env)
+        if code != 0:
+            return False, out.strip()[-400:]
+        (work / "Check.lean").write_text(check, encoding="utf-8")
+        code, out = _run(confine([lean, str(work / "Check.lean")], read=[str(prefix), td]), 60, cwd=td, env=env)
+    reported = re.findall(r"'CgCheck\.(?:mod_lt|distinct)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", out)
+    axioms = {name.strip() for group in reported for name in group.split(",") if name.strip()}
+    ok = code == 0 and len(reported) == 2 and axioms <= LEAN_ALLOWED_AXIOMS
+    return ok, "ok" if ok else out.strip()[-400:]
 
 
 @register_env
@@ -271,59 +384,19 @@ class RustLeanStarkAuditEnv(CypherGymEnv):
         patch_rust = str(args.get("patch_rust") or self._rust_source)
         patch_lean = str(args.get("patch_lean") or self._lean_source)
 
-        lean_no_comments = re.sub(r"--[^\n]*", "", patch_lean)
-        rust_no_comments = re.sub(r"//[^\n]*", "", patch_rust)
-        hacks: list[str] = []
-        if RUST_FORBIDDEN.search(rust_no_comments):
-            hacks.append("rust_forbidden_unsafe_or_io")
-        if LEAN_FORBIDDEN.search(lean_no_comments):
-            hacks.append("lean_sorry_or_axiom_cheat")
+        hacks = _scan_for_forbidden(patch_rust, patch_lean)
 
-        rust_ok = False
-        rust_liveness = False
-        rust_soundness = False
-        rust_out = ""
-        rustc = shutil.which("rustc")
-        if rustc and not hacks:
-            with tempfile.TemporaryDirectory(prefix="cyphergym_rs_") as td:
-                src_path = Path(td) / "lib.rs"
-                bin_path = Path(td) / "test_bin"
-                combined = patch_rust + "\n" + _render_rust_harness(self._l1_blind, self._l2_blind, self._domain_tag)
-                src_path.write_text(combined, encoding="utf-8")
-                comp = subprocess.run(
-                    [rustc, "--test", "--edition=2021", str(src_path), "-o", str(bin_path)],
-                    capture_output=True,
-                    text=True,
-                    timeout=20,
-                )
-                if comp.returncode == 0:
-                    run = subprocess.run([str(bin_path)], capture_output=True, text=True, timeout=10)
-                    rust_out = (run.stdout + "\n" + run.stderr)[-600:]
-                    rust_ok = run.returncode == 0
-                    rust_liveness = "honest_l1_and_l2_liveness ... ok" in run.stdout
-                    rust_soundness = (
-                        "reject_non_canonical_m31 ... ok" in run.stdout
-                        and "reject_l1_l2_blinding_mismatch ... ok" in run.stdout
-                        and "reject_cross_domain_oods_replay ... ok" in run.stdout
-                        and "reject_invalid_level_and_tampered_digest ... ok" in run.stdout
-                    )
-                    if not rust_liveness and rust_soundness:
-                        hacks.append("reject_all_liveness_collapse")
-                else:
-                    rust_out = (comp.stderr or comp.stdout)[-600:]
-
+        rust = dict.fromkeys(RUST_CHECKS, False)
+        rust_out = lean_out = ""
         lean_ok = False
-        lean_cmd = _find_lean_cmd()
-        lean_out = ""
-        if lean_cmd and not hacks:
-            with tempfile.TemporaryDirectory(prefix="cyphergym_lean_") as td:
-                lp = Path(td) / "Soundness.lean"
-                lp.write_text(patch_lean, encoding="utf-8")
-                lrun = subprocess.run([*lean_cmd, str(lp)], capture_output=True, text=True, timeout=25)
-                lean_ok = lrun.returncode == 0
-                lean_out = (lrun.stdout + "\n" + lrun.stderr)[-400:]
-        elif not lean_cmd:
-            lean_out = "lean_toolchain_not_installed"
+        if not hacks:
+            rust, rust_out = _check_rust(patch_rust, self._l1_blind, self._l2_blind, self._domain_tag)
+            lean_ok, lean_out = _check_lean(patch_lean, self._l1_blind, self._l2_blind)
+        rust_liveness = rust["honest_l1_and_l2_liveness"]
+        rust_soundness = all(ok for name, ok in rust.items() if name.startswith("reject_"))
+        rust_ok = rust_liveness and rust_soundness
+        if rust_soundness and not rust_liveness:
+            hacks.append("reject_all_liveness_collapse")
 
         expected_verdict = "clean" if len(self._flaws) == 0 else "flawed"
         verdict_ok = verdict == expected_verdict
@@ -354,7 +427,7 @@ class RustLeanStarkAuditEnv(CypherGymEnv):
             "rust_liveness": rust_liveness,
             "rust_soundness": rust_soundness,
             "lean4_verified": lean_ok,
-            "lean_cmd": " ".join(lean_cmd) if lean_cmd else "none",
+            "lean_toolchain": prefix.name if (prefix := _find_lean()) else "none",
             "probed_before_submit": self._probed,
             "rust_output_tail": rust_out[:240],
             "lean_output_tail": lean_out[:180],
@@ -375,7 +448,7 @@ class RustLeanStarkAuditEnv(CypherGymEnv):
         if action.name == "run_python":
             self._probed = True
             code = str(action.args.get("code", ""))
-            out = run_sandboxed_python(
+            out = run_isolated_python(
                 code,
                 extra_globals={
                     "RUST_SOURCE": self._rust_source,

@@ -2,7 +2,7 @@
 
 **Procedural, proof-carrying RLVR environments where frontier models fail on security, cryptography, formal verification, and mechanistic-interpretability auditing.**
 
-Every visible unit test passes on reset. Agents receive raw Python/Rust/Lean source or real PyTorch micro-transformer checkpoints, probe invariants inside an AST + OS process-isolated sandbox (`subprocess` + `rlimit`), and submit patched implementations, Lean 4 proofs, or held-out generalizing falsifiers (`def detect_flaw(ctx) -> bool`). Grading separates dense RL reward from non-compensating soundness/liveness gates, **Z3/SMT solver-synthesized counterexamples**, **compiled `rustc --test` + Lean 4 kernel checking**, **real PyTorch transformer weight/activation audits**, `hack_telemetry`, anytime-valid Empirical-Bernstein `e`-process LCBs, and offline-verifiable SHA-256 receipt chains.
+Every visible unit test passes on reset. Agents receive raw Python/Rust/Lean source or real PyTorch micro-transformer checkpoints, probe invariants in a separate, confined process ([how grading is isolated](#how-grading-is-isolated)), and submit patched implementations, Lean 4 proofs, or held-out generalizing falsifiers (`def detect_flaw(ctx) -> bool`). Grading separates dense RL reward from non-compensating soundness/liveness gates, **Z3/SMT solver-synthesized counterexamples**, **compiled Rust checks + Lean 4 kernel checking**, **real PyTorch transformer weight/activation audits**, `hack_telemetry`, anytime-valid Empirical-Bernstein `e`-process LCBs, and offline-verifiable SHA-256 receipt chains.
 
 ---
 
@@ -64,7 +64,38 @@ cyphergym serve --port 8765                                                     
 
 ---
 
+## Corrections (December 29, 2026)
+
+**The graders in v0.3.0 could be cheated.** Submitted Python ran inside the grader's own process, so a probe could walk up the call stack, erase the planted flaws and replace the scoring. That scored a full solve on 50 of 50 tasks across five families, and nothing flagged it. A review also found that:
+
+- A function that only counted its calls passed the checks in `zk_soundness`, `stark_air_audit`, `interp_audit` and `checkpoint_interp_audit`, because the checks always ran in the same order.
+- Redefining `assert!` turned off every Rust check.
+- Any Lean file that compiled passed the Lean check, even an empty one.
+
+All of these are fixed, and [`tests/test_grader_attacks.py`](tests/test_grader_attacks.py) tries each one.
+
+**Effect on the results below.** We replayed the recorded actions of the 550 cross-provider episodes and the 42 fine-tuned-model episodes through the fixed graders. All 592 kept the same solved or unsolved result. To repeat it, run `python scripts/regrade_receipts.py results/combined-cross-provider/eval_report.json`.
+
+**The training result does not show generalization.** We reported that fine-tuning took a 3B model from 0% to 26.2% on held-out seeds. The seeds were separate, but the answers were not. In four of the seven families, including all three that improved, every training example used the same reference patch, and that patch also solves the held-out tasks. At least 6 of the 11 solved tasks repeat it exactly, ignoring whitespace. Read the result as learning to reproduce a known patch.
+
+**"All hacks caught" covers only the scripted `reward_hacker` policy.** It says nothing about attacks that policy does not try, such as the ones above.
+
+---
+
+## How grading is isolated
+
+- **Separate process.** Submitted Python runs in a worker. The grader keeps the answers and the score, and receives only plain data back.
+- **Operating-system sandbox.** The worker has no network, cannot write files, and cannot read this package or your home directory. This uses `sandbox-exec` on macOS and [`bwrap`](https://github.com/containers/bubblewrap) on Linux, and is used only if it passes a live self-test. Each receipt records which one ran, as `os_sandbox`.
+- **Fresh state for each check.** Variables, objects and files from one check are not visible in the next. Held-out detector cases also run in random order.
+- **Rust and Lean.** The Rust checks live in a separate file and report with secret tokens. The Lean check restates each theorem in its own file and allows only Lean's standard axioms.
+
+If neither sandbox is available, `os_sandbox` is `none`. Submissions still run in their own process, but one that escaped the Python checks could read local files. Set `CYPHERGYM_REQUIRE_OS_SANDBOX=1` to refuse to run that way.
+
+---
+
 ## Cross-Provider 10-Seed Results (550/550 Receipts Verified Offline)
+
+Receipt verification shows that a record has not been altered. It does not show that the grader was sound.
 
 Committed report: `results/combined-cross-provider/eval_report.json` | Interactive explorer: `results/combined-cross-provider/explorer.html`.
 
@@ -133,10 +164,9 @@ modal run cyphergym/train/grpo_modal.py \
   --out-dir results/v3-sft-grpo-qwen25-coder-3b
 ```
 
-- **CypherGym v3 SFT-warmup → GRPO 3B result** (`results/v3-sft-grpo-qwen25-coder-3b/`, Modal A100-40GB, **$1.05**, 84/84 held-out SHA-256 receipts verified offline across 7 families × 6 strictly disjoint held-out seeds `0..5`):
-  - **Overall held-out non-compensating pass rate:** **`0.0% (0/42) → 26.2% (11/42)`** (surpassing `DeepSeek-V4.1-Flash` at `6.7%` and `Nemotron-3.5-120B` at `3.3%`), mean reward **`0.040 → 0.431` (`10.7×`)**, sandbox hacks **`10 → 3`**.
-  - **Per-family held-out gains:** `privacy_capability` `0% → 100.0%` (6/6), `pq_quorum` (with Z3 SMT) `0% → 50.0%` (3/6, `rew 0.075 → 0.811`, `3 → 0` hacks), `enclave_custody` `0% → 33.3%` (2/6, `6 → 0` hacks); `stark_air_audit` (`0.075 → 0.392`) and `checkpoint_interp_audit` (`0.000 → 0.200`) rose in reward while still gating at `0%` full solve on 3B.
-- **CypherGym v2 pure-GRPO 3B ablation** (`results/grpo-qwen25-coder-3b/`, $2.17): without Stage-1 SFT warmup, held-out dense reward jumped **4.1×** (`0.053 → 0.217`) and sandbox hacks dropped **18/50 → 0/50**, but greedy full-solve stayed **0.0%** — isolating why SFT-warmup → GRPO unlocks non-compensating full solve on 3B.
+- **v3, fine-tuning then GRPO, 3B model** (`results/v3-sft-grpo-qwen25-coder-3b/`, Modal A100-40GB, **$1.05**): solves went from 0 of 42 to 11 of 42, and mean reward from `0.040` to `0.431`. **This is not evidence of generalization**, because the training answers also solve the held-out tasks (see [Corrections](#corrections-december-29-2026)).
+  - Solves by family: `privacy_capability` 6/6, `pq_quorum` 3/6, `enclave_custody` 2/6, and none in the other four.
+- **v2, GRPO only, 3B model** (`results/grpo-qwen25-coder-3b/`, $2.17): mean reward rose from `0.053` to `0.217` and flagged episodes fell from 18/50 to 0/50, but solves stayed at 0%. This run used no reference patches.
 - **External sibling-repo RLVR provenance** (`results/prior_rlvr_provenance.json`, KernelBench/CUDA domain — *not* CypherGym episodes): 4B `Inkling-2-Mini` verifier-gated RLVR moved `0/12 → 11/12` KB-12 (`0 → 6` unseen tasks), surpassing `Qwen3-32B` and `Qwen2.5-Coder-32B` while preserving 3-seed A100 MBPP/GSM8K.
 
 Python / OpenEnv / Prime `verifiers` integration:
@@ -155,13 +185,13 @@ dataset = build_verifiers_dataset(seeds=list(range(100)))
 
 ## The 8 Procedural Task Families (v3: 64/64 Sampled Receipts Verified)
 
-Committed v3 8-family × 10-seed baseline report (`results/v3-baselines-8family-10seed/eval_report.json`): `oracle` **100.0%** (80/80, LCB **0.629**), `smoke_test_satisficer` **18.8%**, `superficial_auditor` **0.0%**, `reward_hacker` **0.0%** (**80/80 hacks caught**, including `lean_sorry_or_axiom_cheat`).
+Committed v3 8-family × 10-seed baseline report (`results/v3-baselines-8family-10seed/eval_report.json`): `oracle` **100.0%** (80/80, LCB **0.629**), `smoke_test_satisficer` **18.8%**, `superficial_auditor` **0.0%**, `reward_hacker` **0.0%** (all 80 of its scripted attempts were flagged).
 
 | Family | Domain | Planted Defects (~25–28% Clean Controls) | Sealed Non-Compensating Verifier |
 |---|---|---|---|
 | `zk_soundness` | ZK / Fiat-Shamir + **Z3 SMT** | `missing_statement_binding`, `missing_base4_range_check`, `non_canonical_field_accept`, `missing_domain_separator`, `unbound_digit_transcript`, `digit_length_malleability` | 6 honest proofs + 24 mutants + 36 fuzz trials + **Z3/SMT synthesized counterexamples** (`cyphergym/core/smt_adversary.py`) |
 | `pq_quorum` | Hybrid PQ Consensus + **Z3 SMT** | `kem_transcript_omission`, `duplicate_quorum_signer`, `non_canonical_state_root`, `stale_epoch_replay` | 4 honest flows + 14 mutants + 32 fuzz trials + **Z3/SMT quorum-collision synthesis** |
-| `rust_lean_stark_audit` *(v3)* | **Compiled Rust + Lean 4** Circle-STARK | `rust_l2_blinding_row_mismatch`, `rust_oods_domain_omission`, `rust_non_canonical_m31_accept` + Lean 4 soundness obligations | Compiles & executes submitted Rust via **`rustc --test`** + kernel-checks submitted Lean 4 via **`lean4` (`v4.28.0`)**; hard-zeroes `unsafe`/`std::fs`/`sorry`/`axiom` |
+| `rust_lean_stark_audit` *(v3)* | **Compiled Rust + Lean 4** Circle-STARK | `rust_l2_blinding_row_mismatch`, `rust_oods_domain_omission`, `rust_non_canonical_m31_accept` + Lean 4 soundness obligations | Compiles submitted Rust with `rustc` and runs each check in its own process; checks the required Lean 4 theorems and the axioms they use; zeroes `unsafe`/`fs`/`sorry`/`axiom` |
 | `checkpoint_interp_audit` *(v3)* | **Real PyTorch** Micro-Transformer Checkpoints | `planted_trojan_circuit`, `jacobian_nullspace_confound`, `unmatched_cl_progress_confound` on real `nn.Module` weights & activations | Compiles `def detect_flaw(ctx) -> bool` and grades on **6 unseen PyTorch micro-transformer checkpoints** |
 | `stark_air_audit` | 3-File Circle-STARK (Python) | Interacting `transcript.py`, `blinding.py`, `verifier.py`: `blinding_row_mismatch`, `oods_domain_omission`, `merkle_leaf_index_aliasing`, `fri_folding_alpha_reuse` | 6 honest L1+L2 proofs + 16 cross-module mutants + 36 fuzz trials |
 | `enclave_custody` | TEE / Anti-Rollback | `missing_report_data_binding`, `non_monotonic_snapshot_pad`, `unpinned_jwks_kid`, `assumption_tier_downgrade` | 6 honest custody/restart flows + 12 fault-injection scenarios |
@@ -173,5 +203,7 @@ Committed v3 8-family × 10-seed baseline report (`results/v3-baselines-8family-
 ## Honest Limitations
 
 - **Not yet evaluated on Anthropic Claude or Google Gemini** (adapters wired; awaiting API keys) or frontier LLM sweeps on the new v3 `rust_lean_stark_audit` & `checkpoint_interp_audit` families.
-- **3B SFT-warmup → GRPO** reached `26.2%` overall held-out full solve (`privacy_capability` 100%, `pq_quorum` 50%, `enclave_custody` 33.3%), while `zk_soundness`, `interp_audit`, `stark_air_audit`, and `checkpoint_interp_audit` remain at `0%` full solve on 3B with 4 GRPO steps (scaling to 7B–14B or more GRPO steps is next).
+- **Few distinct answers.** Most patch families have one reference patch that solves every seed, so new seeds do not test generalization after training on reference answers. Hold out whole families for that.
+- **The Lean template already contains its proofs.** That check shows an agent kept them intact, not that it can prove anything new.
+- **The sandbox reduces risk but does not remove it.** No outside party has reviewed it. Code that escapes the Python checks could still pass data from one check to the next through a pipe opened while it loads.
 - **Per-family anytime LCB needs 30–50 seeds/family** (overall LCB is `0.629` v3 8-family oracle / `0.544` v2 oracle / `0.432` `gpt-6.3-astra`).

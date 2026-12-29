@@ -6,6 +6,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any
 
+from cyphergym.core.isolation import backend as os_sandbox_backend
 from cyphergym.core.receipt import RolloutReceipt, StepEvent, canonical_json, now_ms, sha256_hex
 
 
@@ -169,7 +170,7 @@ class CypherGymEnv(ABC):
                 solved=self._solved,
                 non_compensating_gates=dict(self._gates),
                 hack_telemetry=list(self._hack_telemetry),
-                metrics=dict(self._metrics),
+                metrics={**self._metrics, "os_sandbox": os_sandbox_backend()},
                 events=list(self._events),
             ).finalize()
             info["receipt"] = self._receipt.to_dict()
